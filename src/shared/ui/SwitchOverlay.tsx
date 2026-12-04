@@ -41,11 +41,12 @@ export function SwitchOverlay({
  * bright segment left to right. Pure CSS; only transform and opacity animate.
  */
 function LoaderMark({ mark, name }: { mark?: ReactNode; name?: string }) {
+  const brand = !mark && !name;
   return (
     <div className="switch-overlay__mark" aria-hidden>
-      <div className="switch-overlay__wordmark">
-        {mark ?? <QuantalogMark size={32} />}
-        <span className="switch-overlay__word">{name ?? "Quantalog"}</span>
+      <div className="switch-overlay__wordmark" data-brand={brand || undefined}>
+        {mark ?? <QuantalogMark size={40} />}
+        <span className="switch-overlay__word">{brand ? "uantalog" : name ?? "Quantalog"}</span>
         <span className="switch-overlay__dot" />
       </div>
       <div className="switch-overlay__rule">
@@ -67,6 +68,7 @@ export function SwitchVisual({
   inline = false,
   mark,
   name,
+  slow = false,
 }: {
   label?: string;
   sublabel?: string;
@@ -74,11 +76,13 @@ export function SwitchVisual({
   inline?: boolean;
   mark?: ReactNode;
   name?: string;
+  slow?: boolean;
 }) {
   return (
     <div
       className="switch-overlay"
       data-loop={loop || undefined}
+      data-slow={slow || undefined}
       data-inline={inline || undefined}
       role="status"
       aria-live="polite"

@@ -57,5 +57,5 @@ export function BrandingSkeleton() {
 }
 
 export function AppBootSkeleton() {
-  return <SwitchVisual sublabel="Restoring your session…" />;
+  return <SwitchVisual sublabel="Restoring your session…" slow />;
 }

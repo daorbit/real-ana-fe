@@ -4,6 +4,7 @@ import { GripVertical, Pin, PinOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { NAV_GROUPS, type NavItem } from "@/app/shell/navItems";
 import { NavItemIcon } from "@/app/shell/NavItemIcon";
+import { NavPurchasedGem } from "@/app/shell/NavPurchasedGem";
 import { withItemState, withPinnedOrder } from "@/app/shell/navPrefs";
 import { SidebarCard } from "./SidebarCard";
 import { SortableList } from "@/shared/ui/SortableList";
@@ -58,6 +59,7 @@ export function PinnedSection({ editor, workspaceName }: { editor: NavPrefsEdito
                   <NavItemIcon item={item} size={16} />
                 </span>
                 <span className={classes.rowLabel}>{label}</span>
+                <NavPurchasedGem item={item} />
                 {editable && (
                   <Tooltip label="Unpin" withArrow openDelay={300}>
                     <ActionIcon

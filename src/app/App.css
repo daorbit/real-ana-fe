@@ -1062,7 +1062,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 
 .nav-link[data-active="true"] {
   color: var(--text);
-  font-weight: 600;
+  font-weight: 500;
   background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
@@ -1075,6 +1075,16 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   flex-shrink: 0;
   font-size: 11px;
   color: var(--muted);
+}
+
+.nav-link-gem {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.nav-link .nav-link-gem {
+  margin-left: auto;
 }
 
 

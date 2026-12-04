@@ -1,4 +1,6 @@
-export type AppFieldType = "text" | "number" | "password" | "boolean" | "email";
+import type { WorkspaceAppId } from "@/shared/types";
+
+export type AppFieldType ="text" | "number" | "password" | "boolean" | "email";
 
 export interface AppField {
   key: string;
@@ -154,4 +156,6 @@ export interface IntegrationTile {
   lastUsedAt?: string;
   price?: string;
   soon?: boolean;
+  purchased?: boolean;
+  appId?: WorkspaceAppId;
 }

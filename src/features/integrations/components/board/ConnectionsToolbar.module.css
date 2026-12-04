@@ -19,6 +19,17 @@
   margin-left: auto;
 }
 
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gem {
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
 .count {
   margin-left: 6px;
   font-variant-numeric: tabular-nums;

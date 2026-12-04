@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { prefetchRoute } from "@/app/routePrefetch";
+import { NavPurchasedGem } from "../NavPurchasedGem";
+import type { NavItem } from "../navItems";
 import classes from "./MobileMoreSheet.module.css";
 
 export function isActivePath(pathname: string, to: string): boolean {
@@ -14,12 +16,14 @@ export function MobileNavRow({
   icon,
   active,
   child,
+  app,
 }: {
   to: string;
   label: string;
   icon: ReactNode;
   active: boolean;
   child?: boolean;
+  app?: NavItem["app"];
 }) {
   return (
     <Link
@@ -33,6 +37,7 @@ export function MobileNavRow({
     >
       <span className={classes.icon}>{icon}</span>
       <span className={classes.label}>{label}</span>
+      {app && <NavPurchasedGem item={{ app }} size={14} />}
       <ChevronRight size={16} className={classes.chevron} />
     </Link>
   );

@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useWorkspace, useActiveBilling } from "@/features/workspace/context";
 import { PlanIcon } from "@/features/billing/components/PlanIcons";
 import { WorkspaceMenuItems } from "./WorkspaceSwitcher";
-import { WorkspaceLogo } from "./WorkspaceLogo";
+import { QuantalogMark } from "@/shared/ui/QuantalogMark";
 import classes from "./Rail.module.css";
 
 /**
@@ -82,7 +82,7 @@ export function RailWorkspaceHeader({ collapsed, title }: { collapsed: boolean; 
           className="rail-workspace"
           aria-label={t("nav.activeWorkspace")}
         >
-          <WorkspaceLogo icon={active?.icon} className={classes.workspaceLogo} />
+          <QuantalogMark size={34} className={classes.workspaceLogo} />
 
           {title ? (
             <div className="rail-workspace__text">

@@ -2,7 +2,7 @@ import type { IntegrationTile } from "../types";
 
 export type ConnectionState = "connected" | "attention" | "available" | "soon";
 
-export type StatusFilter = "all" | "connected" | "attention" | "available";
+export type StatusFilter = "all" | "connected" | "attention" | "available" | "purchased";
 
 export const ALL_CATEGORIES = "all";
 
@@ -17,6 +17,7 @@ export interface Searchable {
   description: string;
   group: string;
   state: ConnectionState;
+  purchased?: boolean;
 }
 
 export const EMPTY_FILTER: ConnectionFilter = { query: "", status: "all", category: ALL_CATEGORIES };
@@ -28,10 +29,11 @@ export function tileState(tile: IntegrationTile): ConnectionState {
   return "available";
 }
 
-function matchesStatus(state: ConnectionState, status: StatusFilter): boolean {
+function matchesStatus(item: Searchable, status: StatusFilter): boolean {
   if (status === "all") return true;
-  if (status === "available") return state === "available" || state === "soon";
-  return state === status;
+  if (status === "purchased") return Boolean(item.purchased);
+  if (status === "available") return item.state === "available" || item.state === "soon";
+  return item.state === status;
 }
 
 function matchesQuery(item: Searchable, query: string): boolean {
@@ -46,7 +48,7 @@ function matchesCategory(item: Searchable, category: string): boolean {
 
 export function matchesFilter(item: Searchable, filter: ConnectionFilter): boolean {
   return (
-    matchesStatus(item.state, filter.status) &&
+    matchesStatus(item, filter.status) &&
     matchesCategory(item, filter.category) &&
     matchesQuery(item, filter.query)
   );
@@ -67,5 +69,6 @@ export function countByStatus(items: Searchable[], filter: ConnectionFilter): Re
     connected: visible.filter((item) => item.state === "connected").length,
     attention: visible.filter((item) => item.state === "attention").length,
     available: visible.filter((item) => item.state === "available" || item.state === "soon").length,
+    purchased: visible.filter((item) => item.purchased).length,
   };
 }

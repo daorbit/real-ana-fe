@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { CloseButton, SegmentedControl, Select, TextInput } from "@mantine/core";
-import { LayoutGrid, Search } from "lucide-react";
+import { Gem, LayoutGrid, Search } from "lucide-react";
 import { ALL_CATEGORIES, type ConnectionFilter, type StatusFilter } from "../../lib/filter";
 import classes from "./ConnectionsToolbar.module.css";
 
@@ -9,6 +9,7 @@ const STATUS_LABELS: { value: StatusFilter; label: string; short: string }[] = [
   { value: "connected", label: "Connected", short: "On" },
   { value: "attention", label: "Needs attention", short: "Issues" },
   { value: "available", label: "Not connected", short: "Off" },
+  { value: "purchased", label: "Purchased", short: "Bought" },
 ];
 
 interface Props {
@@ -74,7 +75,8 @@ export function ConnectionsToolbar({ filter, counts, categories, onChange }: Pro
         data={STATUS_LABELS.map((option) => ({
           value: option.value,
           label: (
-            <span>
+            <span className={classes.option}>
+              {option.value === "purchased" && <Gem size={13} className={classes.gem} aria-hidden />}
               <span className={classes.full}>{option.label}</span>
               <span className={classes.short}>{option.short}</span>
               {counts && <span className={classes.count}>{counts[option.value]}</span>}

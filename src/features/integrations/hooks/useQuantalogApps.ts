@@ -8,7 +8,7 @@ import type { WorkspaceAppId } from "@/shared/types";
 import { CATEGORY_TITLE } from "../lib/catalog";
 import { tileState, type Searchable } from "../lib/filter";
 import { appOffered, quantalogAppTiles } from "../lib/quantalogApps";
-import { PAID_APP_IDS, appUnlocked } from "../lib/paidApps";
+import { PAID_APP_IDS, appPurchased, appUnlocked } from "../lib/paidApps";
 
 export function useQuantalogApps() {
   const apps = useWorkspaceApps();
@@ -28,12 +28,18 @@ export function useQuantalogApps() {
 
   const items = useMemo(
     () =>
-      quantalogAppTiles(apps, prices).map(({ info, tile }) => ({
+      quantalogAppTiles(apps, prices, (id) => appPurchased(active?.apps, id)).map(({ info, tile }) => ({
         info,
         tile,
-        entry: { name: tile.name, description: tile.description, group: CATEGORY_TITLE.quantalog, state: tileState(tile) } as Searchable,
+        entry: {
+          name: tile.name,
+          description: tile.description,
+          group: CATEGORY_TITLE.quantalog,
+          state: tileState(tile),
+          purchased: tile.purchased,
+        } as Searchable,
       })),
-    [apps, prices],
+    [apps, prices, active?.apps],
   );
   const entries = useMemo(() => items.map((item) => item.entry), [items]);
   return { items, entries };

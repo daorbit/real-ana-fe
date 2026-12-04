@@ -4,7 +4,8 @@ import { ExternalLink, type Home } from "lucide-react";
 import { prefetchRoute } from "@/app/routePrefetch";
 import { isPlainLeftClick, transitionTo } from "@/app/viewTransition";
 import { LinkLogo } from "./LinkLogo";
-import type { NavTone } from "./navItems";
+import { NavPurchasedGem } from "./NavPurchasedGem";
+import type { NavItem, NavTone } from "./navItems";
 
 /**
  * One row of the rail.
@@ -23,6 +24,7 @@ export function NavLink({
   quiet,
   active,
   collapsed,
+  app,
 }: {
   to: string;
   label: string;
@@ -33,6 +35,7 @@ export function NavLink({
   quiet?: boolean;
   active: boolean;
   collapsed?: boolean;
+  app?: NavItem["app"];
 }) {
   const navigate = useNavigate();
   const iconSize = collapsed || image ? 18 : 16;
@@ -71,10 +74,11 @@ export function NavLink({
         )}
       </span>
       {!collapsed && (
-        <Text fz={13} fw={active ? 600 : 450} lh={1.4} truncate>
+        <Text fz={13} fw={500} lh={1.4} truncate>
           {label}
         </Text>
       )}
+      {!collapsed && app && <NavPurchasedGem item={{ app }} size={12} />}
     </UnstyledButton>
   );
 
@@ -112,7 +116,7 @@ export function ExternalNavLink({
       </span>
       {!collapsed && (
         <>
-          <Text fz={13} fw={450} lh={1.4} truncate>
+          <Text fz={13} fw={500} lh={1.4} truncate>
             {label}
           </Text>
           <ExternalLink size={12} className="nav-link-meta" />

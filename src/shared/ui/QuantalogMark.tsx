@@ -1,6 +1,6 @@
 import classes from "./QuantalogMark.module.css";
 
-export function QuantalogMark({ size = 32 }: { size?: number }) {
+export function QuantalogMark({ size = 32, className }: { size?: number; className?: string }) {
   return (
     <img
       src="/brand-mark.png"
@@ -9,7 +9,7 @@ export function QuantalogMark({ size = 32 }: { size?: number }) {
       height={size}
       decoding="sync"
       fetchPriority="high"
-      className={classes.mark}
+      className={[classes.mark, className].filter(Boolean).join(" ")}
     />
   );
 }

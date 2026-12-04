@@ -35,7 +35,7 @@ export function NavTreeNode({
   return (
     <div className={classes.node}>
       <div className={classes.head}>
-        <NavLink to={item.to} label={label} icon={item.icon} image={navImage(item)} tone={item.tone} active={active} />
+        <NavLink to={item.to} label={label} icon={item.icon} image={navImage(item)} tone={item.tone} active={active} app={item.app} />
         <UnstyledButton
           className={classes.toggle}
           onClick={toggle}

@@ -108,6 +108,7 @@ function NavGroupBlock({
         quiet={n.quiet}
         active={active}
         collapsed={collapsed}
+        app={n.app}
       />
     );
   });

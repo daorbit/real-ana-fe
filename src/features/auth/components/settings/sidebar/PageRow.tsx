@@ -2,6 +2,7 @@ import { ActionIcon, Switch, Tooltip } from "@mantine/core";
 import { Pin } from "lucide-react";
 import type { NavItem } from "@/app/shell/navItems";
 import { NavItemIcon } from "@/app/shell/NavItemIcon";
+import { NavPurchasedGem } from "@/app/shell/NavPurchasedGem";
 import classes from "./Sidebar.module.css";
 
 export function PageRow({
@@ -32,6 +33,7 @@ export function PageRow({
           <NavItemIcon item={item} size={16} />
         </span>
         <span className={classes.rowLabel}>{label}</span>
+        <NavPurchasedGem item={item} />
       </span>
       <span className={classes.pageSection}>{section}</span>
       <span className={classes.cell}>

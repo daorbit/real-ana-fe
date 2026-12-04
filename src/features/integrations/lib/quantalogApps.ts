@@ -343,7 +343,12 @@ export function appOffered(id: WorkspaceAppId): boolean {
   return WORKSPACE_APP_IDS.includes(id) && !appComingSoon(id);
 }
 
-export function quantalogAppTile(info: WorkspaceAppInfo, enabled: boolean, price?: string): IntegrationTile {
+export function quantalogAppTile(
+  info: WorkspaceAppInfo,
+  enabled: boolean,
+  price?: string,
+  purchased = false,
+): IntegrationTile {
   const soon = appComingSoon(info.id);
   const on = enabled && !soon;
   return {
@@ -357,15 +362,18 @@ export function quantalogAppTile(info: WorkspaceAppInfo, enabled: boolean, price
     account: on ? `${info.navLabel}, ${info.location}` : undefined,
     price: on || soon ? undefined : price,
     soon,
+    purchased: purchased && !soon,
+    appId: info.id,
   };
 }
 
 export function quantalogAppTiles(
   apps: EnabledApps,
   prices: Partial<Record<WorkspaceAppId, string>> = {},
+  isPurchased: (id: WorkspaceAppId) => boolean = () => false,
 ): { info: WorkspaceAppInfo; tile: IntegrationTile }[] {
   return WORKSPACE_APP_IDS.filter(appAvailable).map((id) => ({
     info: WORKSPACE_APP_INFO[id],
-    tile: quantalogAppTile(WORKSPACE_APP_INFO[id], apps[id], prices[id]),
+    tile: quantalogAppTile(WORKSPACE_APP_INFO[id], apps[id], prices[id], isPurchased(id)),
   }));
 }

@@ -5,6 +5,7 @@ import { BrandMark, CARD_MARK_SIZE } from "./logos/BrandMarks";
 import { appGuideUrl } from "../lib/links";
 import { useJustConnected } from "../hooks/useJustConnected";
 import { ConnectionFooter, type FooterTone } from "./ConnectionFooter";
+import { NavPurchasedGem } from "@/app/shell/NavPurchasedGem";
 import type { IntegrationTile } from "../types";
 import classes from "./IntegrationTileCard.module.css";
 
@@ -58,6 +59,7 @@ function footerFor(tile: IntegrationTile): Footer {
 }
 
 function ModeBadge({ tile }: { tile: IntegrationTile }) {
+  if (tile.appId) return <NavPurchasedGem item={{ app: tile.appId }} size={15} />;
   if (tile.kind !== "payment" || !tile.enabled) return null;
   const live = tile.account === "Live mode";
   return (
