@@ -1,20 +1,23 @@
 import { Button } from "@mantine/core";
-import { Lock, ShieldCheck } from "lucide-react";
-import { GoogleMark } from "@/shared/ui/GoogleMark";
-import { StartHero, StartScreen } from "@/shared/ui/start/StartScreen";
-import { SearchStartGuide } from "./start/SearchStartGuide";
-import classes from "./connect.module.css";
+import { ConnectStart } from "@/features/integrations/components/serviceAccount/ConnectStart";
+import { ConnectStepCard } from "@/features/integrations/components/serviceAccount/ConnectStepCard";
+import { ServiceAccountSetup } from "@/features/integrations/components/serviceAccount/ServiceAccountSetup";
+import { PropertyChooser } from "@/features/integrations/components/searchConsole/PropertyChooser";
+import { SEARCH_CONSOLE_STEPS, SEARCH_CONSOLE_URL } from "@/features/integrations/lib/serviceAccountSteps";
 
 export type ConnectVariant = "connect" | "ask-admin" | "not-configured" | "reconnect";
+
+const LOGO = "/brands/google-search-console.svg";
+const NOTE = "No Google sign-in. Quantalog only reads your property, and you can remove its access at any time.";
 
 const COPY: Record<ConnectVariant, { title: string; body: string }> = {
   connect: {
     title: "See how people find you on Google",
-    body: "Give Quantalog's email access to your Search Console property to see the searches that bring visitors in, where you rank for them, and which pages Google has indexed, right next to your traffic.",
+    body: "Clicks, rankings, search queries and indexed pages from Google Search Console, right next to your traffic.",
   },
   "ask-admin": {
     title: "Search visibility isn't connected yet",
-    body: "A workspace admin can connect Google Search Console to show clicks, impressions, rankings and the queries people search for.",
+    body: "A workspace admin can connect Google Search Console to show clicks, rankings and the searches that bring people in.",
   },
   "not-configured": {
     title: "Search visibility isn't available yet",
@@ -22,51 +25,60 @@ const COPY: Record<ConnectVariant, { title: string; body: string }> = {
   },
   reconnect: {
     title: "Quantalog lost access to Search Console",
-    body: "Check that Quantalog's email is still added to your property in Search Console, then open the setup to link it again.",
+    body: "Check that Quantalog's email is still a user on your property in Search Console, then link it again.",
   },
 };
 
-const WITH_GUIDE: ConnectVariant[] = ["connect", "ask-admin"];
-
-export function SearchConsoleConnectCard({
-  variant,
-  message,
-  onConnect,
-  connecting = false,
-}: {
+interface Props {
   variant: ConnectVariant;
   message?: string;
-  onConnect?: () => void;
-  connecting?: boolean;
-}) {
+  workspaceId?: string;
+  siteId?: string;
+  email?: string;
+  onRetry?: () => void;
+  retrying?: boolean;
+}
+
+export function SearchConsoleConnectCard({ variant, message, workspaceId, siteId, email, onRetry, retrying }: Props) {
   const copy = COPY[variant];
-  const canConnect = (variant === "connect" || variant === "reconnect") && onConnect;
+  const canSetUp = (variant === "connect" || variant === "reconnect") && workspaceId && siteId;
 
   return (
-    <StartScreen>
-      <StartHero id="search-connect-title" icon={<GoogleMark size={28} />} title={copy.title} text={message || copy.body}>
-        {canConnect && (
-          <Button size="md" loading={connecting} onClick={onConnect} className={classes.cta}>
-            {variant === "reconnect" ? "Open setup" : "Set up Search Console"}
+    <ConnectStart
+      logo={LOGO}
+      title={copy.title}
+      text={message || copy.body}
+      note={canSetUp ? NOTE : undefined}
+      action={
+        variant === "reconnect" && onRetry ? (
+          <Button size="md" variant="default" loading={retrying} onClick={onRetry}>
+            Check again
           </Button>
-        )}
-
-        {canConnect && (
-          <span className={classes.trust}>
-            <ShieldCheck size={13} />
-            No Google sign-in · Data comes straight from Google · Remove access anytime
-          </span>
-        )}
-
-        {variant === "ask-admin" && (
-          <span className={classes.trust}>
-            <Lock size={13} />
-            Only workspace admins can connect Search Console.
-          </span>
-        )}
-      </StartHero>
-
-      {WITH_GUIDE.includes(variant) && <SearchStartGuide />}
-    </StartScreen>
+        ) : undefined
+      }
+    >
+      {canSetUp && (
+        <>
+          <ConnectStepCard
+            title="Add Quantalog to Search Console"
+            text="In Search Console, open Settings, then Users and permissions, and add this email with Restricted access."
+          >
+            <ServiceAccountSetup
+              email={email ?? ""}
+              steps={SEARCH_CONSOLE_STEPS}
+              showSteps={false}
+              consoleUrl={SEARCH_CONSOLE_URL}
+              consoleLabel="Open Search Console"
+            />
+          </ConnectStepCard>
+          <ConnectStepCard
+            title="Link your property"
+            text="Once the email is added, pick the property for this website."
+          >
+            <PropertyChooser workspaceId={workspaceId} siteId={siteId} inline onDone={() => undefined} />
+          </ConnectStepCard>
+        </>
+      )}
+    </ConnectStart>
   );
 }

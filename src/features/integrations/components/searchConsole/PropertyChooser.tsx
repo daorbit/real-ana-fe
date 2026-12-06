@@ -13,10 +13,11 @@ interface Props {
   workspaceId: string;
   siteId: string;
   current?: string;
+  inline?: boolean;
   onDone: () => void;
 }
 
-export function PropertyChooser({ workspaceId, siteId, current, onDone }: Props) {
+export function PropertyChooser({ workspaceId, siteId, current, inline, onDone }: Props) {
   const { data, isLoading, isFetching, error, refetch } = useGetSearchConsolePropertiesQuery({ workspaceId, siteId });
   const [link, { isLoading: linking }] = useLinkSearchConsolePropertyMutation();
   const [selected, setSelected] = useState<string | null>(current ?? null);
@@ -56,15 +57,17 @@ export function PropertyChooser({ workspaceId, siteId, current, onDone }: Props)
       >
         Refresh
       </Button>
-      <Button type="button" size="compact-sm" variant="subtle" color="gray" onClick={onDone}>
-        Cancel
-      </Button>
+      {!inline && (
+        <Button type="button" size="compact-sm" variant="subtle" color="gray" onClick={onDone}>
+          Cancel
+        </Button>
+      )}
     </Group>
   );
 
   if (error) {
     return (
-      <div className={classes.chooser}>
+      <div className={classes.chooser} data-inline={inline || undefined}>
         <Text size="sm" c="dimmed">
           {errMessage(error, "Could not load your Search Console properties.")}
         </Text>
@@ -75,7 +78,7 @@ export function PropertyChooser({ workspaceId, siteId, current, onDone }: Props)
 
   if (!isLoading && properties.length === 0) {
     return (
-      <div className={classes.chooser}>
+      <div className={classes.chooser} data-inline={inline || undefined}>
         <Text size="sm" fw={600}>
           Quantalog can't see a property for {domain} yet
         </Text>
@@ -89,7 +92,7 @@ export function PropertyChooser({ workspaceId, siteId, current, onDone }: Props)
   }
 
   return (
-    <div className={classes.chooser}>
+    <div className={classes.chooser} data-inline={inline || undefined}>
       <div className={classes.chooserRow}>
         <Select
           className={classes.select}
@@ -102,9 +105,11 @@ export function PropertyChooser({ workspaceId, siteId, current, onDone }: Props)
           allowDeselect={false}
           comboboxProps={{ withinPortal: true }}
         />
-        <Button type="button" variant="default" onClick={onDone} disabled={linking}>
-          Cancel
-        </Button>
+        {!inline && (
+          <Button type="button" variant="default" onClick={onDone} disabled={linking}>
+            Cancel
+          </Button>
+        )}
         <Button
           type="button"
           disabled={!selected || selected === current}

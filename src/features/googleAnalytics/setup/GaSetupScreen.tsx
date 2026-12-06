@@ -1,78 +1,63 @@
-import { Link } from "react-router-dom";
-import { Button, Group } from "@mantine/core";
-import { BookOpen, ShieldCheck } from "lucide-react";
-import { docsUrl, DOCS_SLUGS } from "@/shared/lib/docsSlugs";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { Button } from "@mantine/core";
+import { useGetGoogleAnalyticsStatusQuery } from "@/app/store";
 import { usePermissions } from "@/features/workspace/context";
-import { appsPath } from "@/features/integrations/lib/appsPath";
-import { GA_APP_ID } from "@/features/googleAnalytics/gaApp";
 import type { GaSource } from "@/features/googleAnalytics/widgets/useGaWidgetSource";
 import { gaSetupCopy } from "@/features/googleAnalytics/setup/gaSetupCopy";
-import { useGaSetupConnect } from "@/features/googleAnalytics/setup/useGaSetupConnect";
-import { GaSetupSteps } from "@/features/googleAnalytics/setup/GaSetupSteps";
-import { GaSetupFeatures } from "@/features/googleAnalytics/setup/GaSetupFeatures";
-import classes from "@/features/googleAnalytics/setup/gaSetup.module.css";
+import { ConnectStart } from "@/features/integrations/components/serviceAccount/ConnectStart";
+import { ConnectStepCard } from "@/features/integrations/components/serviceAccount/ConnectStepCard";
+import { ServiceAccountSetup } from "@/features/integrations/components/serviceAccount/ServiceAccountSetup";
+import { GaPropertyForm } from "@/features/integrations/components/googleAnalytics/GaPropertyForm";
+import { GOOGLE_ANALYTICS_STEPS, GOOGLE_ANALYTICS_URL } from "@/features/integrations/lib/serviceAccountSteps";
 
 const GA_LOGO = "/brands/google-analytics.svg";
+const NOTE = "No Google sign-in. Quantalog reads your property as a Viewer and never changes your GA4 settings.";
 
-function SetupAction({ action, label }: { action: string | null; label: string }) {
-  const { connect, connecting, refresh } = useGaSetupConnect();
-  if (action === "connect") {
-    return (
-      <Button size="md" loading={connecting} onClick={connect}>
-        {label}
-      </Button>
-    );
-  }
-  if (action === "choose") {
-    return (
-      <Button size="md" component={Link} to={appsPath(GA_APP_ID)}>
-        {label}
-      </Button>
-    );
-  }
-  if (action === "retry") {
-    return (
-      <Button size="md" onClick={refresh}>
-        {label}
-      </Button>
-    );
-  }
-  return null;
-}
-
-export function GaSetupScreen({ source }: { source: GaSource }) {
+export function GaSetupScreen({ workspaceId, source }: { workspaceId?: string; source: GaSource }) {
   const { canAdmin } = usePermissions();
   const copy = gaSetupCopy(source, canAdmin);
+  const { data: status, isFetching, refetch } = useGetGoogleAnalyticsStatusQuery(workspaceId ?? skipToken);
+  const setup = copy.action === "setup" && workspaceId;
 
   return (
-    <div className={classes.screen}>
-      <section className={classes.hero}>
-        <img src={GA_LOGO} alt="" width={56} height={56} className={classes.logo} />
-        <h2 className={classes.title}>{copy.title}</h2>
-        <p className={classes.text}>{copy.text}</p>
-        <Group gap="sm" justify="center" className={classes.actions}>
-          <SetupAction action={copy.action} label={copy.actionLabel} />
-          <Button
-            size="md"
-            variant="default"
-            component="a"
-            href={docsUrl(DOCS_SLUGS.googleAnalytics)}
-            target="_blank"
-            rel="noreferrer"
-            leftSection={<BookOpen size={16} />}
-          >
-            How it works
+    <ConnectStart
+      logo={GA_LOGO}
+      title={copy.title}
+      text={copy.text}
+      note={setup ? NOTE : undefined}
+      action={
+        copy.action === "retry" ? (
+          <Button size="md" loading={isFetching} onClick={() => void refetch()}>
+            Try again
           </Button>
-        </Group>
-      </section>
-
-      {copy.step !== null && <GaSetupSteps current={copy.step} />}
-      <GaSetupFeatures />
-
-      <p className={classes.note}>
-        <ShieldCheck size={14} />
-        No Google sign-in. Quantalog reads your property as a Viewer, never changes your GA4 settings, and you can disconnect at any time in Apps.
-      </p>
-    </div>
+        ) : undefined
+      }
+    >
+      {setup && (
+        <>
+          <ConnectStepCard
+            title="Add Quantalog to GA4"
+            text="In GA4, open Admin, then Property access management, and add this email as a Viewer."
+          >
+            <ServiceAccountSetup
+              email={status?.serviceAccountEmail ?? ""}
+              steps={GOOGLE_ANALYTICS_STEPS}
+              showSteps={false}
+              consoleUrl={GOOGLE_ANALYTICS_URL}
+              consoleLabel="Open Google Analytics"
+            />
+          </ConnectStepCard>
+          <ConnectStepCard
+            title="Connect your property"
+            text="Paste the property ID and Quantalog checks that it can read it."
+          >
+            <GaPropertyForm
+              workspaceId={workspaceId}
+              current={status?.connection?.propertyId || undefined}
+            />
+          </ConnectStepCard>
+        </>
+      )}
+    </ConnectStart>
   );
 }

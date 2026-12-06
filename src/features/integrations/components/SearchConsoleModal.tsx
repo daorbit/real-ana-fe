@@ -89,12 +89,17 @@ function Body({ workspaceId, status, canManage }: { workspaceId: string; status:
       />
       {canManage && (
         <StudioSection
-          title="Give Quantalog access"
-          description="Do this once for each Search Console property you want to see here."
+          title={live ? "Quantalog's access" : "Give Quantalog access"}
+          description={
+            live
+              ? "Add this email to any other property you want to link here."
+              : "Do this once for each Search Console property you want to see here."
+          }
         >
           <ServiceAccountSetup
             email={status.serviceAccountEmail}
             steps={SEARCH_CONSOLE_STEPS}
+            showSteps={!live}
             consoleUrl={SEARCH_CONSOLE_URL}
             consoleLabel="Open Search Console"
           />

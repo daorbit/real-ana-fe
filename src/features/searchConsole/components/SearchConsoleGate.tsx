@@ -10,10 +10,8 @@ import { confirmDelete, errMessage, notify } from "@/shared/lib/notify";
 import { useDemo } from "@/features/demo/context";
 import { demoSearchConsoleStatus, DEMO_PROPERTY_URL } from "@/features/demo/demoSearchConsole";
 import { SearchConsoleConnectCard } from "./SearchConsoleConnectCard";
-import { SearchConsolePropertyPicker } from "./SearchConsolePropertyPicker";
 import { ConsoleSkeleton } from "./SearchSkeletons";
 import type { SearchConsoleTabId } from "../searchConsoleTabs";
-import { useSearchConsoleConnect } from "../useSearchConsoleConnect";
 
 export type SearchConsoleLink = {
   propertyUrl: string;
@@ -43,11 +41,9 @@ export function SearchConsoleGate({
   );
   const { canAdmin } = usePermissions();
 
-  const { data: status, isLoading, isFetching } = useGetSearchConsoleStatusQuery(workspaceId, {
+  const { data: status, isLoading, isFetching, refetch } = useGetSearchConsoleStatusQuery(workspaceId, {
     skip: !workspaceId,
   });
-  const { connect } = useSearchConsoleConnect();
-  const connecting = isFetching;
   const [unlink] = useUnlinkSearchConsolePropertyMutation();
   const [disconnect] = useDisconnectSearchConsoleMutation();
 
@@ -63,10 +59,22 @@ export function SearchConsoleGate({
 
   if (!status.configured) return framed(<SearchConsoleConnectCard variant="not-configured" />);
 
+  const setup = (variant: "connect" | "reconnect", message?: string) => (
+    <SearchConsoleConnectCard
+      variant={variant}
+      message={message}
+      workspaceId={workspaceId}
+      siteId={siteId}
+      email={status.serviceAccountEmail}
+      onRetry={() => void refetch()}
+      retrying={isFetching}
+    />
+  );
+
   if (!status.connected || !status.connection) {
     return framed(
       canAdmin ? (
-        <SearchConsoleConnectCard variant="connect" onConnect={connect} connecting={connecting} />
+        setup("connect")
       ) : (
         <SearchConsoleConnectCard variant="ask-admin" />
       ),
@@ -76,7 +84,7 @@ export function SearchConsoleGate({
   if (status.connection.status !== "active") {
     return framed(
       canAdmin ? (
-        <SearchConsoleConnectCard variant="reconnect" onConnect={connect} connecting={connecting} />
+        setup("reconnect", status.connection.statusMessage)
       ) : (
         <SearchConsoleConnectCard variant="ask-admin" message={status.connection.statusMessage} />
       ),
@@ -88,12 +96,7 @@ export function SearchConsoleGate({
   if (!link) {
     return framed(
       canAdmin ? (
-        <SearchConsolePropertyPicker
-          workspaceId={workspaceId}
-          siteId={siteId}
-          googleEmail={status.connection.googleEmail}
-          onOpenSetup={connect}
-        />
+        setup("connect")
       ) : (
         <SearchConsoleConnectCard
           variant="ask-admin"

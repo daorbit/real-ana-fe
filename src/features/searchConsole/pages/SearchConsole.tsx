@@ -10,7 +10,7 @@ import { SearchConsoleGate } from "../components/SearchConsoleGate";
 import { SearchConsoleBody } from "../components/SearchConsoleBody";
 import { SearchPageHeader } from "../components/SearchPageHeader";
 import { ConsoleSkeleton } from "../components/SearchSkeletons";
-import { SearchStartPanel } from "../components/start/SearchStartPanel";
+import { SearchNoSiteStart } from "../components/start/SearchNoSiteStart";
 import { resolveTab, type SearchConsoleTabId } from "../searchConsoleTabs";
 
 export default function SearchConsole() {
@@ -62,7 +62,7 @@ export default function SearchConsole() {
         {loading || sitesLoading ? (
           <ConsoleSkeleton tab={tab} />
         ) : !site && !(sitesFailed && !sites.length) ? (
-          <SearchStartPanel canEdit={canEdit} />
+          <SearchNoSiteStart canEdit={canEdit} />
         ) : (
           <SitesLoadError onRetry={() => void refetchSites()} retrying={sitesFetching} />
         )}

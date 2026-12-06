@@ -78,10 +78,18 @@ function Body({ workspaceId, status, canManage }: { workspaceId: string; status:
       />
       {canManage && (
         <>
-          <StudioSection title="Give Quantalog access" description="Do this once in Google Analytics.">
+          <StudioSection
+            title={propertyId ? "Quantalog's access" : "Give Quantalog access"}
+            description={
+              propertyId
+                ? "Quantalog reads your property as this Viewer. Remove it in GA4 to stop access."
+                : "Do this once in Google Analytics."
+            }
+          >
             <ServiceAccountSetup
               email={status.serviceAccountEmail}
               steps={GOOGLE_ANALYTICS_STEPS}
+              showSteps={!propertyId}
               consoleUrl={GOOGLE_ANALYTICS_URL}
               consoleLabel="Open Google Analytics"
             />

@@ -1,11 +1,18 @@
 import type { ReactElement } from "react";
 import { Webhook } from "lucide-react";
-import { GoogleMark } from "@/shared/ui/GoogleMark";
 import { appLogoUrl } from "@/shared/lib/appLogo";
 import classes from "./Logos.module.css";
 
 interface MarkProps {
   size?: number;
+}
+
+function SearchConsoleMark({ size = 24 }: MarkProps) {
+  return <img src="/brands/google-search-console.svg" width={size} height={size} alt="Google Search Console" className={classes.logo} />;
+}
+
+function GoogleAnalyticsMark({ size = 24 }: MarkProps) {
+  return <img src="/brands/google-analytics.svg" width={size} height={size} alt="Google Analytics" className={classes.logo} />;
 }
 
 function BrevoMark({ size = 24 }: MarkProps) {
@@ -245,8 +252,8 @@ const MARKS: Record<string, (props: MarkProps) => ReactElement> = {
   telegram: TelegramMark,
   "google-calendar": GoogleCalendarMark,
   "google-sheets": GoogleSheetsMark,
-  "search-console": ({ size = 24 }: MarkProps) => <GoogleMark size={size} />,
-  "google-analytics": ({ size = 24 }: MarkProps) => <GoogleMark size={size} />,
+  "search-console": SearchConsoleMark,
+  "google-analytics": GoogleAnalyticsMark,
   claude: appMark("claude.svg", "Claude"),
   chatgpt: appMark("openai-chatgpt.svg", "ChatGPT"),
   razorpay: RazorpayMark,

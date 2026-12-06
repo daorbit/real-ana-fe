@@ -1,16 +1,14 @@
 import type { GaSource } from "@/features/googleAnalytics/widgets/useGaWidgetSource";
 
-export type GaSetupAction = "connect" | "choose" | "retry" | null;
+export type GaSetupAction = "setup" | "retry" | null;
 
 export type GaSetupCopy = {
   title: string;
   text: string;
-  step: 0 | 1 | null;
   action: GaSetupAction;
-  actionLabel: string;
 };
 
-const ASK_ADMIN = "Ask a workspace admin to connect it from Apps. Once it's set up, everyone here sees the same board.";
+const ASK_ADMIN = "Ask a workspace admin to connect it. Once it's set up, everyone here sees the same board.";
 
 export function gaSetupCopy(source: GaSource, canAdmin: boolean): GaSetupCopy {
   switch (source.kind) {
@@ -20,45 +18,33 @@ export function gaSetupCopy(source: GaSource, canAdmin: boolean): GaSetupCopy {
         text: canAdmin
           ? source.message || "Check that Quantalog's email still has Viewer access to your GA4 property."
           : ASK_ADMIN,
-        step: 0,
-        action: canAdmin ? "connect" : null,
-        actionLabel: "Open setup",
+        action: canAdmin ? "setup" : null,
       };
     case "choose":
       return {
         title: "Pick your GA4 property",
-        text: canAdmin
-          ? "Paste the GA4 property ID this workspace should show."
-          : ASK_ADMIN,
-        step: 1,
-        action: canAdmin ? "choose" : null,
-        actionLabel: "Choose property",
+        text: canAdmin ? "Paste the GA4 property ID this workspace should show." : ASK_ADMIN,
+        action: canAdmin ? "setup" : null,
       };
     case "not-configured":
       return {
         title: "Google Analytics isn't available here",
         text: "This Quantalog deployment has no Google service account yet, so GA4 can't be connected.",
-        step: null,
         action: null,
-        actionLabel: "",
       };
     case "error":
       return {
         title: "Couldn't check your connection",
         text: "Quantalog couldn't read the Google Analytics status. Check your connection and try again.",
-        step: null,
         action: "retry",
-        actionLabel: "Try again",
       };
     default:
       return {
         title: "See your GA4 numbers in Quantalog",
         text: canAdmin
-          ? "Add Quantalog's email as a Viewer on your GA4 property to put users, sessions, channels, pages and live visitors on one board, next to the rest of your growth data."
+          ? "Users, sessions, channels, pages and live visitors from Google Analytics, on one board next to the rest of your growth data."
           : ASK_ADMIN,
-        step: 0,
-        action: canAdmin ? "connect" : null,
-        actionLabel: "Set up Google Analytics",
+        action: canAdmin ? "setup" : null,
       };
   }
 }

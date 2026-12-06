@@ -3,7 +3,7 @@ import { Button, TextInput } from "@mantine/core";
 import { ShieldCheck } from "lucide-react";
 import { useSetGoogleAnalyticsPropertyMutation } from "@/app/store";
 import { errMessage, notify } from "@/shared/lib/notify";
-import classes from "../searchConsole/SearchConsole.module.css";
+import classes from "./GaPropertyForm.module.css";
 
 const PROPERTY_ID = /^\d{4,20}$/;
 
@@ -30,28 +30,26 @@ export function GaPropertyForm({ workspaceId, current }: Props) {
 
   return (
     <form
-      className={classes.chooserRow}
+      className={classes.card}
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
       }}
     >
       <TextInput
-        className={classes.select}
+        className={classes.field}
+        classNames={{ input: classes.input, label: classes.label, description: classes.description }}
         label="GA4 property ID"
+        description="In GA4, open Admin, then Property details."
         placeholder="123456789"
         inputMode="numeric"
         translate="no"
+        size="md"
         value={value}
         onChange={(event) => setValue(event.currentTarget.value)}
       />
-      <Button
-        type="submit"
-        leftSection={<ShieldCheck size={15} />}
-        disabled={!valid || propertyId === current}
-        loading={saving}
-      >
-        Check access
+      <Button type="submit" size="md" leftSection={<ShieldCheck size={16} />} disabled={!valid} loading={saving}>
+        {current && propertyId === current ? "Check again" : "Check access"}
       </Button>
     </form>
   );

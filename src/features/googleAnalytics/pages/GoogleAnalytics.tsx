@@ -95,7 +95,7 @@ export default function GoogleAnalytics() {
       {source.kind === "loading" ? (
         <Bricks rows={LOADING_ROWS} />
       ) : source.kind !== "ready" ? (
-        <GaSetupScreen source={source} />
+        <GaSetupScreen workspaceId={workspaceId} source={source} />
       ) : (
         <GaBoardControls.Provider value={controls}>
           <GaBoardWorkspace

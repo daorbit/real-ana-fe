@@ -3527,7 +3527,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 
 .connection-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(262px, calc((100% - 56px) / 5)), 1fr));
   gap: 14px;
 }
 
