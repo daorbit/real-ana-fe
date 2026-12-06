@@ -1,24 +1,16 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import { Button } from "@mantine/core";
-import { Globe, Link2Off, Lock, Link2, SearchX, TriangleAlert } from "lucide-react";
+import { CloudOff, Globe, Link2Off, Lock, Link2, SearchX } from "lucide-react";
 import { GoogleMark } from "@/shared/ui/GoogleMark";
 import { usePermissions } from "@/features/workspace/context";
 import { useSearchWidgetsConnect } from "@/features/searchConsole/widgets/searchWidgetsContext";
 import { WidgetNoticeView, type WidgetNotice as Notice } from "@/shared/ui/sourceWidget/WidgetNoticeView";
+import { NoticeLink as LinkAction, NoticeRetry } from "@/shared/ui/sourceWidget/NoticeButtons";
 import type { SearchSource } from "@/features/searchConsole/widgets/useSearchWidgetSource";
 import type { SearchFailure } from "@/features/searchConsole/widgets/useSearchWidgetData";
 import { ADD_SITE_PATH } from "@/features/workspace/paths";
 
 const SEARCH_PAGE = "/app/search-visibility";
-
-function LinkAction({ to, label }: { to: string; label: string }) {
-  return (
-    <Button component={Link} to={to} size="xs" variant="default">
-      {label}
-    </Button>
-  );
-}
 
 function useConnectAction(label: string): ReactNode {
   const { canAdmin } = usePermissions();
@@ -26,7 +18,7 @@ function useConnectAction(label: string): ReactNode {
   if (!canAdmin) return null;
   if (!ctx) return <LinkAction to={SEARCH_PAGE} label={label} />;
   return (
-    <Button size="xs" variant="default" leftSection={<GoogleMark size={13} />} loading={ctx.connecting} onClick={ctx.connect}>
+    <Button size="xs" variant="outline" leftSection={<GoogleMark size={13} />} loading={ctx.connecting} onClick={ctx.connect}>
       {label}
     </Button>
   );
@@ -54,13 +46,13 @@ export function SearchWidgetNotice({
   const reconnectAction = useConnectAction("Reconnect");
   const askAdmin = "Ask a workspace admin to set it up.";
 
-  const retry = onRetry ? <Button size="xs" variant="default" onClick={onRetry}>Try again</Button> : undefined;
+  const retry = onRetry ? <NoticeRetry onRetry={onRetry} /> : undefined;
 
   let notice: Notice | null = null;
   if (failure?.kind === "upgrade") {
     notice = { icon: Lock, title: "Not on your plan", text: failure.message, action: <LinkAction to="/app/billing" label="See plans" /> };
   } else if (failure) {
-    notice = { icon: TriangleAlert, title: "Couldn't load Google data", text: failure.message, action: retry, warn: true };
+    notice = { icon: CloudOff, title: "Google data isn't available", text: failure.message, action: retry };
   } else if (empty) {
     notice = { icon: SearchX, title: emptyTitle ?? "No search data yet", text: emptyText ?? "New Google properties take a few days to fill in." };
   } else if (source?.kind === "connect") {
@@ -90,7 +82,7 @@ export function SearchWidgetNotice({
   } else if (source?.kind === "not-configured") {
     notice = { icon: SearchX, title: "Search visibility unavailable", text: "Google Search isn't set up on this deployment." };
   } else if (source?.kind === "error") {
-    notice = { icon: TriangleAlert, title: "Couldn't check Google", text: "Search visibility status didn't load.", warn: true };
+    notice = { icon: CloudOff, title: "Couldn't check Google", text: "Search visibility status didn't load.", action: retry };
   }
 
   if (!notice) return null;

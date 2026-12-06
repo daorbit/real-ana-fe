@@ -35,6 +35,5 @@ export function prefetchWorkspaceData(dispatch: AppDispatch, workspaceId: string
   const sites = ALL_SITES;
   dispatch(api.util.prefetch("getStats", { workspaceId, range: "24h", sites }, {}));
   dispatch(api.util.prefetch("getLive", { workspaceId, sites }, {}));
-  dispatch(api.util.prefetch("getLayout", workspaceId, {}));
   dispatch(api.util.prefetch("getSites", workspaceId, {}));
 }

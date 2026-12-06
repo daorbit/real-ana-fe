@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { Loader } from "@mantine/core";
-import { ChartNoAxesColumn, RotateCw } from "lucide-react";
+import { ChartNoAxesColumn, CloudOff, RotateCw } from "lucide-react";
 import { EmptyState } from "@/shared/ui/EmptyState";
-import { ErrorState } from "@/shared/ui/ErrorState";
 import { GaWidgetNotice } from "@/features/googleAnalytics/widgets/GaWidgetNotice";
 import type { GaFailure } from "@/features/googleAnalytics/widgets/useGaWidgetData";
 import { useGaBoard } from "@/features/googleAnalytics/board/GaBoardContext";
@@ -31,7 +30,13 @@ export function GaPanelState({ loading, failure, retry, retrying = false, empty,
   if (failure) {
     return (
       <div className={classes.center}>
-        <ErrorState compact title="Couldn't load this widget" description={failure.message} onRetry={retry} retrying={retrying} />
+        <EmptyState
+          compact
+          icon={CloudOff}
+          title="This widget isn't available right now"
+          description={failure.message}
+          action={{ label: "Try again", icon: RotateCw, onClick: retry, loading: retrying }}
+        />
       </div>
     );
   }

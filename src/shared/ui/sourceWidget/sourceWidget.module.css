@@ -13,6 +13,10 @@
   margin-bottom: var(--mantine-spacing-md);
 }
 
+.head[data-docked] {
+  justify-content: flex-end;
+}
+
 .title {
   display: flex;
   align-items: center;
@@ -56,88 +60,62 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   height: 100%;
-  min-height: 150px;
-  padding: 8px;
+  min-height: 200px;
+  padding: 28px 20px;
   text-align: center;
 }
 
-.noticeIcon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  margin-bottom: 4px;
-  border-radius: 12px;
-  background: var(--surface-2);
-  color: var(--text-2);
-}
-
 .notice[data-tone="warn"] .noticeIcon {
-  background: color-mix(in srgb, var(--amber) 14%, transparent);
   color: var(--amber);
 }
 
 .noticeTitle {
-  font-size: var(--mantine-font-size-sm);
-  font-weight: 650;
+  margin-top: var(--mantine-spacing-md);
+  font-size: var(--mantine-font-size-md);
+  font-weight: 600;
   color: var(--text);
 }
 
 .noticeText {
-  max-width: 300px;
-  font-size: var(--mantine-font-size-xs);
-  line-height: 1.5;
-  color: var(--text-2);
+  max-width: 42ch;
+  margin-top: 6px;
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 .noticeAction {
-  margin-top: 6px;
+  margin-top: var(--mantine-spacing-lg);
 }
 
 .notice[data-compact] {
-  flex-direction: row;
-  justify-content: flex-start;
-  gap: 10px;
   min-height: 0;
-  padding: 0;
-  text-align: left;
+  padding: 8px 4px 4px;
 }
 
 .notice[data-compact] .noticeIcon {
-  width: 30px;
-  height: 30px;
-  margin: 0;
-  flex-shrink: 0;
-  border-radius: 9px;
+  width: 40px;
+  height: 40px;
+}
+
+.notice[data-compact] .noticeTitle {
+  margin-top: 10px;
+  font-size: var(--mantine-font-size-sm);
+}
+
+.notice[data-compact] .noticeText {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 4px;
+  font-size: var(--mantine-font-size-xs);
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .notice[data-compact] .noticeAction {
-  margin: 0 0 0 auto;
-}
-
-.compactText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.compactTitle {
-  font-size: 12px;
-  font-weight: 650;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.compactHint {
-  font-size: 11px;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-top: 12px;
 }
 
 .kpiHead {

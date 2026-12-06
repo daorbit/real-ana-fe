@@ -9,20 +9,21 @@ import { ScrollPanel, LandingPanel } from "@/features/analytics/components/Engag
 import { OutboundPanel, ErrorsPanel } from "@/features/analytics/components/OutboundErrorsPanels";
 import { MiniList } from "@/features/analytics/components/widgets/MiniList";
 import { TrafficCard } from "@/features/analytics/components/widgets/TrafficCard";
-import { LivePagesCard } from "@/features/analytics/components/widgets/LivePagesCard";
+import { LiveNowCard } from "@/features/analytics/components/liveAudience/LiveNowCard";
 import { listSources, metricSources } from "@/features/analytics/components/widgets/widgetSources";
 import {
   GaWidget, InvoicesWidget, LeadsWidget, MyTasksWidget, SearchWidget, SeoScoreCard, TargetsWidget, WorldMap,
 } from "@/features/analytics/components/widgets/lazyWidgets";
 import { isGoogleAnalyticsWidget, isSearchWidget } from "@/features/analytics/widgetCatalog";
 import type { WidgetId } from "@/features/analytics/widgetCatalog";
-import type { Bucket, Site, Stats, StatsFilter } from "@/shared/types";
+import type { Bucket, LiveAudience, Site, Stats, StatsFilter } from "@/shared/types";
 
 export type WidgetData = {
   stats: Partial<Stats> | null;
   live?: number;
   livePages?: Bucket[];
   liveCountries?: Bucket[];
+  audience?: LiveAudience | null;
   sites?: Site[];
   siteScope?: string[];
   workspaceId?: string;
@@ -77,11 +78,18 @@ export function WidgetRenderer({ id, data }: { id: WidgetId; data: WidgetData })
     case "traffic":
       return <TrafficCard stats={stats} title={data.trafficTitle} embedded={embedded} />;
     case "livePages":
-      return <LivePagesCard live={live} pages={data.livePages ?? []} />;
+      return (
+        <LiveNowCard
+          pages={data.livePages ?? []}
+          total={live}
+          audience={data.audience ?? null}
+          onSelectPath={openFiltered("path")}
+        />
+      );
     case "worldMap":
       return (
         <Deferred>
-          <WorldMap countries={stats?.countries ?? []} liveCountries={data.liveCountries} />
+          <WorldMap countries={stats?.countries ?? []} liveCountries={data.liveCountries} onSelect={openFiltered("country")} />
         </Deferred>
       );
     case "clicks":

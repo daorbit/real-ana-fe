@@ -18,7 +18,7 @@ export function useLive(
   filter?: string,
   sites?: string[],
 ) {
-  const { data, isFetching } = useGetLiveQuery(
+  const { data, isFetching, refetch } = useGetLiveQuery(
     { workspaceId: workspaceId!, filter, sites },
     {
       skip: !workspaceId,
@@ -35,5 +35,6 @@ export function useLive(
     liveCountries: data?.liveCountries ?? [],
     audience: data?.audience ?? null,
     isFetching,
+    refetch,
   };
 }

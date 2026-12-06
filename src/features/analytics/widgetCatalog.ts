@@ -22,8 +22,8 @@ export const WIDGETS = [
   { id: "sites", label: "Sites", description: "Sites in this workspace", group: "Metrics", kind: "metric", defaultSpan: 1 },
 
   { id: "traffic", label: "Traffic chart", description: "Views over time", group: "Charts", kind: "chart", defaultSpan: 3 },
-  { id: "livePages", label: "Right now", description: "Pages being viewed live", group: "Charts", kind: "live", defaultSpan: 1 },
-  { id: "worldMap", label: "World map", description: "Visitors by country", group: "Charts", kind: "map", defaultSpan: 2 },
+  { id: "livePages", label: "Online right now", description: "People on your sites and the pages they're reading", group: "Charts", kind: "live", defaultSpan: 1 },
+  { id: "worldMap", label: "Countries", description: "Visitors by country on a map", group: "Charts", kind: "map", defaultSpan: 3 },
   { id: "clicks", label: "CTA clicks", description: "Which buttons get clicked, and where", group: "Charts", kind: "list", defaultSpan: 2 },
   { id: "heatmap", label: "Traffic heatmap", description: "When your visitors show up", group: "Charts", kind: "chart", defaultSpan: 4 },
   { id: "seoScore", label: "SEO health", description: "Latest audit score for your site", group: "Charts", kind: "chart", defaultSpan: 2 },

@@ -8,6 +8,7 @@ import { StatDelta } from "@/shared/ui/stat/StatDelta";
 import type { StatComparison } from "@/shared/ui/stat/StatDelta";
 import { StatSpark } from "@/shared/ui/stat/StatSpark";
 import { StatExplanation, StatExplainButton } from "@/shared/ui/stat/StatExplain";
+import { useDocked } from "@/shared/ui/widgetChrome/docked";
 import classes from "@/shared/ui/stat/StatCard.module.css";
 
 export type { StatComparison };
@@ -85,6 +86,7 @@ export function StatCard({
   footer?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const docked = useDocked();
   const accent = ACCENT[color] ?? color;
   const hasSpark = Boolean(spark && spark.length > 1 && spark.some((row) => typeof row[sparkKey] === "number"));
   const subline = note ?? (comparison ? `vs ${comparison.previousShort} · ${comparison.label}` : null);
@@ -94,6 +96,44 @@ export function StatCard({
     setOpen(opening);
     if (opening) onExplain?.();
   };
+
+  const badge = live ? (
+    <span className={classes.live}>
+      <span className={classes.liveDot} aria-hidden />
+      Live
+    </span>
+  ) : delta !== undefined ? (
+    <StatDelta delta={delta} inverse={inverseDelta} comparison={comparison} />
+  ) : null;
+
+  if (docked) {
+    return (
+      <div className={`stat-card ${classes.docked}`}>
+        <div className={classes.dockedRow}>
+          <div className={`stat-card-value ${classes.dockedValue}`}>
+            <StatValue value={value} />
+          </div>
+          <div className={classes.dockedBadges}>
+            {badge}
+            {hint && (
+              <Tooltip label={hint} multiline w={240} withArrow events={{ hover: true, focus: true, touch: true }}>
+                <Info size={14} className={`stat-hint ${classes.hint}`} />
+              </Tooltip>
+            )}
+            {onExplain && <StatExplainButton open={open} explaining={explaining} onToggle={toggleExplain} />}
+          </div>
+        </div>
+        {subline && <span className={classes.subline}>{subline}</span>}
+        {open && <StatExplanation explaining={explaining} explanation={explanation} explainError={explainError} />}
+        <div className={classes.dockedSpark}>
+          {hasSpark && spark && (
+            <StatSpark data={spark} dataKey={sparkKey} accent={accent} syncId={syncId} format={sparkFormat} />
+          )}
+        </div>
+        {footer && <div className={classes.dockedFooter}>{footer}</div>}
+      </div>
+    );
+  }
 
   return (
     <div className="stat-card">
@@ -107,14 +147,7 @@ export function StatCard({
             </Tooltip>
           )}
           <span className={classes.spacer} />
-          {live ? (
-            <span className={classes.live}>
-              <span className={classes.liveDot} aria-hidden />
-              Live
-            </span>
-          ) : delta !== undefined ? (
-            <StatDelta delta={delta} inverse={inverseDelta} comparison={comparison} />
-          ) : null}
+          {badge}
           {onExplain && <StatExplainButton open={open} explaining={explaining} onToggle={toggleExplain} />}
         </div>
 

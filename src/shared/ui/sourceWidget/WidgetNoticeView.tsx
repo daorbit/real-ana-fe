@@ -6,25 +6,17 @@ export type WidgetNotice = { icon: LucideIcon; title: string; text: string; acti
 
 export function WidgetNoticeView({ notice, compact = false }: { notice: WidgetNotice; compact?: boolean }) {
   const Icon = notice.icon;
-
-  if (compact) {
-    return (
-      <div className={classes.notice} data-compact data-tone={notice.warn ? "warn" : undefined}>
-        <span className={classes.noticeIcon}><Icon size={15} /></span>
-        <span className={classes.compactText}>
-          <span className={classes.compactTitle}>{notice.title}</span>
-          <span className={classes.compactHint} title={notice.text}>{notice.text}</span>
-        </span>
-        {notice.action && <span className={classes.noticeAction}>{notice.action}</span>}
-      </div>
-    );
-  }
-
   return (
-    <div className={classes.notice} data-tone={notice.warn ? "warn" : undefined}>
-      <span className={classes.noticeIcon}><Icon size={18} /></span>
+    <div
+      className={classes.notice}
+      data-compact={compact || undefined}
+      data-tone={notice.warn ? "warn" : undefined}
+    >
+      <span className={`empty-state__icon ${classes.noticeIcon}`} data-size="sm" aria-hidden>
+        <Icon size={compact ? 16 : 20} strokeWidth={1.5} />
+      </span>
       <span className={classes.noticeTitle}>{notice.title}</span>
-      <span className={classes.noticeText}>{notice.text}</span>
+      <span className={classes.noticeText} title={compact ? notice.text : undefined}>{notice.text}</span>
       {notice.action && <span className={classes.noticeAction}>{notice.action}</span>}
     </div>
   );

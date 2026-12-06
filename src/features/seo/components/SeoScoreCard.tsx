@@ -9,6 +9,7 @@ import { Gauge } from "@/features/seo/components/shared/Gauge";
 import { bandHex } from "@/features/seo/components/utils";
 import { timeAgo } from "@/shared/lib";
 import { Brick } from "@/shared/ui/Bricks";
+import { useDocked } from "@/shared/ui/widgetChrome/docked";
 import { useDemo } from "@/features/demo/context";
 import { demoSeoReport } from "@/features/demo/demoData";
 import classes from "./SeoScoreCard.module.css";
@@ -20,15 +21,20 @@ function band(score: number): "good" | "warn" | "bad" {
 }
 
 function Frame({ children }: { children: ReactNode }) {
+  const docked = useDocked();
   return (
     <Card withBorder radius="lg" padding="lg" h="100%">
       <div className={classes.head}>
-        <div className={classes.title}>
-          <GaugeIcon size={15} className="sect-ic" />
-          <Text fw={600} c="dimmed" size="sm" truncate>
-            SEO health
-          </Text>
-        </div>
+        {docked ? (
+          <span />
+        ) : (
+          <div className={classes.title}>
+            <GaugeIcon size={15} className="sect-ic" />
+            <Text fw={600} c="dimmed" size="sm" truncate>
+              SEO health
+            </Text>
+          </div>
+        )}
         <Button component={Link} to="/app/seo" variant="subtle" size="xs" rightSection={<ArrowUpRight size={14} />}>
           Audit
         </Button>

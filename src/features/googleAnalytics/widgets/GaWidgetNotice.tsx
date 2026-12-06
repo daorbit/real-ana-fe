@@ -1,21 +1,12 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { Button } from "@mantine/core";
-import { BarChart3, Link2, Link2Off, ListChecks, Lock, TriangleAlert } from "lucide-react";
+import { BarChart3, CloudOff, Link2, Link2Off, ListChecks, Lock } from "lucide-react";
 import { usePermissions } from "@/features/workspace/context";
 import { appsPath } from "@/features/integrations/lib/appsPath";
 import { WidgetNoticeView, type WidgetNotice } from "@/shared/ui/sourceWidget/WidgetNoticeView";
+import { NoticeLink as LinkAction, NoticeRetry } from "@/shared/ui/sourceWidget/NoticeButtons";
 import { GA_APP_ID } from "@/features/googleAnalytics/gaApp";
 import type { GaSource } from "@/features/googleAnalytics/widgets/useGaWidgetSource";
 import type { GaFailure } from "@/features/googleAnalytics/widgets/useGaWidgetData";
-
-function LinkAction({ to, label }: { to: string; label: string }) {
-  return (
-    <Button component={Link} to={to} size="xs" variant="default">
-      {label}
-    </Button>
-  );
-}
 
 function noticeFor(
   source: GaSource | undefined,
@@ -30,7 +21,7 @@ function noticeFor(
   if (failure?.kind === "upgrade") {
     return { icon: Lock, title: "Not on your plan", text: failure.message, action: <LinkAction to="/app/billing" label="See plans" /> };
   }
-  if (failure) return { icon: TriangleAlert, title: "Couldn't load Google Analytics", text: failure.message, action: retry, warn: true };
+  if (failure) return { icon: CloudOff, title: "Google Analytics isn't available", text: failure.message, action: retry };
   if (empty) return { icon: BarChart3, title: "No data yet", text: "Google Analytics has nothing for this period." };
 
   switch (source?.kind) {
@@ -59,7 +50,7 @@ function noticeFor(
     case "not-configured":
       return { icon: BarChart3, title: "Google Analytics unavailable", text: "Google Analytics isn't set up on this deployment." };
     case "error":
-      return { icon: TriangleAlert, title: "Couldn't check Google Analytics", text: "The connection status didn't load.", warn: true };
+      return { icon: CloudOff, title: "Couldn't check Google Analytics", text: "The connection status didn't load.", action: retry };
     default:
       return null;
   }
@@ -79,7 +70,7 @@ export function GaWidgetNotice({
   onRetry?: () => void;
 }) {
   const { canAdmin } = usePermissions();
-  const retry = onRetry ? <Button size="xs" variant="default" onClick={onRetry}>Try again</Button> : undefined;
+  const retry = onRetry ? <NoticeRetry onRetry={onRetry} /> : undefined;
   const notice = noticeFor(source, failure, empty, canAdmin, retry);
   return notice ? <WidgetNoticeView notice={notice} compact={compact} /> : null;
 }

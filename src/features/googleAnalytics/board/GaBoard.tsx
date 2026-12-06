@@ -4,7 +4,6 @@ import { DockviewReact, type DockviewApi, type DockviewReadyEvent } from "dockvi
 import { useGaBoard } from "@/features/googleAnalytics/board/GaBoardContext";
 import {
   EMPTY_HEIGHT,
-  GA_DOCK_THEME,
   GA_PANEL,
   GA_TAB,
   arrangeRow,
@@ -16,13 +15,14 @@ import {
 } from "@/features/googleAnalytics/board/gaDock";
 import { restoreBoard, saveBoard, savedBoardHeight } from "@/features/googleAnalytics/board/gaBoardStorage";
 import { buildDefaultBoard } from "@/features/googleAnalytics/board/gaDefaultBoard";
-import { setBoardHeight } from "@/features/googleAnalytics/board/gaBoardSize";
-import { useBoardResize } from "@/features/googleAnalytics/board/useBoardResize";
+import { QUANTALOG_DOCK_THEME } from "@/shared/dock/dockTheme";
+import { setBoardHeight } from "@/shared/dock/boardSize";
+import { useBoardResize } from "@/shared/dock/useBoardResize";
 import { GaPanel } from "@/features/googleAnalytics/board/GaPanel";
 import { GaPanelTab } from "@/features/googleAnalytics/board/GaPanelTab";
 import { GaPanelActions } from "@/features/googleAnalytics/board/GaPanelActions";
 import { GaBoardEmpty } from "@/features/googleAnalytics/board/GaBoardEmpty";
-import classes from "@/features/googleAnalytics/board/gaBoard.module.css";
+import classes from "@/shared/dock/dock.module.css";
 
 const COMPONENTS = { [GA_PANEL]: GaPanel };
 const TABS = { [GA_TAB]: GaPanelTab };
@@ -123,7 +123,7 @@ export function GaBoard({ onApi, onDims, onCount }: Props) {
     <div className={classes.boardWrap}>
       <div ref={boardRef} className={classes.board}>
         <DockviewReact
-          theme={GA_DOCK_THEME}
+          theme={QUANTALOG_DOCK_THEME}
           components={COMPONENTS}
           tabComponents={TABS}
           defaultTabComponent={GaPanelTab}

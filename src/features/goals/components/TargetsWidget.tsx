@@ -10,6 +10,7 @@ import { Bricks } from "@/shared/ui/Bricks";
 import { brickRows } from "@/shared/lib/brickRows";
 import { useWorkspaceApps } from "@/features/workspace/useWorkspaceApps";
 import { GoalsAppOffCard } from "@/features/goals/components/GoalsAppOffCard";
+import { useDocked } from "@/shared/ui/widgetChrome/docked";
 import classes from "@/features/goals/components/Goals.module.css";
 
 const LOADING_ROWS = brickRows(3, 44);
@@ -17,6 +18,7 @@ const LOADING_ROWS = brickRows(3, 44);
 export function TargetsWidget({ workspaceId }: { workspaceId: string }) {
   const { goals: goalsOn } = useWorkspaceApps();
   const { targets, loading } = useTargets(goalsOn ? workspaceId : undefined);
+  const docked = useDocked();
 
   if (!goalsOn) return <GoalsAppOffCard />;
   const achieved = targets.filter((t) => t.achieved).length;
@@ -26,8 +28,8 @@ export function TargetsWidget({ workspaceId }: { workspaceId: string }) {
     <Card withBorder radius="lg" padding="lg" h="100%">
       <Group justify="space-between" mb="md" wrap="nowrap">
         <Group gap={8} wrap="nowrap">
-          <Flag size={15} className="sect-ic" />
-          <Text fw={600} c="dimmed" size="sm">Goal progress</Text>
+          {!docked && <Flag size={15} className="sect-ic" />}
+          {!docked && <Text fw={600} c="dimmed" size="sm">Goal progress</Text>}
           {targets.length > 0 && <Text size="xs" c="dimmed">{achieved}/{targets.length} hit</Text>}
         </Group>
         <Button component={Link} to="/app/goals" variant="subtle" size="xs" rightSection={<ArrowUpRight size={14} />}>

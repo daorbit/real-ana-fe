@@ -150,6 +150,52 @@
   opacity: 0.7;
 }
 
+.docked.docked {
+  height: auto;
+  min-height: 0;
+}
+
+.dockedRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dockedValue {
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.dockedBadges {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.dockedSpark {
+  height: 52px;
+  margin-top: 12px;
+}
+
+.dockedSpark > .spark {
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.dockedFooter {
+  margin-top: 12px;
+}
+
 .spark {
   flex: 1 1 58px;
   min-height: 58px;

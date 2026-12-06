@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
+import { useDocked } from "@/shared/ui/widgetChrome/docked";
 import type { RankTone } from "./tones";
 import classes from "./Rank.module.css";
 
@@ -18,15 +19,20 @@ export function RankCard({
   fill?: boolean;
   children: ReactNode;
 }) {
+  const docked = useDocked();
   return (
     <section className={classes.card} data-tone={tone} data-fill={fill || undefined}>
-      <header className={classes.head}>
-        <div className={classes.headText}>
-          <h3 className={classes.title}>{title}</h3>
-          {subtitle && <p className={classes.subtitle}>{subtitle}</p>}
-        </div>
-        {actions && <div className={classes.actions}>{actions}</div>}
-      </header>
+      {(!docked || actions) && (
+        <header className={classes.head} data-docked={docked || undefined}>
+          {!docked && (
+            <div className={classes.headText}>
+              <h3 className={classes.title}>{title}</h3>
+              {subtitle && <p className={classes.subtitle}>{subtitle}</p>}
+            </div>
+          )}
+          {actions && <div className={classes.actions}>{actions}</div>}
+        </header>
+      )}
       {children}
     </section>
   );

@@ -66,13 +66,13 @@ All server data goes through RTK Query endpoints in `api.ts`. Raw `fetch` is all
 `src/app/bootPrefetch.ts` starts the first requests in parallel with `/api/auth/me`, so Home doesn't wait on a chain of requests.
 
 - Always: workspaces, notification count, and the remembered workspace's theme.
-- On Home (`/`, `/app`): stats (`range: "24h"` plus the saved site scope), live visitors, layout and sites.
+- On Home (`/`, `/app`): stats (`range: "24h"` plus the saved site scope), live visitors and sites. Home's widgets are a fixed set (`features/analytics/homeLayout.ts`), so it no longer reads the saved layout; custom layouts live in Dashboards.
 
 RTK Query only reuses a prefetched result if the **arguments are identical**. If you change the arguments of `useStats`, `useLive`, `useSites`, `useHomeWidgets` or `useSyncWorkspaceTheme`, or change Home's range, **update `bootPrefetch.ts` in the same change**.
 
 ## Expected requests on a cold `/app` load (signed in)
 
-`/api/auth/me`, `/api/workspaces`, `/api/notifications/unread-count`, `/:wid/theme`, `/:wid/stats?range=24h`, `/:wid/live`, `/:wid/layout`, `/:wid/sites`, plus Orbit status and the queries of any non-default widgets in the layout. Notification preferences load only when the push prompt can actually appear. The push subscription is re-sent at most once a day (`features/activity/pushSync.ts`).
+`/api/auth/me`, `/api/workspaces`, `/api/notifications/unread-count`, `/:wid/theme`, `/:wid/stats?range=24h`, `/:wid/live`, `/:wid/sites`, plus Orbit status and the Search Console, Google Analytics and SEO queries of Home's fixed widgets. Notification preferences load only when the push prompt can actually appear. The push subscription is re-sent at most once a day (`features/activity/pushSync.ts`).
 
 If a change adds to this list or makes any of these requests repeat, either fix it or explain why in your final message.
 

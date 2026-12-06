@@ -1,31 +1,29 @@
-import { useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Text, Group, Button, Alert } from "@mantine/core";
-import { BarChart3, FolderKanban, Plus, SlidersHorizontal, Move } from "lucide-react";
+import { Group, Button } from "@mantine/core";
+import { BarChart3, FolderKanban, Plus } from "lucide-react";
 import { AppShell } from "@/app/AppShell";
 import { useAuth } from "@/features/auth/context";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { ErrorState } from "@/shared/ui/ErrorState";
-import { HomeHero } from "@/features/analytics/components/HomeHero";
 import { HomeGreeting } from "@/features/analytics/components/home/HomeGreeting";
 import { useLastVisit } from "@/features/analytics/hooks/useLastVisit";
+import { useHomeRefresh } from "@/features/analytics/hooks/useHomeRefresh";
 import { RefreshButton } from "@/shared/ui/Refresh";
 import { DocsButton } from "@/shared/ui/DocsButton";
 import { ActivityBellIcon } from "@/features/activity/ActivityBell";
 import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
 import dimClasses from "@/features/analytics/components/layout/ScopeDim.module.css";
-import { CustomizeDrawer } from "@/features/analytics/components/CustomizeDrawer";
-import { WidgetGrid } from "@/features/analytics/components/widgets/WidgetGrid";
 import { WidgetRenderer } from "@/features/analytics/components/widgets/WidgetRenderer";
+import { HomeGrid } from "@/features/analytics/components/homeBoard/HomeGrid";
+import type { HomeBoardValue } from "@/features/analytics/components/homeBoard/HomeBoardContext";
 import { SearchWidgetsProvider } from "@/features/searchConsole/widgets/SearchWidgetsProvider";
-import { LayoutEditControls } from "@/features/analytics/components/widgets/LayoutEditControls";
-import { useStats, useLive, useHomeWidgets, useLinkedInReturn, ALL_SITES } from "@/features/analytics";
-import { useHomeDisplay } from "@/features/analytics/homeDisplayPrefs";
+import { useStats, useLive, useLinkedInReturn, ALL_SITES } from "@/features/analytics";
+import { HOME_LAYOUT } from "@/features/analytics/homeLayout";
 import { useSites } from "@/features/workspace";
 import { setupStateFor } from "@/features/workspace/setupState";
 import { SetupScreen } from "@/features/workspace/components/setup/SetupScreen";
 import { useWorkspace } from "@/features/workspace/context";
-import { notify, errMessage } from "@/shared/lib/notify";
 import { DashboardSkeleton } from "@/shared/ui/DashboardSkeleton";
 import { useTitle } from "@/shared/lib/useTitle";
 
@@ -37,95 +35,58 @@ export default function Home() {
   useLinkedInReturn();
 
   const siteScope = ALL_SITES;
+  const workspaceId = active?._id;
 
-  const { stats, switching, failed, refresh, refreshing, lastUpdated } = useStats(
-    active?._id,
-    "24h",
+  const { stats, switching, failed, refresh, refreshing, lastUpdated } = useStats(workspaceId, "24h", undefined, siteScope);
+  const { live, livePages, liveCountries, audience, isFetching: liveFetching, refetch: refetchLive } = useLive(
+    workspaceId,
     undefined,
     siteScope,
   );
-
-  const { live, livePages, liveCountries, audience } = useLive(active?._id, undefined, siteScope);
-  const lastVisit = useLastVisit(
-    active?._id,
-    JSON.stringify(siteScope ?? null),
-    stats && !switching ? stats : null,
-  );
-  const { sites, lastUpdated: sitesLoadedAt, refresh: refreshSites } = useSites(active?._id);
+  const lastVisit = useLastVisit(workspaceId, JSON.stringify(siteScope ?? null), stats && !switching ? stats : null);
+  const { sites, lastUpdated: sitesLoadedAt, refresh: refreshSites } = useSites(workspaceId);
   const setup = setupStateFor(sites, Boolean(sitesLoadedAt));
-  const {
-    layout, loading: layoutLoading, saving, dirty, save, revert,
-    has, spanOf, toggle, remove, setSpan, move, reset, clear, apply,
-  } = useHomeWidgets();
-  const display = useHomeDisplay();
 
-  const [customizing, setCustomizing] = useState(false);
-  const [editing, setEditing] = useState(false);
+  const { refresh: refreshWidget, busy } = useHomeRefresh({
+    refreshStats: refresh,
+    statsBusy: refreshing,
+    refetchLive,
+    liveBusy: liveFetching,
+  });
 
-  const onSave = async (): Promise<boolean> => {
-    try {
-      await save();
-      notify.success("Your layout is saved.", "Layout updated");
-      setEditing(false);
-      return true;
-    } catch (e) {
-      notify.error(errMessage(e, "Could not save your layout."));
-      return false;
-    }
-  };
+  const widgetData = useMemo(
+    () => ({ stats, live, livePages, liveCountries, audience, sites, siteScope, workspaceId, filterLinks: true }),
+    [stats, live, livePages, liveCountries, audience, sites, siteScope, workspaceId],
+  );
 
-  const onDiscard = () => {
-    revert();
-    setEditing(false);
-  };
+  const boardValue = useMemo<HomeBoardValue>(
+    () => ({
+      render: (id) => <WidgetRenderer id={id} data={widgetData} />,
+      refresh: refreshWidget,
+      busy,
+    }),
+    [widgetData, refreshWidget, busy],
+  );
 
-  const booting = loading || layoutLoading || Boolean(active && !stats);
-  const idle = !editing && !dirty;
+  const booting = loading || Boolean(active && !stats);
 
   const toolbar = (
     <Group justify="flex-end" align="center" mb="md" gap="md" wrap="wrap" className="home-toolbar">
-      {!booting && idle && display.greeting && <HomeGreeting firstName={user?.firstName ?? ""} last={lastVisit} />}
+      {!booting && <HomeGreeting firstName={user?.firstName ?? ""} last={lastVisit} />}
       <Group gap="sm" wrap="wrap" justify="flex-end" className="home-toolbar-btns">
-        {idle && (
-          <RefreshButton onRefresh={refresh} refreshing={refreshing} lastUpdated={lastUpdated} />
-        )}
-        <LayoutEditControls
-          disabled={booting}
-          editing={editing}
-          dirty={dirty}
-          saving={saving}
-          onToggleEdit={() => setEditing((v) => !v)}
-          onDiscard={onDiscard}
-          onSave={onSave}
-          onAdd={() => {
-            setCustomizing(true);
-          }}
-          onPreset={(preset) => {
-            apply(preset.layout);
-            setEditing(true);
-          }}
-        />
-
-        {idle && (
-          <Button
-            component={Link}
-            to="/app/analytics"
-            visibleFrom="sm"
-            leftSection={<BarChart3 size={16} />}
-          >
-            Full analytics
-          </Button>
-        )}
-
+        <RefreshButton onRefresh={refresh} refreshing={refreshing} lastUpdated={lastUpdated} />
+        <Button component={Link} to="/app/analytics" visibleFrom="sm" leftSection={<BarChart3 size={16} />}>
+          Full analytics
+        </Button>
         <Group gap="sm" wrap="nowrap" visibleFrom="sm">
-          {idle && <DocsButton path={DOCS_SLUGS.overview} />}
+          <DocsButton path={DOCS_SLUGS.overview} />
           <ActivityBellIcon />
         </Group>
       </Group>
     </Group>
   );
 
-  if (active && !stats && failed && !layoutLoading) {
+  if (active && !stats && failed) {
     return (
       <AppShell>
         <ErrorState
@@ -142,7 +103,7 @@ export default function Home() {
     return (
       <AppShell>
         {toolbar}
-        <DashboardSkeleton hero={display.hero} />
+        <DashboardSkeleton />
       </AppShell>
     );
   }
@@ -169,79 +130,14 @@ export default function Home() {
     );
   }
 
-  const widgetData = {
-    stats,
-    live,
-    livePages,
-    liveCountries,
-    sites,
-    siteScope,
-    workspaceId: active._id,
-    filterLinks: !editing,
-  };
-
   return (
     <AppShell>
-      <CustomizeDrawer
-        opened={customizing}
-        onClose={() => setCustomizing(false)}
-        count={layout.length}
-        has={has}
-        spanOf={spanOf}
-        toggle={toggle}
-        setSpan={setSpan}
-        reset={reset}
-        clear={clear}
-        dirty={dirty}
-        saving={saving}
-        onSave={async () => {
-          if (await onSave()) setCustomizing(false);
-        }}
-      />
-
       {toolbar}
 
       <div className={`${dimClasses.dim} an-report`} data-switching={switching || undefined}>
-      {!editing && !dirty && display.hero && (
-        <HomeHero
-          workspaceName={active.name}
-          live={live}
-          audience={audience}
-          visitors={stats?.visitors ?? 0}
-          pageviews={stats?.pageviews ?? 0}
-          series={stats?.timeseries ?? []}
-        />
-      )}
-
-      {editing && (
-        <Alert color="emerald" variant="light" icon={<Move size={16} />} mb="lg">
-          <Text size="sm">
-            Drag the handle on any widget to move it, and use the number control to set how many
-            columns wide it is. Hit <b>Save changes</b> when you're happy with it.
-          </Text>
-        </Alert>
-      )}
-
-      {layout.length === 0 ? (
-        <EmptyState
-          icon={SlidersHorizontal}
-          title="Your home page is empty"
-          description="Choose the widgets you want to see at a glance."
-          minHeight="40vh"
-          action={{ label: "Add widgets", icon: Plus, onClick: () => setCustomizing(true) }}
-        />
-      ) : (
         <SearchWidgetsProvider workspaceId={active._id}>
-          <WidgetGrid
-            layout={layout}
-            editing={editing}
-            onMove={move}
-            onSpan={setSpan}
-            onRemove={remove}
-            render={(id) => <WidgetRenderer id={id} data={widgetData} />}
-          />
+          <HomeGrid layout={HOME_LAYOUT} value={boardValue} />
         </SearchWidgetsProvider>
-      )}
       </div>
     </AppShell>
   );

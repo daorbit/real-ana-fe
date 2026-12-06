@@ -69,6 +69,10 @@
   margin-bottom: 14px;
 }
 
+.head[data-docked] {
+  justify-content: flex-end;
+}
+
 .headText {
   flex: 1 1 160px;
   display: flex;
