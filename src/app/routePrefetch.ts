@@ -34,6 +34,7 @@ const importers: Record<string, () => Promise<unknown>> = {
   "/app/search-visibility/page": () => import("@/features/searchConsole/pages/SearchConsolePageDetail"),
   "/app/search-console": () => import("@/features/searchConsole/pages/SearchConsole"),
   "/app/search-console/page": () => import("@/features/searchConsole/pages/SearchConsolePageDetail"),
+  "/app/google-analytics": () => import("@/features/googleAnalytics/pages/GoogleAnalytics"),
   "/app/compare": () => import("@/features/compare/pages/Compare"),
   "/app/backlinks": () => import("@/features/backlinks/pages/Backlinks"),
   "/app/tasks": () => import("@/features/tasks/pages/Tasks"),

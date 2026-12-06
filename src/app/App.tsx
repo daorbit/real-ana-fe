@@ -44,6 +44,7 @@ const Analytics = lazy(() => import("@/features/analytics/pages/Analytics"));
 const Seo = lazy(() => import("@/features/seo/pages/Seo"));
 const SearchConsole = lazy(() => import("@/features/searchConsole/pages/SearchConsole"));
 const SearchConsolePageDetail = lazy(() => import("@/features/searchConsole/pages/SearchConsolePageDetail"));
+const GoogleAnalytics = lazy(() => import("@/features/googleAnalytics/pages/GoogleAnalytics"));
 const Compare = lazy(() => import("@/features/compare/pages/Compare"));
 const Backlinks = lazy(() => import("@/features/backlinks/pages/Backlinks"));
 const Tasks = lazy(() => import("@/features/tasks/pages/Tasks"));
@@ -304,6 +305,7 @@ export default function App() {
                 <Route path="/app/search-visibility/page/:pageKey" element={<SearchConsolePageDetail />} />
                 <Route path="/app/search-console" element={<SearchConsole />} />
                 <Route path="/app/search-console/page/:pageKey" element={<SearchConsolePageDetail />} />
+                <Route path="/app/google-analytics" element={<GoogleAnalytics />} />
                 <Route path="/app/compare" element={<Compare />} />
                 <Route path="/app/backlinks" element={<Backlinks />} />
                 <Route path="/app/tasks" element={<Tasks />} />

@@ -739,7 +739,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   font-weight: 600; cursor: pointer; font-size: 0.8438rem; padding: 0.62rem 1.05rem;
   border: 1px solid transparent; font-family: inherit; transition: transform .12s, box-shadow .15s, background .15s;
 }
-.btn-primary, .btn-cta { background: var(--cta); color: var(--cta-fg); }
+.btn-primary, .btn-cta { background: var(--cta); color: var(--cta-fg); border: var(--cta-bd); }
 .btn-primary:hover, .btn-cta:hover { background: var(--cta-hover); }
 
 
@@ -751,7 +751,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   --button-hover: var(--cta-hover) !important;
   --button-color: var(--cta-fg) !important;
   --button-hover-color: var(--cta-fg) !important;
-  --button-bd: 1px solid transparent !important;
+  --button-bd: var(--cta-bd) !important;
   color: var(--cta-fg) !important;
 }
 [data-theme-preset="classic"] .mantine-Button-root[data-variant="filled"]:not([data-keep-color]) *,
@@ -1063,7 +1063,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 .nav-link[data-active="true"] {
   color: var(--text);
   font-weight: 500;
-  background: color-mix(in srgb, var(--text) 8%, transparent);
+  background: var(--nav-active-bg);
 }
 
 .nav-link[data-active="true"] .nav-link-icon {
@@ -2462,7 +2462,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 
 .nav-link[data-active="true"],
 .nav-link[data-active="true"]:hover {
-  background: color-mix(in srgb, var(--text) 10%, transparent);
+  background: var(--nav-active-bg);
   color: var(--text);
   font-weight: 600;
 }
@@ -3315,7 +3315,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 .app-panel {
   position: relative;
   height: 100%;
-  background: var(--shell);
+  background: var(--canvas);
   background-clip: padding-box;
   border: 1px solid transparent;
   border-radius: 16px;
@@ -3463,7 +3463,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   position: sticky;
   top: calc(var(--mantine-spacing-md) * -1);
   z-index: 20;
-  background: var(--shell);
+  background: var(--canvas);
   margin-inline: calc(var(--mantine-spacing-md) * -1);
   margin-top: calc(var(--mantine-spacing-md) * -1);
   padding: var(--mantine-spacing-md) var(--mantine-spacing-md) 0;

@@ -29,11 +29,13 @@ export function DonutBreakdown({
   limit = 5,
   totalLabel = "Total",
   onSelect,
+  fill = false,
 }: {
   items: DonutItem[];
   limit?: number;
   totalLabel?: string;
   onSelect?: (id: string) => void;
+  fill?: boolean;
 }) {
   const [active, setActive] = useState<number | null>(null);
   const slices = toSlices(items, limit);
@@ -48,7 +50,7 @@ export function DonutBreakdown({
   };
 
   return (
-    <div className={classes.wrap}>
+    <div className={classes.wrap} data-fill={fill || undefined}>
       <div className={classes.chart}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>

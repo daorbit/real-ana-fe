@@ -6,7 +6,7 @@ export type Widget = {
   id: string;
   label: string;
   description: string;
-  group: "Metrics" | "Charts" | "Breakdowns" | "Search" | "Workspace";
+  group: "Metrics" | "Charts" | "Breakdowns" | "Search" | "Google Analytics" | "Workspace";
   kind: WidgetKind;
   defaultSpan: Span;
 };
@@ -57,6 +57,21 @@ export const WIDGETS = [
   { id: "searchRankings", label: "Ranking positions", description: "How many queries rank top 3, page 1 and beyond", group: "Search", kind: "chart", defaultSpan: 2 },
   { id: "searchOpportunities", label: "Quick wins", description: "Queries close to page one worth improving", group: "Search", kind: "list", defaultSpan: 2 },
 
+  { id: "gaUsers", label: "GA4 users", description: "Active users from Google Analytics", group: "Google Analytics", kind: "metric", defaultSpan: 1 },
+  { id: "gaNewUsers", label: "GA4 new users", description: "First-time users from Google Analytics", group: "Google Analytics", kind: "metric", defaultSpan: 1 },
+  { id: "gaSessions", label: "GA4 sessions", description: "Sessions from Google Analytics", group: "Google Analytics", kind: "metric", defaultSpan: 1 },
+  { id: "gaViews", label: "GA4 views", description: "Page and screen views from Google Analytics", group: "Google Analytics", kind: "metric", defaultSpan: 1 },
+  { id: "gaEngagement", label: "GA4 engagement rate", description: "Share of engaged sessions", group: "Google Analytics", kind: "metric", defaultSpan: 1 },
+  { id: "gaAvgSession", label: "GA4 avg. session", description: "Average session length", group: "Google Analytics", kind: "metric", defaultSpan: 1 },
+  { id: "gaKeyEventTotal", label: "GA4 key events", description: "Conversions you marked as key events", group: "Google Analytics", kind: "metric", defaultSpan: 1 },
+  { id: "gaRealtime", label: "GA4 active now", description: "Users active in the last 30 minutes", group: "Google Analytics", kind: "live", defaultSpan: 1 },
+  { id: "gaTrend", label: "GA4 traffic", description: "Users and sessions over time from Google Analytics", group: "Google Analytics", kind: "chart", defaultSpan: 4 },
+  { id: "gaPages", label: "GA4 top pages", description: "Most viewed pages in Google Analytics", group: "Google Analytics", kind: "list", defaultSpan: 2 },
+  { id: "gaChannels", label: "GA4 channels", description: "Sessions by default channel group", group: "Google Analytics", kind: "list", defaultSpan: 2 },
+  { id: "gaCountries", label: "GA4 countries", description: "Users by country", group: "Google Analytics", kind: "list", defaultSpan: 2 },
+  { id: "gaDevices", label: "GA4 devices", description: "Desktop, mobile and tablet users", group: "Google Analytics", kind: "list", defaultSpan: 2 },
+  { id: "gaKeyEvents", label: "GA4 top key events", description: "Which key events happen most", group: "Google Analytics", kind: "list", defaultSpan: 2 },
+
   { id: "myTasks", label: "My tasks", description: "Your open tasks, overdue and due soon", group: "Workspace", kind: "list", defaultSpan: 2 },
   { id: "leads", label: "Leads", description: "New leads by stage and top forms", group: "Workspace", kind: "list", defaultSpan: 2 },
   { id: "invoices", label: "Invoices", description: "Paid, pending and overdue, with recent invoices", group: "Workspace", kind: "list", defaultSpan: 2 },
@@ -66,7 +81,7 @@ export type WidgetId = (typeof WIDGETS)[number]["id"];
 
 export type Placed = { id: WidgetId; span: Span };
 
-export const WIDGET_GROUPS = ["Metrics", "Charts", "Breakdowns", "Search", "Workspace"] as const;
+export const WIDGET_GROUPS = ["Metrics", "Charts", "Breakdowns", "Search", "Google Analytics", "Workspace"] as const;
 
 export const WIDGET_MAP: Record<string, Widget> = Object.fromEntries(
   WIDGETS.map((w) => [w.id, w as Widget])
@@ -86,6 +101,10 @@ export function unpairedMetric(layout: Placed[]): WidgetId | null {
 
 export function isSearchWidget(id: string): boolean {
   return WIDGET_MAP[id]?.group === "Search";
+}
+
+export function isGoogleAnalyticsWidget(id: string): boolean {
+  return WIDGET_MAP[id]?.group === "Google Analytics";
 }
 
 export function isEmbeddable(id: string): id is WidgetId {

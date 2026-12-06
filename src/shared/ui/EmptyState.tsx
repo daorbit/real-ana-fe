@@ -62,6 +62,7 @@ export function EmptyState({
       {action && action.to && (
         <Button
           mt="lg"
+          variant="outline"
           leftSection={action.icon ? <action.icon size={16} /> : undefined}
           disabled={action.disabled}
           loading={action.loading}
@@ -75,6 +76,7 @@ export function EmptyState({
       {action && !action.to && (
         <Button
           mt="lg"
+          variant="outline"
           leftSection={action.icon ? <action.icon size={16} /> : undefined}
           disabled={action.disabled}
           loading={action.loading}

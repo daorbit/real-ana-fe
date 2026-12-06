@@ -7,12 +7,13 @@ const APP_IMAGE_FILE: Partial<Record<WorkspaceAppId, string>> = {
   growthRadar: "quantalog-growth-radar.svg",
 };
 
-export function navImage(item: Pick<NavItem, "app">): string | undefined {
+export function navImage(item: Pick<NavItem, "app" | "brandLogo">): string | undefined {
+  if (item.brandLogo) return item.brandLogo;
   if (typeof item.app === "string") return appLogoUrl(APP_IMAGE_FILE[item.app] ?? `quantalog-${item.app}.svg`);
   return undefined;
 }
 
-export function NavItemIcon({ item, size }: { item: Pick<NavItem, "app" | "icon" | "tone">; size: number }) {
+export function NavItemIcon({ item, size }: { item: Pick<NavItem, "app" | "brandLogo" | "icon" | "tone">; size: number }) {
   const image = navImage(item);
   if (image) return <img src={image} width={size} height={size} alt="" className="nav-app-logo" />;
   const Icon = item.icon;

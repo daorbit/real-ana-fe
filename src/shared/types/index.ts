@@ -2591,6 +2591,77 @@ export type GoogleReviewsStatus = {
   locations: GoogleReviewLocation[];
 };
 
+export type GoogleAnalyticsStatus = {
+  configured: boolean;
+  connected: boolean;
+  connection: {
+    googleEmail: string;
+    status: "active" | "revoked" | "error";
+    statusMessage: string;
+    connectedAt?: string | null;
+    propertyId: string;
+    propertyName: string;
+  } | null;
+};
+
+export type GoogleAnalyticsProperty = {
+  propertyId: string;
+  displayName: string;
+  accountName: string;
+};
+
+export type GoogleAnalyticsTotals = {
+  users: number;
+  newUsers: number;
+  sessions: number;
+  views: number;
+  engagementRate: number;
+  avgSessionDuration: number;
+  keyEvents: number;
+};
+
+export type GoogleAnalyticsDay = GoogleAnalyticsTotals & { date: string };
+
+export type GoogleAnalyticsOverview = {
+  propertyId: string;
+  propertyName: string;
+  days: number;
+  startDate: string;
+  endDate: string;
+  totals: GoogleAnalyticsTotals;
+  previous: GoogleAnalyticsTotals | null;
+  daily: GoogleAnalyticsDay[];
+  previousDaily?: GoogleAnalyticsDay[];
+  pages: { key: string; views: number; users: number }[];
+  channels: Bucket[];
+  countries: Bucket[];
+  devices: Bucket[];
+  keyEvents: Bucket[];
+  fetchedAt: string;
+};
+
+export type GoogleAnalyticsReport = {
+  dimension: string;
+  metrics: string[];
+  rows: { key: string; values: number[] }[];
+};
+
+export type GoogleAnalyticsReports = {
+  propertyId: string;
+  days: number;
+  reports: Record<string, GoogleAnalyticsReport>;
+  fetchedAt: string;
+};
+
+export type GoogleAnalyticsRealtime = {
+  propertyId: string;
+  activeUsers: number;
+  pages: Bucket[];
+  countries?: Bucket[];
+  devices?: Bucket[];
+  fetchedAt: string;
+};
+
 export type SearchConsoleStatus = {
   configured: boolean;
   connected: boolean;

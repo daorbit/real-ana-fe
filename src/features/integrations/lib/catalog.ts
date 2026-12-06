@@ -21,6 +21,7 @@ export const CATEGORY_ORDER: IntegrationCategory[] = [
 export const CATEGORY_TITLE: Record<IntegrationCategory, string> = {
   quantalog: "Quantalog apps",
   ai: "AI assistants",
+  analytics: "Analytics",
   search: "Search & SEO",
   email: "Email delivery",
   payments: "Payments",
@@ -33,6 +34,7 @@ export const CATEGORY_TITLE: Record<IntegrationCategory, string> = {
 export const CATEGORY_HINT: Record<IntegrationCategory, string> = {
   quantalog: "Official Quantalog modules. Turn one on and it appears for everyone in this workspace.",
   ai: "Let Claude or ChatGPT read this workspace's forms, leads, bookings and traffic, and add or update tasks and notes.",
+  analytics: "Bring numbers from other analytics tools into Quantalog, with their own page and widgets.",
   search: "Google data behind your Search visibility reports.",
   email: "Where your form notification emails are sent from. One provider is active at a time.",
   payments: "Gateways your forms can charge through. Keys stay encrypted on the server.",

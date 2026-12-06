@@ -20,6 +20,7 @@ const META_LABELS: Record<string, string> = {
 const KIND_LABELS: Record<string, string> = {
   api_key: "API key",
   search_console: "Search Console",
+  google_analytics: "Google Analytics",
   seo: "SEO report",
 };
 

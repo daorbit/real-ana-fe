@@ -29,6 +29,11 @@ export function ratio(v: number): string {
   return `${Math.round(v * 100)}%`;
 }
 
+export function percentDelta(current: number, previous?: number | null): number | null {
+  if (previous === undefined || previous === null || !previous) return null;
+  return Math.round(((current - previous) / previous) * 1000) / 10;
+}
+
 /** Share of a total, as a percentage string. */
 export function share(count: number, total: number): string {
   if (!total) return "0%";

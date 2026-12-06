@@ -2,18 +2,15 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@mantine/core";
 import { Globe, Link2Off, Lock, Link2, SearchX, TriangleAlert } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { GoogleMark } from "@/shared/ui/GoogleMark";
 import { usePermissions } from "@/features/workspace/context";
 import { useSearchWidgetsConnect } from "@/features/searchConsole/widgets/searchWidgetsContext";
+import { WidgetNoticeView, type WidgetNotice as Notice } from "@/shared/ui/sourceWidget/WidgetNoticeView";
 import type { SearchSource } from "@/features/searchConsole/widgets/useSearchWidgetSource";
 import type { SearchFailure } from "@/features/searchConsole/widgets/useSearchWidgetData";
-import classes from "@/features/searchConsole/widgets/searchWidgets.module.css";
 import { ADD_SITE_PATH } from "@/features/workspace/paths";
 
 const SEARCH_PAGE = "/app/search-visibility";
-
-type Notice = { icon: LucideIcon; title: string; text: string; action?: ReactNode; warn?: boolean };
 
 function LinkAction({ to, label }: { to: string; label: string }) {
   return (
@@ -97,27 +94,5 @@ export function SearchWidgetNotice({
   }
 
   if (!notice) return null;
-  const Icon = notice.icon;
-
-  if (compact) {
-    return (
-      <div className={classes.notice} data-compact data-tone={notice.warn ? "warn" : undefined}>
-        <span className={classes.noticeIcon}><Icon size={15} /></span>
-        <span className={classes.compactText}>
-          <span className={classes.compactTitle}>{notice.title}</span>
-          <span className={classes.compactHint} title={notice.text}>{notice.text}</span>
-        </span>
-        {notice.action && <span className={classes.noticeAction}>{notice.action}</span>}
-      </div>
-    );
-  }
-
-  return (
-    <div className={classes.notice} data-tone={notice.warn ? "warn" : undefined}>
-      <span className={classes.noticeIcon}><Icon size={18} /></span>
-      <span className={classes.noticeTitle}>{notice.title}</span>
-      <span className={classes.noticeText}>{notice.text}</span>
-      {notice.action && <span className={classes.noticeAction}>{notice.action}</span>}
-    </div>
-  );
+  return <WidgetNoticeView notice={notice} compact={compact} />;
 }

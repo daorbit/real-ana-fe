@@ -3,6 +3,7 @@ import {
   Globe, Grid3x3, Languages, Layers, Link2, LogIn, LogOut, Maximize2, Megaphone, Monitor, MousePointerClick,
   PlaneLanding, Radio, Smartphone, Split, Tag, Target, Timer, TrendingUp, Users,
   Percent, Medal, Search, FileSearch, ChartNoAxesColumn, Lightbulb, CheckSquare, Inbox, ReceiptText,
+  UserPlus, Clock, Share2, MonitorSmartphone,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { WidgetId } from "@/features/analytics/widgetCatalog";
@@ -49,6 +50,20 @@ export const WIDGET_ICON: Record<WidgetId, LucideIcon> = {
   searchPages: FileSearch,
   searchRankings: ChartNoAxesColumn,
   searchOpportunities: Lightbulb,
+  gaUsers: Users,
+  gaNewUsers: UserPlus,
+  gaSessions: MousePointerClick,
+  gaViews: Eye,
+  gaEngagement: Activity,
+  gaAvgSession: Clock,
+  gaKeyEventTotal: Flag,
+  gaRealtime: Radio,
+  gaTrend: TrendingUp,
+  gaPages: FileText,
+  gaChannels: Share2,
+  gaCountries: Globe,
+  gaDevices: MonitorSmartphone,
+  gaKeyEvents: Flag,
   myTasks: CheckSquare,
   leads: Inbox,
   invoices: ReceiptText,

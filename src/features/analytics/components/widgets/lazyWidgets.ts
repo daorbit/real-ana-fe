@@ -8,6 +8,10 @@ export const SearchWidget = lazy(() =>
   import("@/features/searchConsole/widgets/SearchWidget").then((m) => ({ default: m.SearchWidget })),
 );
 
+export const GaWidget = lazy(() =>
+  import("@/features/googleAnalytics/widgets/GaWidget").then((m) => ({ default: m.GaWidget })),
+);
+
 export const TargetsWidget = lazy(() =>
   import("@/features/goals/components/TargetsWidget").then((m) => ({ default: m.TargetsWidget })),
 );

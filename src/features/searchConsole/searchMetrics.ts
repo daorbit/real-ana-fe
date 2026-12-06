@@ -145,7 +145,4 @@ export function positionTone(position: number): "top" | "first" | "near" | "far"
   return "far";
 }
 
-export function percentDelta(current: number, previous?: number | null): number | null {
-  if (previous === undefined || previous === null || !previous) return null;
-  return Math.round(((current - previous) / previous) * 1000) / 10;
-}
+export { percentDelta } from "@/shared/lib/format";

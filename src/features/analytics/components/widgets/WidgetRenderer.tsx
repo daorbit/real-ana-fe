@@ -12,9 +12,9 @@ import { TrafficCard } from "@/features/analytics/components/widgets/TrafficCard
 import { LivePagesCard } from "@/features/analytics/components/widgets/LivePagesCard";
 import { listSources, metricSources } from "@/features/analytics/components/widgets/widgetSources";
 import {
-  InvoicesWidget, LeadsWidget, MyTasksWidget, SearchWidget, SeoScoreCard, TargetsWidget, WorldMap,
+  GaWidget, InvoicesWidget, LeadsWidget, MyTasksWidget, SearchWidget, SeoScoreCard, TargetsWidget, WorldMap,
 } from "@/features/analytics/components/widgets/lazyWidgets";
-import { isSearchWidget } from "@/features/analytics/widgetCatalog";
+import { isGoogleAnalyticsWidget, isSearchWidget } from "@/features/analytics/widgetCatalog";
 import type { WidgetId } from "@/features/analytics/widgetCatalog";
 import type { Bucket, Site, Stats, StatsFilter } from "@/shared/types";
 
@@ -104,6 +104,14 @@ export function WidgetRenderer({ id, data }: { id: WidgetId; data: WidgetData })
     return (
       <Deferred>
         <SearchWidget id={id} workspaceId={workspaceId} sites={sites} siteScope={siteScope} range={data.range} />
+      </Deferred>
+    );
+  }
+
+  if (isGoogleAnalyticsWidget(id)) {
+    return (
+      <Deferred>
+        <GaWidget id={id} workspaceId={workspaceId} range={data.range} />
       </Deferred>
     );
   }

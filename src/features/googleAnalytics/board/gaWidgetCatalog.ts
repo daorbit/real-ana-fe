@@ -1,0 +1,190 @@
+import type { GaMetricKey } from "@/features/googleAnalytics/gaMetrics";
+import {
+  ALL_REPORT_METRICS,
+  EVENT_REPORT_METRICS,
+  type GaReportMetric,
+} from "@/features/googleAnalytics/board/gaReportCatalog";
+
+export type GaView = "table" | "bars" | "donut" | "columns" | "line" | "number";
+export type GaWidgetKind = "overview" | "time" | "report" | "live";
+export type GaLiveSource = "pages" | "countries" | "devices";
+export type GaSpan = 1 | 2 | 3 | 4;
+
+export type GaCatalogGroup =
+  | "Overview"
+  | "Acquisition"
+  | "Engagement"
+  | "Geography"
+  | "Tech"
+  | "Audience"
+  | "Time"
+  | "Realtime";
+
+export const GA_CATALOG_GROUPS: GaCatalogGroup[] = [
+  "Overview",
+  "Acquisition",
+  "Engagement",
+  "Geography",
+  "Tech",
+  "Audience",
+  "Time",
+  "Realtime",
+];
+
+export type GaCatalogItem = {
+  id: string;
+  name: string;
+  group: GaCatalogGroup;
+  description: string;
+  kind: GaWidgetKind;
+  dimension?: string;
+  live?: GaLiveSource;
+  keyLabel: string;
+  metric: string | null;
+  metrics: string[];
+  views: GaView[];
+  view: GaView;
+  top: number | null;
+  span: GaSpan;
+  ordered?: boolean;
+};
+
+const TIME_METRICS: GaMetricKey[] = ["sessions", "users", "newUsers", "views", "keyEvents"];
+const LIST: GaView[] = ["table", "bars", "donut", "columns"];
+const SHARE: GaView[] = ["donut", "bars", "table"];
+const ORDERED: GaView[] = ["columns", "table", "bars"];
+const TIME: GaView[] = ["line", "columns", "table"];
+
+function report(
+  id: string,
+  name: string,
+  group: GaCatalogGroup,
+  description: string,
+  dimension: string,
+  keyLabel: string,
+  metric: GaReportMetric,
+  views: GaView[],
+  span: GaSpan,
+  extra: Partial<GaCatalogItem> = {},
+): GaCatalogItem {
+  return {
+    id,
+    name,
+    group,
+    description,
+    kind: "report",
+    dimension,
+    keyLabel,
+    metric,
+    metrics: ALL_REPORT_METRICS,
+    views,
+    view: views[0],
+    top: extra.ordered ? null : 10,
+    span,
+    ...extra,
+  };
+}
+
+function live(id: string, name: string, description: string, source: GaLiveSource, keyLabel: string, views: GaView[]): GaCatalogItem {
+  return {
+    id,
+    name,
+    group: "Realtime",
+    description,
+    kind: "live",
+    live: source,
+    keyLabel,
+    metric: null,
+    metrics: [],
+    views,
+    view: views[0],
+    top: 5,
+    span: 1,
+  };
+}
+
+export const GA_CATALOG: GaCatalogItem[] = [
+  {
+    id: "keyMetrics",
+    name: "Key metrics",
+    group: "Overview",
+    description: "Users, sessions, views, engagement and key events in one widget. Click a number to chart it.",
+    kind: "overview",
+    keyLabel: "Date",
+    metric: null,
+    metrics: [],
+    views: [],
+    view: "line",
+    top: null,
+    span: 4,
+  },
+  {
+    id: "dailyVisits",
+    name: "Daily web visits",
+    group: "Overview",
+    description: "Sessions for each day, against the period before.",
+    kind: "time",
+    keyLabel: "Date",
+    metric: "sessions",
+    metrics: TIME_METRICS,
+    views: TIME,
+    view: "line",
+    top: null,
+    span: 4,
+  },
+  {
+    id: "usersOverTime",
+    name: "Users over time",
+    group: "Overview",
+    description: "Active users for each day.",
+    kind: "time",
+    keyLabel: "Date",
+    metric: "users",
+    metrics: TIME_METRICS,
+    views: TIME,
+    view: "line",
+    top: null,
+    span: 2,
+  },
+  report("newVsReturning", "New vs returning users", "Overview", "First-time visitors against people who came back.", "newVsReturning", "User type", "activeUsers", SHARE, 1),
+  report("channels", "Traffic by channel", "Acquisition", "Organic Search, Direct, Referral and more.", "sessionDefaultChannelGroup", "Channel", "sessions", SHARE, 1),
+  report("sources", "Top traffic sources", "Acquisition", "Sites and search engines sending visits.", "sessionSource", "Source", "sessions", ["bars", "table", "donut", "columns"], 2),
+  report("sourceMedium", "Source / medium", "Acquisition", "Where each session came from, like google / organic.", "sessionSourceMedium", "Source / medium", "sessions", LIST, 2),
+  report("campaigns", "Campaign performance", "Acquisition", "Sessions and key events from your UTM campaigns.", "sessionCampaignName", "Campaign", "sessions", LIST, 2),
+  report("firstChannel", "How new users found you", "Acquisition", "The channel that first brought each new user.", "firstUserDefaultChannelGroup", "First-user channel", "newUsers", ["bars", "table", "donut", "columns"], 2),
+  report("events", "Usage by event name", "Engagement", "Every event GA4 counted, like page_view and file_convert.", "eventName", "Event name", "eventCount", LIST, 2, { metrics: EVENT_REPORT_METRICS }),
+  report("keyEvents", "Key events by name", "Engagement", "The events you marked as key events (conversions).", "eventName", "Key event", "keyEvents", ["bars", "table", "donut", "columns"], 2, { metrics: EVENT_REPORT_METRICS }),
+  report("pages", "Top pages", "Engagement", "Views and users for each page path.", "pagePath", "Page path", "screenPageViews", LIST, 2),
+  report("pageTitles", "Top page titles", "Engagement", "Views grouped by page title.", "pageTitle", "Page title", "screenPageViews", LIST, 2),
+  report("landingPages", "Top landing pages", "Engagement", "The first page people see in a session.", "landingPage", "Landing page", "sessions", LIST, 2),
+  report("pageEngagement", "Engagement rate by page", "Engagement", "Which pages keep people around.", "pagePath", "Page path", "engagementRate", ["table", "bars", "columns"], 2),
+  report("cityScreens", "Screens in top 5 cities", "Geography", "Page and screen views from your five busiest cities.", "city", "City", "screenPageViews", ["bars", "table", "donut", "columns"], 2, { top: 5 }),
+  report("countries", "Users by country", "Geography", "Where your visitors are.", "country", "Country", "activeUsers", ["bars", "table", "donut", "columns"], 2),
+  report("regions", "Users by region", "Geography", "States and regions.", "region", "Region", "activeUsers", LIST, 2),
+  report("languages", "Users by language", "Geography", "Browser language of your visitors.", "language", "Language", "activeUsers", ["bars", "table", "donut", "columns"], 1),
+  report("devices", "Users by device", "Tech", "Desktop, mobile and tablet split.", "deviceCategory", "Device", "activeUsers", SHARE, 1),
+  report("browsers", "Users by browser", "Tech", "Chrome, Safari, Edge and the rest.", "browser", "Browser", "activeUsers", ["bars", "table", "donut", "columns"], 1),
+  report("operatingSystems", "Users by operating system", "Tech", "Windows, iOS, Android and more.", "operatingSystem", "Operating system", "activeUsers", SHARE, 1),
+  report("screens", "Screen resolutions", "Tech", "The screen sizes your site is seen on.", "screenResolution", "Resolution", "activeUsers", LIST, 2),
+  report("platforms", "Web vs app", "Tech", "Web, Android and iOS split.", "platform", "Platform", "activeUsers", SHARE, 1),
+  report("age", "Users by age", "Audience", "Age brackets. Needs Google signals on in GA4.", "userAgeBracket", "Age", "activeUsers", ORDERED, 2, { ordered: true }),
+  report("gender", "Users by gender", "Audience", "Needs Google signals on in GA4.", "userGender", "Gender", "activeUsers", SHARE, 1),
+  report("weekdays", "Visits by day of week", "Time", "Which weekdays bring the most traffic.", "dayOfWeek", "Day", "sessions", ORDERED, 2, { ordered: true }),
+  report("hours", "Visits by hour of day", "Time", "When people visit, in your property's time zone.", "hour", "Hour", "sessions", ORDERED, 2, { ordered: true }),
+  live("activeNow", "Active users right now", "People on your site in the last 30 minutes and their pages.", "pages", "Page or screen", ["number", "table", "bars"]),
+  live("activeCountries", "Active users by country", "Where people are right now.", "countries", "Country", ["bars", "table", "number"]),
+  live("activeDevices", "Active users by device", "Desktop and mobile right now.", "devices", "Device", ["bars", "table", "number"]),
+];
+
+export const GA_CATALOG_BY_ID: Record<string, GaCatalogItem> = Object.fromEntries(GA_CATALOG.map((i) => [i.id, i]));
+
+export const GA_POPULAR = ["keyMetrics", "dailyVisits", "events", "cityScreens"];
+
+export function searchCatalog(query: string, group: GaCatalogGroup | "All"): GaCatalogItem[] {
+  const q = query.trim().toLowerCase();
+  return GA_CATALOG.filter(
+    (item) =>
+      (group === "All" || item.group === group) &&
+      (!q || `${item.name} ${item.description} ${item.keyLabel}`.toLowerCase().includes(q)),
+  );
+}

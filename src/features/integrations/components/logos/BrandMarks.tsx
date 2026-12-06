@@ -246,6 +246,7 @@ const MARKS: Record<string, (props: MarkProps) => ReactElement> = {
   "google-calendar": GoogleCalendarMark,
   "google-sheets": GoogleSheetsMark,
   "search-console": ({ size = 24 }: MarkProps) => <GoogleMark size={size} />,
+  "google-analytics": ({ size = 24 }: MarkProps) => <GoogleMark size={size} />,
   claude: appMark("claude.svg", "Claude"),
   chatgpt: appMark("openai-chatgpt.svg", "ChatGPT"),
   razorpay: RazorpayMark,

@@ -1,0 +1,73 @@
+.series[data-series="users"] {
+  --series: var(--viz-1);
+}
+
+.series[data-series="sessions"] {
+  --series: var(--viz-7);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 550;
+  color: var(--text-2);
+}
+
+.legendLine {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--series);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--series);
+}
+
+.tooltip {
+  min-width: 160px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.tooltipDate {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 4px;
+  font-size: var(--mantine-font-size-xs);
+}
+
+.tooltipLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+}
+
+.tooltipValue {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}

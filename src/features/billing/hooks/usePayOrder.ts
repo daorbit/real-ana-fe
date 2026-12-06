@@ -46,7 +46,7 @@ export function usePayOrder() {
       description,
       image: CHECKOUT_LOGO,
       prefill: { name: user?.name, email: user?.email },
-      theme: { color: "#0071e3" },
+      theme: { color: "#6366f1" },
       handler: async (response) => {
         paid = true;
         try {

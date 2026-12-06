@@ -18,10 +18,13 @@ import {
   type Searchable,
 } from "../../lib/filter";
 import { useSearchConsoleConnection } from "../../hooks/useSearchConsoleConnection";
+import { useGoogleAnalyticsConnection } from "../../hooks/useGoogleAnalyticsConnection";
 import { useAiAssistants } from "../../hooks/useAiAssistants";
 import { AiAssistantsConnection } from "../assistants/AiAssistantsConnection";
 import { FormsIntegrations } from "../FormsIntegrations";
 import { SearchConsoleConnection } from "../SearchConsoleConnection";
+import { GoogleAnalyticsConnection } from "../googleAnalytics/GoogleAnalyticsConnection";
+import { CategoryGroup } from "./CategoryGroup";
 import { ConnectionGridSkeleton } from "./ConnectionCardSkeleton";
 import { ConnectionsToolbar } from "./ConnectionsToolbar";
 import { SocialGroup } from "./SocialGroup";
@@ -47,6 +50,7 @@ export function ConnectionsBoard() {
   const quantalogApps = useQuantalogApps();
   const social = useSocialConnections();
   const searchConsole = useSearchConsoleConnection(searchWorkspaceId);
+  const googleAnalytics = useGoogleAnalyticsConnection(searchWorkspaceId);
   const integrations = useFormsIntegrations(lockedReason ? null : workspaceId);
   const assistants = useAiAssistants(workspaceId, !isDemo);
 
@@ -64,6 +68,7 @@ export function ConnectionsBoard() {
   );
 
   const searchEntry = searchConsole.entry;
+  const analyticsEntry = googleAnalytics.entry;
   const assistantEntries = useMemo(
     () => (assistants.available ? assistants.items.map((item) => item.entry) : []),
     [assistants.available, assistants.items],
@@ -74,15 +79,16 @@ export function ConnectionsBoard() {
       ...assistantEntries,
       ...social.entries,
       ...(searchEntry ? [searchEntry] : []),
+      ...(analyticsEntry ? [analyticsEntry] : []),
       ...formEntries,
     ],
-    [quantalogApps.entries, assistantEntries, social.entries, searchEntry, formEntries],
+    [quantalogApps.entries, assistantEntries, social.entries, searchEntry, analyticsEntry, formEntries],
   );
   const counts = useMemo(() => countByStatus(allEntries, filter), [allEntries, filter]);
   const categories = useMemo(() => categoryOptions(allEntries), [allEntries]);
 
   const visibleCount = allEntries.filter((entry) => matchesFilter(entry, filter)).length;
-  const coreLoading = social.loading || searchConsole.loading || assistants.loading;
+  const coreLoading = social.loading || searchConsole.loading || googleAnalytics.loading || assistants.loading;
   const formsLoading = !lockedReason && integrations.loading;
   const loading = coreLoading || formsLoading;
   const assistantCards = (
@@ -96,13 +102,15 @@ export function ConnectionsBoard() {
   const formsSettled = Boolean(lockedReason) || (!integrations.loading && !integrations.failed);
   const nothingMatches = formsSettled && visibleCount === 0;
   const visibleSocial = social.entries.filter((entry) => matchesFilter(entry, filter));
-  const searchCard = (
-    <SearchConsoleConnection
-      workspaceId={searchWorkspaceId}
-      searchConsole={searchConsole}
-      canManage={canAdmin}
-      filter={filter}
-    />
+  const googleCards = searchWorkspaceId && (
+    <>
+      <CategoryGroup category="analytics" entry={analyticsEntry} filter={filter}>
+        <GoogleAnalyticsConnection workspaceId={searchWorkspaceId} googleAnalytics={googleAnalytics} canManage={canAdmin} />
+      </CategoryGroup>
+      <CategoryGroup category="search" entry={searchEntry} filter={filter}>
+        <SearchConsoleConnection workspaceId={searchWorkspaceId} searchConsole={searchConsole} canManage={canAdmin} />
+      </CategoryGroup>
+    </>
   );
 
   return (
@@ -136,7 +144,7 @@ export function ConnectionsBoard() {
           {visibleSocial.length > 0 && (
             <SocialGroup entries={visibleSocial} />
           )}
-          {searchCard}
+          {googleCards}
           <FormsIntegrations
             workspaceId={workspaceId}
             lockedReason={lockedReason}

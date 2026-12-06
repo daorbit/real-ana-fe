@@ -19,6 +19,7 @@
   },
   "nav": {
     "groupAssistant": "Assistant",
+    "googleAnalytics": "Google Analytics",
     "orbit": "Orbit AI",
     "orbitHint": "Ask anything about your analytics",
     "groupManage": "Manage",

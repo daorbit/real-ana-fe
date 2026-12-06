@@ -42,6 +42,7 @@ import type {
   GoogleReviewsStatus, GoogleReviewLocation, GoogleAvailableLocations,
   GoogleReviewsList, GoogleSyncResult, GooglePlaceResult,
   SearchConsoleStatus, SearchConsoleProperties, SearchPerformance,
+  GoogleAnalyticsStatus, GoogleAnalyticsProperty, GoogleAnalyticsOverview, GoogleAnalyticsRealtime, GoogleAnalyticsReports,
   SearchBreakdown, SearchBreakdownDimension, SearchSitemaps, SearchInspection,
   SearchType, SearchBreakdownSort, SearchInsights, SearchDrilldown, SearchHourly,
   SearchFilter, SearchVitalsDevice, SearchWebVitals, SearchPageVitals, SearchIndexing, SearchIndexCheckRun,
@@ -134,7 +135,7 @@ const baseQuery: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =
   return result;
 };
 
-export const API_TAGS = ["Workspace", "Site", "Stats", "ApiKey", "InstallStatus", "Layout", "Theme", "AdminUser", "AdminUserBilling", "Funnel", "Share", "Seo", "Competitor", "DemoUsage", "DbStats", "EmailSegment", "Plan", "AddonPack", "Billing", "Coupon", "Fx", "ReportSchedule", "Segment", "Marker", "Members", "Branding", "Media", "Usage", "LinkedIn", "Instagram", "ScheduledPost", "SentPost", "OrbitConversation", "GoogleReviews", "GoogleReviewList", "SearchConsole", "SearchPerformance", "Notification", "NotificationCount", "NotificationPrefs", "Referral", "AdminReferral", "Audit", "FormsApps", "FormsPayments", "FormsCalendar", "FormsSheets", "FormsWebhook", "Telegram", "WhatsApp", "AdminOpsAlerts", "InvoicingProfile", "DbConnection"] as const;
+export const API_TAGS = ["Workspace", "Site", "Stats", "ApiKey", "InstallStatus", "Layout", "Theme", "AdminUser", "AdminUserBilling", "Funnel", "Share", "Seo", "Competitor", "DemoUsage", "DbStats", "EmailSegment", "Plan", "AddonPack", "Billing", "Coupon", "Fx", "ReportSchedule", "Segment", "Marker", "Members", "Branding", "Media", "Usage", "LinkedIn", "Instagram", "ScheduledPost", "SentPost", "OrbitConversation", "GoogleReviews", "GoogleReviewList", "SearchConsole", "SearchPerformance", "GoogleAnalytics", "GoogleAnalyticsReport", "Notification", "NotificationCount", "NotificationPrefs", "Referral", "AdminReferral", "Audit", "FormsApps", "FormsPayments", "FormsCalendar", "FormsSheets", "FormsWebhook", "Telegram", "WhatsApp", "AdminOpsAlerts", "InvoicingProfile", "DbConnection"] as const;
 
 export const api = createApi({
   reducerPath: "api",
@@ -2960,6 +2961,65 @@ export const api = createApi({
       invalidatesTags: ["GoogleReviews", "GoogleReviewList"],
     }),
 
+    getGoogleAnalyticsStatus: build.query<GoogleAnalyticsStatus, string>({
+      query: (workspaceId) => `/api/workspaces/${workspaceId}/google-analytics`,
+      providesTags: ["GoogleAnalytics"],
+    }),
+
+    getGoogleAnalyticsProperties: build.query<{ properties: GoogleAnalyticsProperty[] }, string>({
+      query: (workspaceId) => `/api/workspaces/${workspaceId}/google-analytics/properties`,
+      keepUnusedDataFor: 0,
+    }),
+
+    setGoogleAnalyticsProperty: build.mutation<
+      { propertyId: string; propertyName: string },
+      { workspaceId: string; propertyId: string }
+    >({
+      query: ({ workspaceId, propertyId }) => ({
+        url: `/api/workspaces/${workspaceId}/google-analytics/property`,
+        method: "PUT",
+        body: { propertyId },
+      }),
+      invalidatesTags: ["GoogleAnalytics", "GoogleAnalyticsReport"],
+    }),
+
+    disconnectGoogleAnalytics: build.mutation<{ disconnected: boolean }, string>({
+      query: (workspaceId) => ({
+        url: `/api/workspaces/${workspaceId}/google-analytics`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["GoogleAnalytics", "GoogleAnalyticsReport"],
+    }),
+
+    getGoogleAnalyticsOverview: build.query<
+      GoogleAnalyticsOverview,
+      { workspaceId: string; days: number; start?: string; end?: string; refresh?: boolean }
+    >({
+      query: ({ workspaceId, days, start, end, refresh }) => ({
+        url: `/api/workspaces/${workspaceId}/google-analytics/overview`,
+        params: { days, start, end, refresh: refresh ? 1 : undefined },
+      }),
+      serializeQueryArgs: ({ queryArgs }) => ({ ...queryArgs, refresh: undefined }),
+      providesTags: ["GoogleAnalyticsReport"],
+    }),
+
+    getGoogleAnalyticsReports: build.query<
+      GoogleAnalyticsReports,
+      { workspaceId: string; days: number; start?: string; end?: string; dims: string; refresh?: boolean }
+    >({
+      query: ({ workspaceId, days, start, end, dims, refresh }) => ({
+        url: `/api/workspaces/${workspaceId}/google-analytics/reports`,
+        params: { days, start, end, dims, refresh: refresh ? 1 : undefined },
+      }),
+      serializeQueryArgs: ({ queryArgs }) => ({ ...queryArgs, refresh: undefined }),
+      providesTags: ["GoogleAnalyticsReport"],
+    }),
+
+    getGoogleAnalyticsRealtime: build.query<GoogleAnalyticsRealtime, string>({
+      query: (workspaceId) => `/api/workspaces/${workspaceId}/google-analytics/realtime`,
+      providesTags: ["GoogleAnalyticsReport"],
+    }),
+
     getSearchConsoleStatus: build.query<SearchConsoleStatus, string>({
       query: (workspaceId) => `/api/workspaces/${workspaceId}/search-console`,
       providesTags: ["SearchConsole"],
@@ -3292,6 +3352,13 @@ export const {
   useSearchGooglePlacesQuery,
   useConnectGooglePlaceMutation,
   useRemoveGoogleLocationMutation,
+  useGetGoogleAnalyticsStatusQuery,
+  useGetGoogleAnalyticsPropertiesQuery,
+  useSetGoogleAnalyticsPropertyMutation,
+  useDisconnectGoogleAnalyticsMutation,
+  useGetGoogleAnalyticsOverviewQuery,
+  useGetGoogleAnalyticsRealtimeQuery,
+  useGetGoogleAnalyticsReportsQuery,
   useGetSearchConsoleStatusQuery,
   useGetSearchConsolePropertiesQuery,
   useLinkSearchConsolePropertyMutation,

@@ -48,6 +48,7 @@ export const DOCS_SLUGS = {
   quantalogCampaigns: "/quantalog-campaigns",
   quantalogGrowthRadar: "/quantalog-growth-radar",
   searchVisibility: "/search-visibility",
+  googleAnalytics: "/google-analytics",
   emailReports: "/email-reports",
   scheduledPosts: "/scheduled-posts",
   leadCapture: "/lead-capture",

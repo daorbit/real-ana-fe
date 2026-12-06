@@ -8,7 +8,7 @@ import { SearchWidgetCard } from "@/features/searchConsole/widgets/SearchWidgetC
 import { WidgetSkeleton } from "@/shared/ui/WidgetSkeleton";
 import { useSearchPerformanceData } from "@/features/searchConsole/widgets/useSearchWidgetData";
 import type { SearchSource } from "@/features/searchConsole/widgets/useSearchWidgetSource";
-import classes from "@/features/searchConsole/widgets/searchWidgets.module.css";
+import classes from "@/shared/ui/sourceWidget/sourceWidget.module.css";
 
 const SHOWN: MetricKey[] = ["clicks", "impressions"];
 

@@ -9,7 +9,7 @@ import { AllAppsColorIcon } from "./colorIcons";
 import {
   AnalyticsNavIcon, AuditLogNavIcon, BillingNavIcon, BrandingNavIcon, DashboardsNavIcon,
   BookingsNavIcon, DevelopersNavIcon, FormAnalyticsNavIcon, LeadSourcesNavIcon, HomeNavIcon, LeadCaptureNavIcon, MembersNavIcon, RankLabNavIcon, ReportsNavIcon,
-  ScheduledPostsNavIcon, SearchVisibilityNavIcon, SettingsNavIcon, WorkspacesNavIcon,
+  GoogleAnalyticsNavIcon, ScheduledPostsNavIcon, SearchVisibilityNavIcon, SettingsNavIcon, WorkspacesNavIcon,
 } from "./navIcons";
 
 export type NavTone =
@@ -26,6 +26,7 @@ export type NavItem = {
   external?: boolean;
   linkUrl?: string;
   logoUrl?: string;
+  brandLogo?: string;
   app?: WorkspaceAppId | WorkspaceAppId[];
   showWhenOff?: boolean;
   tone?: NavTone;
@@ -59,7 +60,8 @@ export const NAV_GROUPS: NavGroup[] = [
     headingKey: "nav.groupGrowth",
     heading: "Growth",
     items: [
-      { to: "/app/search-visibility", labelKey: "nav.searchVisibility", label: "Search visibility", icon: SearchVisibilityNavIcon, tone: "green" },
+      { to: "/app/search-visibility", labelKey: "nav.searchVisibility", label: "Search visibility", icon: SearchVisibilityNavIcon, brandLogo: "/brands/google-search-console.svg", tone: "green" },
+      { to: "/app/google-analytics", labelKey: "nav.googleAnalytics", label: "Google Analytics", keywords: "ga4 ga google analytics", icon: GoogleAnalyticsNavIcon, brandLogo: "/brands/google-analytics.svg", tone: "orange" },
       {
         to: "/app/seo",
         labelKey: "nav.seo",

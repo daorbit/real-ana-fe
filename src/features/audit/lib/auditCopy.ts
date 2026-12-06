@@ -156,6 +156,8 @@ const TEAM_COPY: Record<string, Describe> = {
   "search_console.disconnected": () => "disconnected Google Search Console",
   "search_console.linked": () => "linked a Search Console property to a site",
   "search_console.unlinked": () => "unlinked Search Console from a site",
+  "google_analytics.disconnected": () => "disconnected Google Analytics",
+  "google_analytics.property_set": () => "chose the Google Analytics property",
   "sitemap.submitted": () => "submitted a sitemap to Google",
   "sitemap.removed": () => "removed a sitemap from Google",
 

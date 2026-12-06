@@ -6,6 +6,7 @@ export {
   Megaphone as LeadSourcesNavIcon,
   CalendarCheck as BookingsNavIcon,
   ScanEye as SearchVisibilityNavIcon,
+  ChartPie as GoogleAnalyticsNavIcon,
   TrendingUp as RankLabNavIcon,
   Magnet as LeadCaptureNavIcon,
   CalendarClock as ScheduledPostsNavIcon,

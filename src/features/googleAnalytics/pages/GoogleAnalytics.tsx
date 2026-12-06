@@ -1,0 +1,120 @@
+import { useCallback, useMemo, useState } from "react";
+import { Button, Group } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
+import { BarChart3, Plus, Trash2 } from "lucide-react";
+import type { DockviewApi } from "dockview-react";
+import { AppShell } from "@/app/AppShell";
+import { PageHeader } from "@/shared/ui/Page";
+import { Bricks } from "@/shared/ui/Bricks";
+import type { BrickRow } from "@/shared/lib/brickRows";
+import { useTitle } from "@/shared/lib/useTitle";
+import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
+import { confirmDelete, notify } from "@/shared/lib/notify";
+import { useWorkspace } from "@/features/workspace/context";
+import { GaDateRangePicker } from "@/features/googleAnalytics/range/GaDateRangePicker";
+import { useGaDateRange } from "@/features/googleAnalytics/range/useGaDateRange";
+import { GaWidgetNotice } from "@/features/googleAnalytics/widgets/GaWidgetNotice";
+import { GaWidgetCard } from "@/features/googleAnalytics/widgets/GaWidgetCard";
+import { useGaWidgetSource } from "@/features/googleAnalytics/widgets/useGaWidgetSource";
+import { GaBoardWorkspace } from "@/features/googleAnalytics/board/GaBoardWorkspace";
+import { GaBoardControls } from "@/features/googleAnalytics/board/GaBoardControls";
+import { addWidget } from "@/features/googleAnalytics/board/gaDock";
+import { saveBoard } from "@/features/googleAnalytics/board/gaBoardStorage";
+import type { GaWidgetSpec } from "@/features/googleAnalytics/board/gaWidgetSpec";
+import classes from "@/features/googleAnalytics/pages/GoogleAnalytics.module.css";
+
+const LOADING_ROWS: BrickRow[] = [{ height: 420 }, { height: 360, cols: 2 }];
+
+function propertyLine(name: string, id: string): string {
+  return name === id ? `GA4 property ${id}` : `GA4 property ${name} · ${id}`;
+}
+
+type PickerState ={ opened: boolean; initialWidget: string | null };
+
+export default function GoogleAnalytics() {
+  useTitle("Google Analytics");
+  const workspaceId = useWorkspace().active?._id;
+  const [dates, setDates] = useGaDateRange(workspaceId);
+  const source = useGaWidgetSource({ workspaceId, dates });
+  const compact = Boolean(useMediaQuery("(max-width: 48em)"));
+  const [api, setApi] = useState<DockviewApi | null>(null);
+  const [count, setCount] = useState(0);
+  const [pickerState, setPickerState] = useState<PickerState>({ opened: false, initialWidget: null });
+
+  const openPicker = useCallback((widgetId?: string) => setPickerState({ opened: true, initialWidget: widgetId ?? null }), []);
+  const closePicker = useCallback(() => setPickerState((s) => ({ ...s, opened: false })), []);
+  const controls = useMemo(() => ({ openPicker }), [openPicker]);
+  const picker = useMemo(() => ({ ...pickerState, onClose: closePicker }), [pickerState, closePicker]);
+
+  const onAdd = useCallback(
+    (spec: GaWidgetSpec) => {
+      if (!api) return;
+      addWidget(api, spec).api.setActive();
+      notify.success(`${spec.name} added to your board`);
+    },
+    [api],
+  );
+
+  const clearBoard = () =>
+    confirmDelete({
+      title: "Clear this board?",
+      body: "All widgets come off the board. Your Google Analytics data isn't touched.",
+      confirmLabel: "Clear board",
+      onConfirm: () => {
+        if (!api || !workspaceId) return;
+        api.clear();
+        saveBoard(workspaceId, api);
+      },
+    });
+
+  const ready = source.kind === "ready";
+  const editable = ready && !compact && Boolean(api);
+
+  return (
+    <AppShell>
+      <PageHeader
+        title="Google Analytics"
+        description={ready ? propertyLine(source.propertyName, source.propertyId) : "Your GA4 numbers, inside Quantalog."}
+        docsPath={DOCS_SLUGS.googleAnalytics}
+        actions={
+          ready ? (
+            <Group gap="xs" wrap="nowrap">
+              <GaDateRangePicker value={dates} onChange={setDates} />
+              {editable && count > 0 && (
+                <Button size="xs" variant="default" leftSection={<Trash2 size={14} />} onClick={clearBoard}>
+                  Clear board
+                </Button>
+              )}
+              {editable && (
+                <Button size="xs" leftSection={<Plus size={14} />} onClick={() => openPicker()}>
+                  Add widget
+                </Button>
+              )}
+            </Group>
+          ) : undefined
+        }
+      />
+      {source.kind === "loading" ? (
+        <Bricks rows={LOADING_ROWS} />
+      ) : source.kind !== "ready" ? (
+        <div className={classes.notice}>
+          <GaWidgetCard icon={BarChart3} title="Google Analytics">
+            <GaWidgetNotice source={source} />
+          </GaWidgetCard>
+        </div>
+      ) : (
+        <GaBoardControls.Provider value={controls}>
+          <GaBoardWorkspace
+            key={source.workspaceId}
+            source={source}
+            compact={compact}
+            picker={picker}
+            onApi={setApi}
+            onCount={setCount}
+            onAdd={onAdd}
+          />
+        </GaBoardControls.Provider>
+      )}
+    </AppShell>
+  );
+}

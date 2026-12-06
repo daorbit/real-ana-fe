@@ -97,7 +97,7 @@
   flex-shrink: 0;
   height: 38px;
   padding: 0 14px;
-  border: 0;
+  border: var(--cta-bd);
   border-radius: 10px;
   background: var(--cta);
   color: var(--cta-fg);

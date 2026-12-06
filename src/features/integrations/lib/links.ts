@@ -30,6 +30,7 @@ const APP_GUIDES: Record<string, string> = {
   "google-sheets": GOOGLE_SHEETS_DOCS_URL,
   webhook: `${docsUrl(DOCS_SLUGS.leadCapture)}#webhook`,
   "search-console": `${docsUrl(DOCS_SLUGS.searchVisibility)}#connecting`,
+  "google-analytics": docsUrl(DOCS_SLUGS.googleAnalytics),
   claude: `${docsUrl(DOCS_SLUGS.aiAssistants)}#claude`,
   chatgpt: `${docsUrl(DOCS_SLUGS.aiAssistants)}#chatgpt`,
   "quantalog-compare": docsUrl(DOCS_SLUGS.quantalogCompare),

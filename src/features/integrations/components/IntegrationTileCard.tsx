@@ -50,7 +50,8 @@ function footerFor(tile: IntegrationTile): Footer {
     return { tone: "ok", label: enabledLabel(tile), action: webhook ? "Turn off" : "Manage", variant: "default" };
   }
   if (tile.connected) {
-    const expired = tile.kind === "calendar" || tile.kind === "sheets" || tile.kind === "search-console";
+    const expired =
+      tile.kind === "calendar" || tile.kind === "sheets" || tile.kind === "search-console" || tile.kind === "google-analytics";
     return expired
       ? { tone: "warn", label: "Access expired", action: "Reconnect", variant: "light", color: "orange" }
       : { tone: "paused", label: "Saved, switched off", action: "Turn on", variant: "light" };

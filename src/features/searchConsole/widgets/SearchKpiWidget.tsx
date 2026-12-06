@@ -1,12 +1,10 @@
-import { Card } from "@mantine/core";
 import type { LucideIcon } from "lucide-react";
 import { StatCard } from "@/shared/ui/StatCard";
 import { METRIC_BY_KEY, percentDelta, type MetricKey } from "@/features/searchConsole/searchMetrics";
 import { SearchWidgetNotice } from "@/features/searchConsole/widgets/SearchWidgetNotice";
-import { WidgetSkeleton } from "@/shared/ui/WidgetSkeleton";
+import { KpiPlaceholderCard } from "@/shared/ui/sourceWidget/KpiPlaceholderCard";
 import { useSearchPerformanceData } from "@/features/searchConsole/widgets/useSearchWidgetData";
 import type { SearchSource } from "@/features/searchConsole/widgets/useSearchWidgetSource";
-import classes from "@/features/searchConsole/widgets/searchWidgets.module.css";
 
 const HINTS: Record<MetricKey, string> = {
   clicks: "Clicks from Google Search results to your site. Google's data runs 2–3 days behind.",
@@ -28,7 +26,6 @@ export function SearchKpiWidget({
 }) {
   const { data, loading, failure, retry } = useSearchPerformanceData(source);
   const def = METRIC_BY_KEY[metric];
-  const Icon = icon;
 
   if (source.kind === "ready" && data && !failure) {
     const current = data.totals[metric];
@@ -61,19 +58,9 @@ export function SearchKpiWidget({
     );
   }
 
-  const busy = source.kind === "loading" || loading;
-
   return (
-    <Card withBorder radius="lg" padding="lg" className={classes.card}>
-      <div className={classes.kpiHead}>
-        <Icon size={15} className="sect-ic" />
-        {label}
-      </div>
-      {busy ? (
-        <WidgetSkeleton bare />
-      ) : (
-        <SearchWidgetNotice compact source={source} failure={failure} onRetry={retry} />
-      )}
-    </Card>
+    <KpiPlaceholderCard icon={icon} label={label} busy={source.kind === "loading" || loading}>
+      <SearchWidgetNotice compact source={source} failure={failure} onRetry={retry} />
+    </KpiPlaceholderCard>
   );
 }
