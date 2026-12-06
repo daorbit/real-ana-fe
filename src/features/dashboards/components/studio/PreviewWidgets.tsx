@@ -25,7 +25,7 @@ export function PreviewWidgets({
   const hasSearch = layout.some((p) => isSearchWidget(p.id));
 
   return (
-    <SearchWidgetsProvider workspaceId={workspaceId}>
+    <SearchWidgetsProvider>
       {hasSearch && <SearchConnectionBanner workspaceId={workspaceId} sites={sites} siteScope={siteScope} range={range} />}
       <WidgetGrid
         layout={layout}

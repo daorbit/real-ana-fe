@@ -21,11 +21,6 @@
   color: var(--accent-2);
 }
 
-.url {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px;
-}
-
 .steps {
   display: flex;
   flex-direction: column;

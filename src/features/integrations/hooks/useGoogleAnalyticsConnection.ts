@@ -1,8 +1,6 @@
 import { useMemo } from "react";
-import { useDispatch } from "react-redux";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { api, useDisconnectGoogleAnalyticsMutation, useGetGoogleAnalyticsStatusQuery } from "@/app/store";
-import { useGoogleAnalyticsConnect } from "@/features/googleAnalytics/useGoogleAnalyticsConnect";
+import { useDisconnectGoogleAnalyticsMutation, useGetGoogleAnalyticsStatusQuery } from "@/app/store";
 import { GA_APP_ID } from "@/features/googleAnalytics/gaApp";
 import { confirmDelete, errMessage, notify } from "@/shared/lib/notify";
 import type { GoogleAnalyticsStatus } from "@/shared/types";
@@ -12,29 +10,22 @@ import type { IntegrationTile } from "../types";
 
 function toTile(status: GoogleAnalyticsStatus): IntegrationTile {
   const connection = status.connection;
-  const active = Boolean(status.connected && connection?.status === "active");
+  const active = Boolean(status.connected && connection?.propertyId);
   return {
     kind: "google-analytics",
     id: GA_APP_ID,
     name: "Google Analytics",
     category: "analytics",
     description: "Your GA4 users, sessions, channels and key events, on their own page and as widgets.",
-    connected: Boolean(connection),
+    connected: status.connected,
     enabled: active,
-    account: active
-      ? connection?.propertyName
-        ? `${connection.propertyName} · ${connection.propertyId}`
-        : "Pick a GA4 property"
-      : undefined,
+    account: active ? `${connection?.propertyName || "GA4"} · ${connection?.propertyId}` : undefined,
   };
 }
 
 export function useGoogleAnalyticsConnection(workspaceId: string | null) {
-  const dispatch = useDispatch();
   const query = useGetGoogleAnalyticsStatusQuery(workspaceId ?? skipToken);
   const status = query.currentData;
-  const refresh = () => dispatch(api.util.invalidateTags(["GoogleAnalytics", "GoogleAnalyticsReport"]));
-  const popup = useGoogleAnalyticsConnect(workspaceId ?? undefined, refresh);
   const [disconnectMutation, disconnectState] = useDisconnectGoogleAnalyticsMutation();
 
   const tile = useMemo(() => (status?.configured ? toTile(status) : null), [status]);
@@ -69,8 +60,7 @@ export function useGoogleAnalyticsConnection(workspaceId: string | null) {
     tile,
     entry,
     loading: query.isLoading,
-    connect: popup.connect,
-    busy: popup.connecting || query.isFetching || disconnectState.isLoading,
+    busy: query.isFetching || disconnectState.isLoading,
     disconnect,
   };
 }

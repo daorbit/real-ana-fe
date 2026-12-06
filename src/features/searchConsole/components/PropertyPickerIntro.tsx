@@ -7,13 +7,11 @@ import classes from "./picker.module.css";
 export function PropertyPickerIntro({
   domain,
   googleEmail,
-  onSwitchAccount,
-  switching,
+  onOpenSetup,
 }: {
   domain: string;
   googleEmail: string;
-  onSwitchAccount: () => void;
-  switching: boolean;
+  onOpenSetup: () => void;
 }) {
   return (
     <div className={classes.intro}>
@@ -24,7 +22,7 @@ export function PropertyPickerIntro({
           <span className={classes.stepDot}>
             <Check size={11} strokeWidth={3} />
           </span>
-          Google connected
+          Access given
         </li>
         <li className={classes.stepLine} aria-hidden />
         <li className={classes.stepCurrent}>
@@ -45,11 +43,13 @@ export function PropertyPickerIntro({
       <div className={classes.account}>
         <GoogleMark size={16} />
         <span className={classes.accountText}>
-          <span className={classes.accountLabel}>Signed in to Google as</span>
-          <span className={classes.accountEmail}>{googleEmail || "your Google account"}</span>
+          <span className={classes.accountLabel}>Quantalog reads Search Console as</span>
+          <span className={classes.accountEmail} translate="no">
+            {googleEmail || "Quantalog's Google email"}
+          </span>
         </span>
-        <UnstyledButton className={classes.switch} onClick={onSwitchAccount} disabled={switching}>
-          Switch account
+        <UnstyledButton className={classes.switch} onClick={onOpenSetup}>
+          Setup
         </UnstyledButton>
       </div>
 
@@ -74,10 +74,11 @@ export function PropertyPickerIntro({
       </div>
 
       <Text size="xs" c="dimmed">
-        Don't see your site?{" "}
+        Don't see your site? Add the email above to its property under Users and permissions in{" "}
         <Anchor href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" size="xs">
-          Add it in Search Console <ExternalLink size={11} />
+          Search Console <ExternalLink size={11} />
         </Anchor>
+        , then press Refresh.
       </Text>
     </div>
   );

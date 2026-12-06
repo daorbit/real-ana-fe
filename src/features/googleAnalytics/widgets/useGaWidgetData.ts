@@ -24,7 +24,7 @@ function failureMessage(status: unknown, message: string | undefined): string {
   if (message) return message;
   if (status === "FETCH_ERROR") return "Quantalog couldn't be reached. Check your connection and try again.";
   if (status === "TIMEOUT_ERROR") return "Google took too long to answer. Try again in a moment.";
-  if (status === 401 || status === 403) return "Google refused access to this property. Reconnect Google Analytics in Apps.";
+  if (status === 401 || status === 403) return "Quantalog can't read this property. Check that its email still has Viewer access in GA4.";
   if (status === 429) return "Google's hourly limit for this property is used up. Try again later.";
   return "Google didn't respond. Try again in a moment.";
 }

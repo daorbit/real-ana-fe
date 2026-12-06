@@ -16,8 +16,8 @@ export function SearchConnectionBanner(input: SearchSourceInput) {
   const lost = source.kind === "reconnect";
   const title = lost ? "Google Search is disconnected" : "Google Search isn't connected yet";
   const body = lost
-    ? "The Search widgets on this dashboard have stopped updating. Reconnect Google to bring them back."
-    : "This dashboard includes Search widgets. Connect Google to fill them with clicks, rankings and queries.";
+    ? "The Search widgets on this dashboard have stopped updating. Check that Quantalog still has access in Search Console."
+    : "This dashboard includes Search widgets. Give Quantalog access in Search Console to fill them with clicks, rankings and queries.";
 
   return (
     <Alert
@@ -38,7 +38,7 @@ export function SearchConnectionBanner(input: SearchSourceInput) {
             loading={ctx.connecting}
             onClick={ctx.connect}
           >
-            {lost ? "Reconnect Google" : "Connect Google"}
+            {lost ? "Open setup" : "Set up Search Console"}
           </Button>
         )}
       </Group>

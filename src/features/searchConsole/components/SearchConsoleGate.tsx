@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { useMemo } from "react";
-import { useDispatch } from "react-redux";
 import {
   api,
   useDisconnectSearchConsoleMutation,
@@ -45,14 +44,11 @@ export function SearchConsoleGate({
   );
   const { canAdmin } = usePermissions();
 
-  const dispatch = useDispatch();
   const { data: status, isLoading, isFetching } = useGetSearchConsoleStatusQuery(workspaceId, {
     skip: !workspaceId,
   });
-  const { connect, connecting: popupOpen } = useSearchConsoleConnect(workspaceId, () =>
-    dispatch(api.util.invalidateTags(["SearchConsole", "SearchPerformance"])),
-  );
-  const connecting = popupOpen || isFetching;
+  const { connect } = useSearchConsoleConnect();
+  const connecting = isFetching;
   const [unlink] = useUnlinkSearchConsolePropertyMutation();
   const [disconnect] = useDisconnectSearchConsoleMutation();
 
@@ -97,8 +93,7 @@ export function SearchConsoleGate({
           workspaceId={workspaceId}
           siteId={siteId}
           googleEmail={status.connection.googleEmail}
-          onSwitchAccount={connect}
-          switching={connecting}
+          onOpenSetup={connect}
         />
       ) : (
         <SearchConsoleConnectCard

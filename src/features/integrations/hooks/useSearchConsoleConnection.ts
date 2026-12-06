@@ -1,8 +1,6 @@
 import { useMemo } from "react";
-import { useDispatch } from "react-redux";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { api, useDisconnectSearchConsoleMutation, useGetSearchConsoleStatusQuery } from "@/app/store";
-import { useSearchConsoleConnect } from "@/features/searchConsole/useSearchConsoleConnect";
+import { useDisconnectSearchConsoleMutation, useGetSearchConsoleStatusQuery } from "@/app/store";
 import { confirmDelete, errMessage, notify } from "@/shared/lib/notify";
 import type { SearchConsoleStatus } from "@/shared/types";
 import { CATEGORY_TITLE } from "../lib/catalog";
@@ -12,29 +10,23 @@ import type { IntegrationTile } from "../types";
 export const SEARCH_CONSOLE_ID = "search-console";
 
 function toTile(status: SearchConsoleStatus): IntegrationTile {
-  const connection = status.connection;
-  const active = Boolean(status.connected && connection?.status === "active");
   const linked = status.links.length;
+  const active = status.connected && linked > 0;
   return {
     kind: "search-console",
     id: SEARCH_CONSOLE_ID,
     name: "Google Search Console",
     category: "search",
     description: "Search clicks, rankings and the queries people use, inside Search visibility.",
-    connected: Boolean(connection),
+    connected: status.connected,
     enabled: active,
-    account: active
-      ? `${connection?.googleEmail ?? "Connected"}${linked ? ` · ${linked} site${linked === 1 ? "" : "s"} linked` : ""}`
-      : undefined,
+    account: active ? `${linked} site${linked === 1 ? "" : "s"} linked` : undefined,
   };
 }
 
 export function useSearchConsoleConnection(workspaceId: string | null) {
-  const dispatch = useDispatch();
   const query = useGetSearchConsoleStatusQuery(workspaceId ?? skipToken);
   const status = query.currentData;
-  const refresh = () => dispatch(api.util.invalidateTags(["SearchConsole", "SearchPerformance"]));
-  const popup = useSearchConsoleConnect(workspaceId ?? undefined, refresh);
   const [disconnectMutation, disconnectState] = useDisconnectSearchConsoleMutation();
 
   const tile = useMemo(() => (status?.configured ? toTile(status) : null), [status]);
@@ -69,8 +61,7 @@ export function useSearchConsoleConnection(workspaceId: string | null) {
     tile,
     entry,
     loading: query.isLoading,
-    connect: popup.connect,
-    busy: popup.connecting || query.isFetching || disconnectState.isLoading,
+    busy: query.isFetching || disconnectState.isLoading,
     disconnect,
   };
 }

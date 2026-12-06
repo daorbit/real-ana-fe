@@ -100,18 +100,6 @@
   min-width: 0;
 }
 
-.warning {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  color: var(--mantine-color-orange-5);
-}
-
-.warningIcon {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
 .empty {
   padding: 28px 20px;
   text-align: center;

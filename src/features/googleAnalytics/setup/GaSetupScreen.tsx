@@ -14,8 +14,8 @@ import classes from "@/features/googleAnalytics/setup/gaSetup.module.css";
 
 const GA_LOGO = "/brands/google-analytics.svg";
 
-function SetupAction({ action, label, workspaceId }: { action: string | null; label: string; workspaceId?: string }) {
-  const { connect, connecting, refresh } = useGaSetupConnect(workspaceId);
+function SetupAction({ action, label }: { action: string | null; label: string }) {
+  const { connect, connecting, refresh } = useGaSetupConnect();
   if (action === "connect") {
     return (
       <Button size="md" loading={connecting} onClick={connect}>
@@ -40,7 +40,7 @@ function SetupAction({ action, label, workspaceId }: { action: string | null; la
   return null;
 }
 
-export function GaSetupScreen({ source, workspaceId }: { source: GaSource; workspaceId?: string }) {
+export function GaSetupScreen({ source }: { source: GaSource }) {
   const { canAdmin } = usePermissions();
   const copy = gaSetupCopy(source, canAdmin);
 
@@ -51,7 +51,7 @@ export function GaSetupScreen({ source, workspaceId }: { source: GaSource; works
         <h2 className={classes.title}>{copy.title}</h2>
         <p className={classes.text}>{copy.text}</p>
         <Group gap="sm" justify="center" className={classes.actions}>
-          <SetupAction action={copy.action} label={copy.actionLabel} workspaceId={workspaceId} />
+          <SetupAction action={copy.action} label={copy.actionLabel} />
           <Button
             size="md"
             variant="default"
@@ -71,7 +71,7 @@ export function GaSetupScreen({ source, workspaceId }: { source: GaSource; works
 
       <p className={classes.note}>
         <ShieldCheck size={14} />
-        Read-only access. Quantalog never changes your GA4 settings, and you can disconnect at any time in Apps.
+        No Google sign-in. Quantalog reads your property as a Viewer, never changes your GA4 settings, and you can disconnect at any time in Apps.
       </p>
     </div>
   );

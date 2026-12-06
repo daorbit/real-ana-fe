@@ -2594,6 +2594,7 @@ export type GoogleReviewsStatus = {
 export type GoogleAnalyticsStatus = {
   configured: boolean;
   connected: boolean;
+  serviceAccountEmail: string;
   connection: {
     googleEmail: string;
     status: "active" | "revoked" | "error";
@@ -2602,12 +2603,6 @@ export type GoogleAnalyticsStatus = {
     propertyId: string;
     propertyName: string;
   } | null;
-};
-
-export type GoogleAnalyticsProperty = {
-  propertyId: string;
-  displayName: string;
-  accountName: string;
 };
 
 export type GoogleAnalyticsTotals = {
@@ -2665,6 +2660,7 @@ export type GoogleAnalyticsRealtime = {
 export type SearchConsoleStatus = {
   configured: boolean;
   connected: boolean;
+  serviceAccountEmail: string;
   connection: {
     googleEmail: string;
     status: "active" | "revoked" | "error";
@@ -2918,7 +2914,7 @@ export type SearchSitemap = {
 
 export type SearchSitemapAccess = {
   canSubmit: boolean;
-  blockedBy: "scope" | "permission" | null;
+  blockedBy: "permission" | null;
 };
 
 export type SearchSitemaps = {

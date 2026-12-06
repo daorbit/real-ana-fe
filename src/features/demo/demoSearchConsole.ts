@@ -71,12 +71,15 @@ function dailySeries(days: number, seed: number, dailyTotal: number) {
   });
 }
 
+export const DEMO_SERVICE_ACCOUNT = "quantalog@quantalog-demo.iam.gserviceaccount.com";
+
 export function demoSearchConsoleStatus(siteId: string = DEMO_SITE_ID): SearchConsoleStatus {
   return {
     configured: true,
     connected: true,
+    serviceAccountEmail: DEMO_SERVICE_ACCOUNT,
     connection: {
-      googleEmail: "demo@acme.example",
+      googleEmail: DEMO_SERVICE_ACCOUNT,
       status: "active",
       statusMessage: "",
       connectedAt: iso(60 * DAY),

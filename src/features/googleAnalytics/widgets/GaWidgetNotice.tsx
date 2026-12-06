@@ -30,14 +30,14 @@ function noticeFor(
         icon: Link2,
         title: "Connect Google Analytics",
         text: canAdmin ? "Bring your GA4 users, sessions and top pages into Quantalog." : askAdmin,
-        action: setup("Connect GA4"),
+        action: setup("Set up GA4"),
       };
     case "reconnect":
       return {
         icon: Link2Off,
-        title: "Google connection lost",
-        text: canAdmin ? source.message || "Sign in to Google again to keep these numbers updating." : askAdmin,
-        action: setup("Reconnect"),
+        title: "Quantalog lost access",
+        text: canAdmin ? source.message || "Check that Quantalog's email still has Viewer access in GA4." : askAdmin,
+        action: setup("Open setup"),
         warn: true,
       };
     case "choose":

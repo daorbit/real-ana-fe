@@ -135,7 +135,7 @@ export default function Home() {
       {toolbar}
 
       <div className={`${dimClasses.dim} an-report`} data-switching={switching || undefined}>
-        <SearchWidgetsProvider workspaceId={active._id}>
+        <SearchWidgetsProvider>
           <HomeGrid layout={HOME_LAYOUT} value={boardValue} />
         </SearchWidgetsProvider>
       </div>

@@ -1,10 +1,10 @@
-import { Check, LayoutGrid, ListChecks, LogIn, type LucideIcon } from "lucide-react";
+import { Check, LayoutGrid, ListChecks, UserPlus, type LucideIcon } from "lucide-react";
 import { InsetList, InsetRow } from "@/shared/ui/InsetList";
 import classes from "@/features/googleAnalytics/setup/gaSetup.module.css";
 
 const STEPS: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: LogIn, title: "Sign in with Google", text: "Quantalog asks for read-only access to Analytics." },
-  { icon: ListChecks, title: "Pick your GA4 property", text: "Choose the property this workspace shows." },
+  { icon: UserPlus, title: "Add Quantalog's email", text: "Give it Viewer access in GA4 Property access management." },
+  { icon: ListChecks, title: "Paste your property ID", text: "Quantalog checks access and that it tracks your website." },
   { icon: LayoutGrid, title: "Build your board", text: "A starter board is ready. Drag, resize and add widgets." },
 ];
 

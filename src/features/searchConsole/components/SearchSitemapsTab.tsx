@@ -27,7 +27,7 @@ export function SearchSitemapsTab({
 }) {
   const { canAdmin } = usePermissions();
   const real = useGetSearchSitemapsQuery({ workspaceId, siteId });
-  const { connect, connecting } = useSearchConsoleConnect(workspaceId, () => void real.refetch());
+  const { connect } = useSearchConsoleConnect();
   const actions = useSitemapActions(workspaceId, siteId);
   const consoleUrl = `https://search.google.com/search-console/sitemaps?resource_id=${encodeURIComponent(propertyUrl)}`;
 
@@ -61,8 +61,7 @@ export function SearchSitemapsTab({
           access={data.access}
           submitting={actions.submitting}
           onSubmit={(url) => actions.submit(url)}
-          onReconnect={connect}
-          reconnecting={connecting}
+          onOpenSetup={connect}
         />
       )}
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button, Radio, Text } from "@mantine/core";
-import { AlertTriangle, ArrowRight, RefreshCw, SearchX } from "lucide-react";
+import { ArrowRight, RefreshCw, SearchX } from "lucide-react";
 import {
   useGetSearchConsolePropertiesQuery,
   useLinkSearchConsolePropertyMutation,
@@ -11,20 +11,21 @@ import { propertyLabel } from "../searchMetrics";
 import { PropertyPickerSkeleton } from "./SearchSkeletons";
 import { PropertyPickerIntro } from "./PropertyPickerIntro";
 import { PropertyTile } from "./PropertyTile";
+import type { SearchConsolePropertyOption } from "@/shared/types";
 import classes from "./picker.module.css";
+
+const EMPTY: SearchConsolePropertyOption[] = [];
 
 export function SearchConsolePropertyPicker({
   workspaceId,
   siteId,
   googleEmail,
-  onSwitchAccount,
-  switching,
+  onOpenSetup,
 }: {
   workspaceId: string;
   siteId: string;
   googleEmail: string;
-  onSwitchAccount: () => void;
-  switching: boolean;
+  onOpenSetup: () => void;
 }) {
   const { data, isLoading, isFetching, error, refetch } = useGetSearchConsolePropertiesQuery({
     workspaceId,
@@ -33,21 +34,18 @@ export function SearchConsolePropertyPicker({
   const [link, { isLoading: linking }] = useLinkSearchConsolePropertyMutation();
   const [selected, setSelected] = useState<string | null>(null);
 
-  const properties = data?.properties ?? [];
-  const matching = properties.filter((p) => p.matches);
-  const others = properties.filter((p) => !p.matches);
+  const properties = data?.properties ?? EMPTY;
   const domain = data?.domain ?? "this site";
   const chosen = properties.find((p) => p.propertyUrl === selected) ?? null;
-  const mismatch = Boolean(chosen && !chosen.matches);
 
   useEffect(() => {
-    setSelected(matching[0]?.propertyUrl ?? null);
-  }, [data]);
+    setSelected(properties[0]?.propertyUrl ?? null);
+  }, [properties]);
 
   const save = async () => {
     if (!chosen) return;
     try {
-      await link({ workspaceId, siteId, propertyUrl: chosen.propertyUrl, allowMismatch: mismatch }).unwrap();
+      await link({ workspaceId, siteId, propertyUrl: chosen.propertyUrl }).unwrap();
       notify.success("Search Console property linked");
     } catch (e) {
       notify.error(errMessage(e, "Could not link that property."));
@@ -61,18 +59,17 @@ export function SearchConsolePropertyPicker({
       <PropertyPickerIntro
         domain={domain}
         googleEmail={googleEmail}
-        onSwitchAccount={onSwitchAccount}
-        switching={switching}
+        onOpenSetup={onOpenSetup}
       />
 
       <section className={classes.panel}>
         <header className={classes.panelHead}>
           <div>
             <Text fw={650} size="sm">
-              Properties on this Google account
+              Properties for {domain}
             </Text>
             <Text size="xs" c="dimmed">
-              {properties.length} found · {matching.length} match {domain}
+              {properties.length} shared with Quantalog
             </Text>
           </div>
           <Button
@@ -99,72 +96,36 @@ export function SearchConsolePropertyPicker({
           <div className={classes.empty}>
             <SearchX size={22} />
             <Text size="sm" fw={600}>
-              No Search Console properties on this account
+              Quantalog can't see a property for {domain} yet
             </Text>
             <Text size="xs" c="dimmed">
-              Add and verify {domain} in Search Console with this Google account, then press Refresh — or switch to the
-              account that owns it.
+              Add {googleEmail || "Quantalog's email"} to the property under Users and permissions in Search Console,
+              then press Refresh.
             </Text>
           </div>
         ) : (
           <Radio.Group value={selected} onChange={setSelected}>
-            <div className={classes.sections}>
-              <div>
-                <Text className={classes.sectionLabel}>Matches this site</Text>
-                {matching.length ? (
-                  <div className={classes.grid}>
-                    {matching.map((p, i) => (
-                      <PropertyTile key={p.propertyUrl} property={p} recommended={i === 0} />
-                    ))}
-                  </div>
-                ) : (
-                  <div className={classes.noMatch}>
-                    <AlertTriangle size={15} />
-                    <Text size="xs">
-                      None of these properties cover {domain}. Verify it in Search Console, or pick one below.
-                    </Text>
-                  </div>
-                )}
-              </div>
-
-              {others.length > 0 && (
-                <div>
-                  <Text className={classes.sectionLabel}>Other properties on this account</Text>
-                  <div className={classes.grid}>
-                    {others.map((p) => (
-                      <PropertyTile key={p.propertyUrl} property={p} />
-                    ))}
-                  </div>
-                </div>
-              )}
+            <div className={classes.grid}>
+              {properties.map((p, i) => (
+                <PropertyTile key={p.propertyUrl} property={p} recommended={i === 0} />
+              ))}
             </div>
           </Radio.Group>
         )}
 
         {properties.length > 0 && (
           <footer className={classes.panelFoot}>
-            {mismatch && chosen ? (
-              <div className={classes.warning}>
-                <AlertTriangle size={15} />
-                <Text size="xs">
-                  <b>{propertyLabel(chosen.propertyUrl)}</b> is a different domain from {domain}. Its Google data will
-                  show for this site.
-                </Text>
-              </div>
-            ) : (
-              <Text size="xs" c="dimmed" className={classes.footNote}>
-                {chosen ? `Linking ${propertyLabel(chosen.propertyUrl)} to ${domain}` : "Select a property to continue"}
-              </Text>
-            )}
+            <Text size="xs" c="dimmed" className={classes.footNote}>
+              {chosen ? `Linking ${propertyLabel(chosen.propertyUrl)} to ${domain}` : "Select a property to continue"}
+            </Text>
             <Button
               size="md"
-              color={mismatch ? "yellow" : undefined}
               disabled={!chosen}
               loading={linking}
               rightSection={<ArrowRight size={16} />}
               onClick={() => void save()}
             >
-              {mismatch ? "Link anyway" : "Link property"}
+              Link property
             </Button>
           </footer>
         )}

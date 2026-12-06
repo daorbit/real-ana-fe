@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useCallback, useState } from "react";
 import type { useGoogleAnalyticsConnection } from "../../hooks/useGoogleAnalyticsConnection";
+import { useOpenRequestedApp } from "../../hooks/useOpenRequestedApp";
 import { GA_APP_ID } from "@/features/googleAnalytics/gaApp";
 import { IntegrationTileCard } from "../IntegrationTileCard";
 import { GoogleAnalyticsModal } from "./GoogleAnalyticsModal";
@@ -12,18 +12,10 @@ interface Props {
 }
 
 export function GoogleAnalyticsConnection({ workspaceId, googleAnalytics, canManage }: Props) {
-  const [params, setParams] = useSearchParams();
   const [open, setOpen] = useState(false);
   const { tile, status, busy } = googleAnalytics;
-  const requested = params.get("app") === GA_APP_ID;
-
-  useEffect(() => {
-    if (!requested || !tile) return;
-    setOpen(true);
-    const next = new URLSearchParams(params);
-    ["app", "googleAnalytics", "reason"].forEach((key) => next.delete(key));
-    setParams(next, { replace: true });
-  }, [requested, tile, params, setParams]);
+  const show = useCallback(() => setOpen(true), []);
+  useOpenRequestedApp(GA_APP_ID, Boolean(tile), show);
 
   if (!tile) return null;
 
@@ -31,7 +23,7 @@ export function GoogleAnalyticsConnection({ workspaceId, googleAnalytics, canMan
 
   return (
     <>
-      <IntegrationTileCard tile={tile} busy={busy} lockedReason={lockedReason} onOpen={() => setOpen(true)} />
+      <IntegrationTileCard tile={tile} busy={busy} lockedReason={lockedReason} onOpen={show} />
       <GoogleAnalyticsModal
         opened={open}
         workspaceId={workspaceId}
@@ -39,7 +31,6 @@ export function GoogleAnalyticsConnection({ workspaceId, googleAnalytics, canMan
         busy={busy}
         canManage={canManage}
         onClose={() => setOpen(false)}
-        onConnect={googleAnalytics.connect}
         onDisconnect={() => googleAnalytics.disconnect(() => setOpen(false))}
       />
     </>

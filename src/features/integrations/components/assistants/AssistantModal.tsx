@@ -1,5 +1,6 @@
-import { ActionIcon, Badge, Button, CopyButton, Group, Text, TextInput, Tooltip } from "@mantine/core";
-import { Check, Copy, ExternalLink } from "lucide-react";
+import { Badge, Button, Group, Text } from "@mantine/core";
+import { Check, ExternalLink } from "lucide-react";
+import { CopyField } from "@/shared/ui/CopyField";
 import type { ConnectedApp } from "@/features/connectors/lib/connectorApi";
 import { timeAgo } from "@/shared/lib/format";
 import { IntegrationStudio } from "../studio/IntegrationStudio";
@@ -46,25 +47,7 @@ function Aside({ name }: { name: string }) {
 }
 
 function UrlField({ url }: { url: string }) {
-  return (
-    <TextInput
-      readOnly
-      value={url}
-      aria-label="Connector URL"
-      classNames={{ input: classes.url }}
-      rightSection={
-        <CopyButton value={url}>
-          {({ copied, copy }) => (
-            <Tooltip label={copied ? "Copied" : "Copy"} withArrow>
-              <ActionIcon variant="subtle" color={copied ? "teal" : "gray"} onClick={copy} aria-label="Copy URL">
-                {copied ? <Check size={16} /> : <Copy size={16} />}
-              </ActionIcon>
-            </Tooltip>
-          )}
-        </CopyButton>
-      }
-    />
-  );
+  return <CopyField value={url} ariaLabel="Connector URL" />;
 }
 
 function ConnectionRow({ app, busy, onDisconnect }: { app: ConnectedApp; busy: boolean; onDisconnect: () => void }) {

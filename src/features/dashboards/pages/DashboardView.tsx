@@ -298,7 +298,7 @@ export default function DashboardView() {
           )}
         </div>
       ) : (
-        <SearchWidgetsProvider workspaceId={workspaceId}>
+        <SearchWidgetsProvider>
           {hasSearch && !editing && (
             <SearchConnectionBanner workspaceId={workspaceId} sites={sites} siteScope={siteScope} range={range} />
           )}

@@ -42,7 +42,7 @@ import type {
   GoogleReviewsStatus, GoogleReviewLocation, GoogleAvailableLocations,
   GoogleReviewsList, GoogleSyncResult, GooglePlaceResult,
   SearchConsoleStatus, SearchConsoleProperties, SearchPerformance,
-  GoogleAnalyticsStatus, GoogleAnalyticsProperty, GoogleAnalyticsOverview, GoogleAnalyticsRealtime, GoogleAnalyticsReports,
+  GoogleAnalyticsStatus, GoogleAnalyticsOverview, GoogleAnalyticsRealtime, GoogleAnalyticsReports,
   SearchBreakdown, SearchBreakdownDimension, SearchSitemaps, SearchInspection,
   SearchType, SearchBreakdownSort, SearchInsights, SearchDrilldown, SearchHourly,
   SearchFilter, SearchVitalsDevice, SearchWebVitals, SearchPageVitals, SearchIndexing, SearchIndexCheckRun,
@@ -2966,11 +2966,6 @@ export const api = createApi({
       providesTags: ["GoogleAnalytics"],
     }),
 
-    getGoogleAnalyticsProperties: build.query<{ properties: GoogleAnalyticsProperty[] }, string>({
-      query: (workspaceId) => `/api/workspaces/${workspaceId}/google-analytics/properties`,
-      keepUnusedDataFor: 0,
-    }),
-
     setGoogleAnalyticsProperty: build.mutation<
       { propertyId: string; propertyName: string },
       { workspaceId: string; propertyId: string }
@@ -3036,12 +3031,12 @@ export const api = createApi({
 
     linkSearchConsoleProperty: build.mutation<
       { siteId: string; propertyUrl: string },
-      { workspaceId: string; siteId: string; propertyUrl: string; allowMismatch?: boolean }
+      { workspaceId: string; siteId: string; propertyUrl: string }
     >({
-      query: ({ workspaceId, siteId, propertyUrl, allowMismatch }) => ({
+      query: ({ workspaceId, siteId, propertyUrl }) => ({
         url: `/api/workspaces/${workspaceId}/sites/${siteId}/search-console`,
         method: "PUT",
-        body: { propertyUrl, allowMismatch },
+        body: { propertyUrl },
       }),
       invalidatesTags: ["SearchConsole", "SearchPerformance"],
     }),
@@ -3353,7 +3348,6 @@ export const {
   useConnectGooglePlaceMutation,
   useRemoveGoogleLocationMutation,
   useGetGoogleAnalyticsStatusQuery,
-  useGetGoogleAnalyticsPropertiesQuery,
   useSetGoogleAnalyticsPropertyMutation,
   useDisconnectGoogleAnalyticsMutation,
   useGetGoogleAnalyticsOverviewQuery,

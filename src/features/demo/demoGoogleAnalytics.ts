@@ -7,6 +7,7 @@ import type {
   GoogleAnalyticsStatus,
   GoogleAnalyticsTotals,
 } from "@/shared/types";
+import { DEMO_SERVICE_ACCOUNT } from "@/features/demo/demoSearchConsole";
 
 const DEMO_PROPERTY_ID = "123456789";
 const DEMO_PROPERTY_NAME = "Acme – GA4";
@@ -44,8 +45,9 @@ export function demoGoogleAnalyticsStatus(): GoogleAnalyticsStatus {
   return {
     configured: true,
     connected: true,
+    serviceAccountEmail: DEMO_SERVICE_ACCOUNT,
     connection: {
-      googleEmail: "demo@acme.example",
+      googleEmail: DEMO_SERVICE_ACCOUNT,
       status: "active",
       statusMessage: "",
       connectedAt: new Date(Date.now() - 40 * DAY).toISOString(),

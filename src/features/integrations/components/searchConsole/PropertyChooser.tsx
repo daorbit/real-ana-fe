@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button, Group, Select, Text } from "@mantine/core";
-import { RefreshCw, TriangleAlert } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { useGetSearchConsolePropertiesQuery, useLinkSearchConsolePropertyMutation } from "@/app/store";
 import { propertyLabel } from "@/features/searchConsole/searchMetrics";
 import { errMessage, notify } from "@/shared/lib/notify";
+import type { SearchConsolePropertyOption } from "@/shared/types";
 import classes from "./SearchConsole.module.css";
+
+const EMPTY: SearchConsolePropertyOption[] = [];
 
 interface Props {
   workspaceId: string;
@@ -18,35 +21,46 @@ export function PropertyChooser({ workspaceId, siteId, current, onDone }: Props)
   const [link, { isLoading: linking }] = useLinkSearchConsolePropertyMutation();
   const [selected, setSelected] = useState<string | null>(current ?? null);
 
-  const properties = useMemo(() => data?.properties ?? [], [data]);
+  const properties = data?.properties ?? EMPTY;
   const domain = data?.domain ?? "this site";
-  const chosen = properties.find((p) => p.propertyUrl === selected) ?? null;
-  const mismatch = Boolean(chosen && !chosen.matches);
 
   useEffect(() => {
-    setSelected((prev) => prev ?? properties.find((p) => p.matches)?.propertyUrl ?? null);
+    setSelected((prev) => prev ?? properties[0]?.propertyUrl ?? null);
   }, [properties]);
 
-  const options = useMemo(() => {
-    const toItem = (p: (typeof properties)[number]) => ({ value: p.propertyUrl, label: propertyLabel(p.propertyUrl) });
-    const matching = properties.filter((p) => p.matches).map(toItem);
-    const others = properties.filter((p) => !p.matches).map(toItem);
-    return [
-      ...(matching.length ? [{ group: `Matches ${domain}`, items: matching }] : []),
-      ...(others.length ? [{ group: "Other properties", items: others }] : []),
-    ];
-  }, [properties, domain]);
+  const options = useMemo(
+    () => properties.map((p) => ({ value: p.propertyUrl, label: propertyLabel(p.propertyUrl) })),
+    [properties],
+  );
 
   const save = async () => {
-    if (!chosen) return;
+    if (!selected) return;
     try {
-      await link({ workspaceId, siteId, propertyUrl: chosen.propertyUrl, allowMismatch: mismatch }).unwrap();
-      notify.success(`${propertyLabel(chosen.propertyUrl)} linked to ${domain}`);
+      await link({ workspaceId, siteId, propertyUrl: selected }).unwrap();
+      notify.success(`${propertyLabel(selected)} linked to ${domain}`);
       onDone();
     } catch (e) {
       notify.error(errMessage(e, "Could not link that property."));
     }
   };
+
+  const actions = (
+    <Group gap="xs">
+      <Button
+        type="button"
+        size="compact-sm"
+        variant="default"
+        leftSection={<RefreshCw size={13} />}
+        onClick={() => refetch()}
+        loading={isFetching}
+      >
+        Refresh
+      </Button>
+      <Button type="button" size="compact-sm" variant="subtle" color="gray" onClick={onDone}>
+        Cancel
+      </Button>
+    </Group>
+  );
 
   if (error) {
     return (
@@ -54,14 +68,7 @@ export function PropertyChooser({ workspaceId, siteId, current, onDone }: Props)
         <Text size="sm" c="dimmed">
           {errMessage(error, "Could not load your Search Console properties.")}
         </Text>
-        <Group gap="xs">
-          <Button type="button" size="compact-sm" variant="default" onClick={() => refetch()} loading={isFetching}>
-            Try again
-          </Button>
-          <Button type="button" size="compact-sm" variant="subtle" color="gray" onClick={onDone}>
-            Cancel
-          </Button>
-        </Group>
+        {actions}
       </div>
     );
   }
@@ -70,27 +77,13 @@ export function PropertyChooser({ workspaceId, siteId, current, onDone }: Props)
     return (
       <div className={classes.chooser}>
         <Text size="sm" fw={600}>
-          No Search Console properties on this Google account
+          Quantalog can't see a property for {domain} yet
         </Text>
         <Text size="xs" c="dimmed">
-          Add and verify {domain} in Search Console with this account, then refresh. Or switch to the account that owns
-          it.
+          Add Quantalog's email to the property for {domain} under Users and permissions in Search Console, then
+          refresh.
         </Text>
-        <Group gap="xs">
-          <Button
-            type="button"
-            size="compact-sm"
-            variant="default"
-            leftSection={<RefreshCw size={13} />}
-            onClick={() => refetch()}
-            loading={isFetching}
-          >
-            Refresh
-          </Button>
-          <Button type="button" size="compact-sm" variant="subtle" color="gray" onClick={onDone}>
-            Cancel
-          </Button>
-        </Group>
+        {actions}
       </div>
     );
   }
@@ -106,7 +99,6 @@ export function PropertyChooser({ workspaceId, siteId, current, onDone }: Props)
           value={selected}
           onChange={setSelected}
           disabled={isLoading}
-          searchable
           allowDeselect={false}
           comboboxProps={{ withinPortal: true }}
         />
@@ -115,23 +107,13 @@ export function PropertyChooser({ workspaceId, siteId, current, onDone }: Props)
         </Button>
         <Button
           type="button"
-          color={mismatch ? "yellow" : undefined}
-          disabled={!chosen || chosen.propertyUrl === current}
+          disabled={!selected || selected === current}
           loading={linking}
           onClick={() => void save()}
         >
-          {mismatch ? "Link anyway" : "Link property"}
+          Link property
         </Button>
       </div>
-      {mismatch && chosen && (
-        <div className={classes.warning}>
-          <TriangleAlert size={14} className={classes.warningIcon} />
-          <Text size="xs">
-            {propertyLabel(chosen.propertyUrl)} is a different domain from {domain}. Its Google data will show for this
-            site.
-          </Text>
-        </div>
-      )}
     </div>
   );
 }

@@ -42,8 +42,8 @@ export function SearchWidgetNotice({
   onRetry?: () => void;
 }) {
   const { canAdmin } = usePermissions();
-  const connectAction = useConnectAction("Connect Google");
-  const reconnectAction = useConnectAction("Reconnect");
+  const connectAction = useConnectAction("Set up");
+  const reconnectAction = useConnectAction("Open setup");
   const askAdmin = "Ask a workspace admin to set it up.";
 
   const retry = onRetry ? <NoticeRetry onRetry={onRetry} /> : undefined;
@@ -65,8 +65,8 @@ export function SearchWidgetNotice({
   } else if (source?.kind === "reconnect") {
     notice = {
       icon: Link2Off,
-      title: "Google connection lost",
-      text: canAdmin ? source.message || "Reconnect to keep these numbers updating." : askAdmin,
+      title: "Quantalog lost access",
+      text: canAdmin ? source.message || "Check that Quantalog's email still has access in Search Console." : askAdmin,
       action: reconnectAction,
       warn: true,
     };

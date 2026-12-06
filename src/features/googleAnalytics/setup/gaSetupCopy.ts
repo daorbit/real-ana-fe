@@ -16,19 +16,19 @@ export function gaSetupCopy(source: GaSource, canAdmin: boolean): GaSetupCopy {
   switch (source.kind) {
     case "reconnect":
       return {
-        title: "Reconnect Google Analytics",
+        title: "Quantalog lost access to GA4",
         text: canAdmin
-          ? source.message || "Google stopped sharing your GA4 data. Sign in again to keep your board up to date."
+          ? source.message || "Check that Quantalog's email still has Viewer access to your GA4 property."
           : ASK_ADMIN,
         step: 0,
         action: canAdmin ? "connect" : null,
-        actionLabel: "Sign in with Google",
+        actionLabel: "Open setup",
       };
     case "choose":
       return {
         title: "Pick your GA4 property",
         text: canAdmin
-          ? "Your Google account is connected. Choose the property this workspace should show."
+          ? "Paste the GA4 property ID this workspace should show."
           : ASK_ADMIN,
         step: 1,
         action: canAdmin ? "choose" : null,
@@ -37,7 +37,7 @@ export function gaSetupCopy(source: GaSource, canAdmin: boolean): GaSetupCopy {
     case "not-configured":
       return {
         title: "Google Analytics isn't available here",
-        text: "This Quantalog deployment has no Google credentials yet, so GA4 can't be connected.",
+        text: "This Quantalog deployment has no Google service account yet, so GA4 can't be connected.",
         step: null,
         action: null,
         actionLabel: "",
@@ -54,11 +54,11 @@ export function gaSetupCopy(source: GaSource, canAdmin: boolean): GaSetupCopy {
       return {
         title: "See your GA4 numbers in Quantalog",
         text: canAdmin
-          ? "Connect Google Analytics to put users, sessions, channels, pages and live visitors on one board, next to the rest of your growth data."
+          ? "Add Quantalog's email as a Viewer on your GA4 property to put users, sessions, channels, pages and live visitors on one board, next to the rest of your growth data."
           : ASK_ADMIN,
         step: 0,
         action: canAdmin ? "connect" : null,
-        actionLabel: "Connect Google Analytics",
+        actionLabel: "Set up Google Analytics",
       };
   }
 }

@@ -2,23 +2,6 @@
   min-width: 240px;
 }
 
-.googleButton.googleButton {
-  border: 1px solid #dadce0;
-  background: #fff;
-  color: #1f1f1f;
-  font-weight: 600;
-}
-
-.googleButton.googleButton:hover {
-  border-color: #c6c9cc;
-  background: #f1f3f4;
-  color: #1f1f1f;
-}
-
-.googleButton.googleButton:active {
-  background: #e8eaed;
-}
-
 .trust {
   display: inline-flex;
   flex-wrap: wrap;

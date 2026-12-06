@@ -9,7 +9,7 @@ export function SearchStartGuide() {
         label="How Search visibility works"
         steps={[
           { icon: <Globe size={15} />, title: "Add your website", text: "The site you want to see in Google results." },
-          { icon: <Link2 size={15} />, title: "Connect Search Console", text: "Sign in with Google and pick the property for that site." },
+          { icon: <Link2 size={15} />, title: "Connect Search Console", text: "Add Quantalog's email to your property in Search Console, then link it." },
           { icon: <TrendingUp size={15} />, title: "Watch your rankings", text: "Clicks, queries and pages fill in, and stay up to date on their own." },
         ]}
       />
