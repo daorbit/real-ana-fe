@@ -23,7 +23,7 @@ export function SiteLinkRow({ workspaceId, site, propertyUrl, canManage }: Props
 
   const remove = async () => {
     try {
-      await unlink({ workspaceId, siteId: site._id }).unwrap();
+      await unlink({ workspaceId, siteId: site.siteId }).unwrap();
       notify.info(`${site.name} unlinked from Search Console`);
     } catch (e) {
       notify.error(errMessage(e, "Could not unlink the property."));
@@ -86,7 +86,7 @@ export function SiteLinkRow({ workspaceId, site, propertyUrl, canManage }: Props
       {choosing && (
         <PropertyChooser
           workspaceId={workspaceId}
-          siteId={site._id}
+          siteId={site.siteId}
           current={propertyUrl}
           onDone={() => setChoosing(false)}
         />

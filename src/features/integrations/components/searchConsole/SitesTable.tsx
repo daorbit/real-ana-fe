@@ -33,7 +33,7 @@ export function SitesTable({ workspaceId, sites, links, canManage }: Props) {
             key={site._id}
             workspaceId={workspaceId}
             site={site}
-            propertyUrl={links.get(site._id)}
+            propertyUrl={links.get(site.siteId)}
             canManage={canManage}
           />
         ))

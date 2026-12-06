@@ -58,7 +58,7 @@ function Body({ workspaceId, status, canManage }: { workspaceId: string; status:
   const { sites } = useSites(workspaceId);
   const webSites = useMemo(() => sites.filter((site) => site.platform !== "app"), [sites]);
   const links = useMemo(() => new Map(status.links.map((link) => [link.siteId, link.propertyUrl])), [status.links]);
-  const linked = webSites.filter((site) => links.has(site._id)).length;
+  const linked = webSites.filter((site) => links.has(site.siteId)).length;
   const live = status.connected && linked > 0;
 
   return (
