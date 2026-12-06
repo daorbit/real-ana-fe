@@ -1,34 +1,42 @@
-.grid {
+.board {
+  --home-gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-gap);
+}
+
+.metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 4px;
-  grid-auto-flow: row dense;
+  gap: var(--home-gap);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   align-items: start;
-  column-gap: 16px;
-  row-gap: 0;
+  gap: var(--home-gap);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-gap);
+  min-width: 0;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  grid-row-end: span var(--masonry-rows, 60);
   min-width: 0;
-  padding: 16px 18px 18px;
+  padding: 14px 16px 16px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
 }
 
-.card[data-span="2"] {
-  grid-column: span 2;
-}
-
-.card[data-span="3"] {
-  grid-column: span 3;
-}
-
-.card[data-span="4"] {
-  grid-column: span 4;
+.metrics .body {
+  flex: 1;
 }
 
 .cardHead {
@@ -153,7 +161,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .body.body > [class] {
@@ -167,27 +175,37 @@
   box-shadow: none;
 }
 
+.metrics .body.body > [class] {
+  flex: 1;
+}
+
 @media (max-width: 75em) {
-  .grid {
+  .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .card[data-span="3"],
-  .card[data-span="4"] {
-    grid-column: span 2;
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 48em) {
+  .board {
+    --home-gap: 10px;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 30em) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 40em) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: 12px;
-  }
-
-  .card[data-span] {
-    grid-column: auto;
-  }
-
   .card {
     padding: 14px 14px 16px;
   }

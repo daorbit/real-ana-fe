@@ -127,7 +127,7 @@ export function ShellFrame({ children }: { children: ReactNode }) {
           breakpoint: "sm",
           collapsed: { mobile: !navOpen },
         }}
-        padding="sm"
+        padding={0}
         data-nav-open={navOpen || undefined}
       >
         <MobileAppBar pathname={loc.pathname} scrolled={scrolled} />

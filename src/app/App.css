@@ -141,7 +141,6 @@ html[data-bg-style="textured"]:has(.app-panel) body::before { display: none; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  border-radius: calc(16px - 1px);
   background: var(--bg-wash);
 }
 
@@ -3308,28 +3307,20 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   .app-main { height: calc(100dvh - 48px); }
 }
 
-/* The shell's own corners are fixed at 16px rather than following the
-   radius preference. The preference is for the things *inside* the page;
-   the frame around them is the window, and a window that changes shape with
-   a content setting reads as a bug. */
 .app-panel {
   position: relative;
   height: 100%;
   background: var(--canvas);
-  background-clip: padding-box;
-  border: 1px solid transparent;
-  border-radius: 16px;
+  border: 0;
+  border-inline-start: 1px solid var(--border);
+  border-radius: 0;
   overflow: hidden;
 }
 
-.app-panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  border: 1px solid var(--border);
-  border-radius: calc(16px - 1px);
-  pointer-events: none;
+@media (max-width: 48em) {
+  .app-panel {
+    border-inline-start: 0;
+  }
 }
 
 
@@ -3421,9 +3412,6 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 
 
 @media (max-width: 48em) {
-  .app-panel { border-radius: var(--radius-sm); }
-  [data-bg-style="textured"] .app-panel::before { border-radius: calc(var(--radius-sm) - 1px); }
-  .app-panel::after { border-radius: calc(var(--radius-sm) - 1px); }
   .app-panel__scroll { padding: var(--mantine-spacing-sm); }
 }
 

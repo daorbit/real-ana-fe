@@ -151,6 +151,7 @@
 }
 
 .docked.docked {
+  flex: 1;
   height: auto;
   min-height: 0;
 }
@@ -181,12 +182,16 @@
 }
 
 .dockedSpark {
-  height: 52px;
+  display: flex;
+  flex: 1 1 52px;
+  flex-direction: column;
+  min-height: 52px;
   margin-top: 12px;
 }
 
 .dockedSpark > .spark {
-  height: 100%;
+  flex: 1;
+  height: auto;
   min-height: 0;
   margin: 0;
   padding: 0;

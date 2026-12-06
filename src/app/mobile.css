@@ -64,14 +64,6 @@
     border-radius: 0;
   }
 
-  [data-bg-style="textured"] .app-panel::before {
-    border-radius: 0;
-  }
-
-  .app-panel::after {
-    display: none;
-  }
-
   .app-panel__scroll {
     padding: 12px var(--m-gutter) calc(var(--m-tabbar-h, 50px) + var(--m-tabbar-inset, env(safe-area-inset-bottom, 0px)) + 24px);
   }
