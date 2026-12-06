@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { Button, Group } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { BarChart3, Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import type { DockviewApi } from "dockview-react";
 import { AppShell } from "@/app/AppShell";
 import { PageHeader } from "@/shared/ui/Page";
@@ -13,15 +13,13 @@ import { confirmDelete, notify } from "@/shared/lib/notify";
 import { useWorkspace } from "@/features/workspace/context";
 import { GaDateRangePicker } from "@/features/googleAnalytics/range/GaDateRangePicker";
 import { useGaDateRange } from "@/features/googleAnalytics/range/useGaDateRange";
-import { GaWidgetNotice } from "@/features/googleAnalytics/widgets/GaWidgetNotice";
-import { GaWidgetCard } from "@/features/googleAnalytics/widgets/GaWidgetCard";
+import { GaSetupScreen } from "@/features/googleAnalytics/setup/GaSetupScreen";
 import { useGaWidgetSource } from "@/features/googleAnalytics/widgets/useGaWidgetSource";
 import { GaBoardWorkspace } from "@/features/googleAnalytics/board/GaBoardWorkspace";
 import { GaBoardControls } from "@/features/googleAnalytics/board/GaBoardControls";
 import { addWidget } from "@/features/googleAnalytics/board/gaDock";
 import { saveBoard } from "@/features/googleAnalytics/board/gaBoardStorage";
 import type { GaWidgetSpec } from "@/features/googleAnalytics/board/gaWidgetSpec";
-import classes from "@/features/googleAnalytics/pages/GoogleAnalytics.module.css";
 
 const LOADING_ROWS: BrickRow[] = [{ height: 420 }, { height: 360, cols: 2 }];
 
@@ -97,11 +95,7 @@ export default function GoogleAnalytics() {
       {source.kind === "loading" ? (
         <Bricks rows={LOADING_ROWS} />
       ) : source.kind !== "ready" ? (
-        <div className={classes.notice}>
-          <GaWidgetCard icon={BarChart3} title="Google Analytics">
-            <GaWidgetNotice source={source} />
-          </GaWidgetCard>
-        </div>
+        <GaSetupScreen source={source} workspaceId={workspaceId} />
       ) : (
         <GaBoardControls.Provider value={controls}>
           <GaBoardWorkspace
