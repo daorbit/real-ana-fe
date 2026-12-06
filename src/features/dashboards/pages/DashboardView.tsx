@@ -34,6 +34,7 @@ import { FavouriteButton } from "@/features/dashboards/components/FavouriteButto
 import { removeFavourite, syncFavouriteName } from "@/features/dashboards/favourites";
 import { RangeControl } from "@/features/dashboards/components/RangeControl";
 import { WidgetFrame } from "@/features/dashboards/components/WidgetFrame";
+import { DashboardBoard } from "@/features/dashboards/components/DashboardBoard";
 import { EmbedModal } from "@/features/dashboards/components/embeds/EmbedModal";
 import { useFreshWidgets } from "@/features/dashboards/hooks/useFreshWidgets";
 import { useDashboardData } from "@/features/dashboards/hooks/useDashboardData";
@@ -80,7 +81,7 @@ export default function DashboardView() {
     layout.patch({ range: r }).catch((e) => notify.error(errMessage(e, "Could not save the range.")));
   });
 
-  const { widgetData, sites, siteScope, refresh, refreshing, refetching, lastUpdated } =
+  const { widgetData, sites, siteScope, refresh, refreshing, refetching, lastUpdated, refetchLive, liveFetching } =
     useDashboardData(workspaceId, range);
   const { duplicateDashboard, deleteDashboard } = useDashboardActions(workspaceId, demo);
   const print = useDashboardPrint();
@@ -301,18 +302,31 @@ export default function DashboardView() {
           {hasSearch && !editing && (
             <SearchConnectionBanner workspaceId={workspaceId} sites={sites} siteScope={siteScope} range={range} />
           )}
-          <WidgetGrid
-            layout={layout.layout}
-            editing={editing}
-            onMove={layout.move}
-            onSpan={layout.setSpan}
-            onRemove={layout.remove}
-            render={(wid) => (
-              <WidgetFrame fresh={fresh.has(wid)} onEmbed={canEdit && !editing && !embedAllowance.locked && isEmbeddable(wid) ? () => embedWidgetOf(wid) : undefined}>
-                <WidgetRenderer id={wid} data={widgetData} />
-              </WidgetFrame>
-            )}
-          />
+          {editing ? (
+            <WidgetGrid
+              layout={layout.layout}
+              editing
+              onMove={layout.move}
+              onSpan={layout.setSpan}
+              onRemove={layout.remove}
+              render={(wid) => (
+                <WidgetFrame fresh={fresh.has(wid)}>
+                  <WidgetRenderer id={wid} data={widgetData} />
+                </WidgetFrame>
+              )}
+            />
+          ) : (
+            <DashboardBoard
+              layout={layout.layout}
+              data={widgetData}
+              refreshStats={refresh}
+              statsBusy={refreshing}
+              refetchLive={refetchLive}
+              liveBusy={liveFetching}
+              isFresh={(wid) => fresh.has(wid)}
+              onEmbed={canEdit && !embedAllowance.locked ? embedWidgetOf : undefined}
+            />
+          )}
         </SearchWidgetsProvider>
       )}
 

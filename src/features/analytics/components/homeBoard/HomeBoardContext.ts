@@ -6,6 +6,8 @@ export type HomeBoardValue = {
   render: (id: WidgetId) => ReactNode;
   refresh: (source: RefreshSource) => void;
   busy: (source: RefreshSource) => boolean;
+  actions?: (id: WidgetId) => ReactNode;
+  fresh?: (id: WidgetId) => boolean;
 };
 
 export const HomeBoardContext = createContext<HomeBoardValue | null>(null);

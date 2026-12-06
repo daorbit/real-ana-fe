@@ -7,7 +7,7 @@
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--home-gap);
 }
 
@@ -16,6 +16,10 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   align-items: start;
   gap: var(--home-gap);
+}
+
+.columns[data-single] {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .column {
@@ -33,6 +37,11 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
+  transition: border-color 600ms ease;
+}
+
+.card[data-fresh] {
+  border-color: var(--accent);
 }
 
 .metrics .body {
@@ -180,10 +189,6 @@
 }
 
 @media (max-width: 75em) {
-  .metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .columns {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -195,12 +200,6 @@
   }
 
   .columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 30em) {
-  .metrics {
     grid-template-columns: minmax(0, 1fr);
   }
 }
