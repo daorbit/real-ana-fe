@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { useMemo } from "react";
 import {
-  api,
   useDisconnectSearchConsoleMutation,
   useGetSearchConsoleStatusQuery,
   useUnlinkSearchConsolePropertyMutation,
