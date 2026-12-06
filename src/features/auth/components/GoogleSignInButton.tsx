@@ -30,6 +30,8 @@ declare global {
             client_id: string;
             callback: (response: { credential: string }) => void;
             use_fedcm_for_prompt?: boolean;
+            use_fedcm_for_button?: boolean;
+            button_auto_select?: boolean;
             auto_select?: boolean;
             itp_support?: boolean;
           }) => void;
@@ -123,6 +125,8 @@ export default function GoogleSignInButton({
       // Renders the account chooser as Chrome's native FedCM mini-dialog rather
       // than a separate popup window that a blocker can eat.
       use_fedcm_for_prompt: true,
+      use_fedcm_for_button: true,
+      button_auto_select: true,
       itp_support: true,
     });
 
