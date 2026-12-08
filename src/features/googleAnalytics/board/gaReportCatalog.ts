@@ -19,7 +19,11 @@ export type GaReportMetric =
   | "itemRevenue"
   | "advertiserAdCost"
   | "totalRevenue"
-  | "returnOnAdSpend";
+  | "returnOnAdSpend"
+  | "advertiserAdClicks"
+  | "advertiserAdImpressions"
+  | "advertiserAdCostPerKeyEvent"
+  | "advertiserAdCostPerClick";
 
 export type GaReportMetricDef = {
   label: string;
@@ -53,6 +57,10 @@ export const GA_REPORT_METRICS: Record<GaReportMetric, GaReportMetricDef> = {
   advertiserAdCost: { label: "Ad cost", format: money, additive: true },
   totalRevenue: { label: "Total revenue", format: money, additive: true },
   returnOnAdSpend: { label: "ROAS", format: times, additive: false },
+  advertiserAdClicks: { label: "Ad clicks", format: count, additive: true },
+  advertiserAdImpressions: { label: "Impressions", format: count, additive: true },
+  advertiserAdCostPerKeyEvent: { label: "Cost per key event", format: money, additive: false },
+  advertiserAdCostPerClick: { label: "Cost per click", format: money, additive: false },
 };
 
 export const PREVIOUS_PREFIX = "previous:";
@@ -79,6 +87,17 @@ export const COMPARE_REPORT_METRICS: GaReportMetric[] = ["sessions", "activeUser
 export const REVENUE_REPORT_METRICS: GaReportMetric[] = ["purchaseRevenue", "transactions", "averagePurchaseRevenue"];
 export const ITEM_REPORT_METRICS: GaReportMetric[] = ["itemsViewed", "itemsAddedToCart", "itemsPurchased", "itemRevenue"];
 export const AD_REPORT_METRICS: GaReportMetric[] = ["advertiserAdCost", "totalRevenue", "returnOnAdSpend"];
+export const ADS_CAMPAIGN_METRICS: GaReportMetric[] = [
+  "advertiserAdCost",
+  "advertiserAdClicks",
+  "advertiserAdImpressions",
+  "keyEvents",
+  "advertiserAdCostPerKeyEvent",
+  "returnOnAdSpend",
+];
+export const ADS_SPEND_METRICS: GaReportMetric[] = ["advertiserAdCost", "advertiserAdClicks", "advertiserAdImpressions", "keyEvents"];
+export const ADS_KEYWORD_METRICS: GaReportMetric[] = ["advertiserAdCost", "advertiserAdClicks", "advertiserAdImpressions", "advertiserAdCostPerClick"];
+export const ADS_QUERY_METRICS: GaReportMetric[] = ["advertiserAdCost", "advertiserAdClicks", "keyEvents"];
 
 export const GA_METRIC_API_NAMES: Record<string, string> = {
   users: "activeUsers",

@@ -1,5 +1,9 @@
 import type { GaMetricKey } from "@/features/googleAnalytics/gaMetrics";
 import {
+  ADS_CAMPAIGN_METRICS,
+  ADS_KEYWORD_METRICS,
+  ADS_QUERY_METRICS,
+  ADS_SPEND_METRICS,
   AD_REPORT_METRICS,
   ALL_REPORT_METRICS,
   COMPARE_REPORT_METRICS,
@@ -21,6 +25,7 @@ export type GaCatalogGroup =
   | "Acquisition"
   | "Engagement"
   | "Conversions"
+  | "Google Ads"
   | "Geography"
   | "Tech"
   | "Audience"
@@ -32,6 +37,7 @@ export const GA_CATALOG_GROUPS: GaCatalogGroup[] = [
   "Acquisition",
   "Engagement",
   "Conversions",
+  "Google Ads",
   "Geography",
   "Tech",
   "Audience",
@@ -191,7 +197,12 @@ export const GA_CATALOG: GaCatalogItem[] = [
   report("leadEvents", "Lead and sign-up events", "Conversions", "generate_lead, sign_up, form_submit and purchase counts.", "eventName", "Event name", "eventCount", ["bars", "table", "donut", "columns"], 2, { report: "leadEvents", where: "event is generate_lead, sign_up, form_submit or purchase", metrics: EVENT_REPORT_METRICS }),
   report("revenueChannels", "Revenue by channel", "Conversions", "Which channels make money. Needs ecommerce purchase events.", "sessionDefaultChannelGroup", "Channel", "purchaseRevenue", ["bars", "table", "donut", "columns"], 2, { report: "revenueChannels", metrics: REVENUE_REPORT_METRICS }),
   report("products", "Product funnel", "Conversions", "Items viewed, added to cart and bought. Needs ecommerce item events.", "itemName", "Item", "itemsViewed", ["table", "bars", "columns"], 2, { report: "products", metrics: ITEM_REPORT_METRICS }),
-  report("paidCampaigns", "Paid campaign ROAS", "Conversions", "Ad cost, revenue and return for linked Google Ads campaigns.", "sessionCampaignName", "Campaign", "advertiserAdCost", ["table", "bars", "columns"], 2, { report: "paidCampaigns", where: "medium is cpc", metrics: AD_REPORT_METRICS }),
+  report("paidCampaigns", "Paid campaign ROAS", "Google Ads", "Ad cost, revenue and return for linked Google Ads campaigns.", "sessionCampaignName", "Campaign", "advertiserAdCost", ["table", "bars", "columns"], 2, { report: "paidCampaigns", where: "medium is cpc", metrics: AD_REPORT_METRICS }),
+  report("adsCampaigns", "Google Ads campaigns", "Google Ads", "Cost, clicks, cost per key event and ROAS for each campaign. Needs Google Ads linked in GA4.", "sessionGoogleAdsCampaignName", "Campaign", "advertiserAdCost", ["table", "bars", "columns"], 2, { report: "adsCampaigns", metrics: ADS_CAMPAIGN_METRICS }),
+  report("adsAdGroups", "Google Ads ad groups", "Google Ads", "Spend and results for each ad group. Needs Google Ads linked in GA4.", "sessionGoogleAdsAdGroupName", "Ad group", "advertiserAdCost", ["table", "bars", "columns"], 2, { report: "adsAdGroups", metrics: ADS_SPEND_METRICS }),
+  report("adsKeywords", "Google Ads keywords", "Google Ads", "What each keyword costs per click. Needs Google Ads linked in GA4.", "sessionGoogleAdsKeyword", "Keyword", "advertiserAdCost", ["table", "bars", "columns"], 2, { report: "adsKeywords", metrics: ADS_KEYWORD_METRICS }),
+  report("adsWastedQueries", "Wasted spend search terms", "Google Ads", "Searches that cost money and brought no key events.", "sessionGoogleAdsQuery", "Search term", "advertiserAdCost", ["table", "bars"], 2, { report: "adsWastedQueries", where: "key events are 0", metrics: ADS_QUERY_METRICS }),
+  report("adsNetworks", "Spend by ad network", "Google Ads", "Search, Display, YouTube and the rest, side by side.", "sessionGoogleAdsAdNetworkType", "Network", "advertiserAdCost", ["donut", "bars", "table"], 1, { report: "adsNetworks", metrics: ADS_SPEND_METRICS }),
   report("cityScreens", "Screens in top 5 cities", "Geography", "Page and screen views from your five busiest cities.", "city", "City", "screenPageViews", ["bars", "table", "donut", "columns"], 2, { top: 5 }),
   report("countries", "Users by country", "Geography", "Where your visitors are.", "country", "Country", "activeUsers", ["bars", "table", "donut", "columns"], 2),
   report("regions", "Users by region", "Geography", "States and regions.", "region", "Region", "activeUsers", LIST, 2),

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useDispatch } from "react-redux";
 import { skipToken } from "@reduxjs/toolkit/query";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
@@ -17,6 +17,7 @@ import {
   demoGoogleAnalyticsReports,
 } from "@/features/demo/demoGoogleAnalytics";
 import type { GaSource } from "@/features/googleAnalytics/widgets/useGaWidgetSource";
+import { missingReportKeys } from "@/features/googleAnalytics/lib/gaReportsQuery";
 
 export type GaFailure = { kind: "upgrade" | "error"; message: string };
 
@@ -74,7 +75,11 @@ export function useGaReportsData(source: GaSource, dims: string) {
     source.kind === "ready" && !demo && dims
       ? { workspaceId: source.workspaceId, days: source.days, start: source.start, end: source.end, dims }
       : skipToken;
-  const { data: realData, isLoading, isFetching, error } = useGetGoogleAnalyticsReportsQuery(args);
+  const { data: realData, isLoading, isFetching, error, refetch } = useGetGoogleAnalyticsReportsQuery(args);
+  const stillMissing = args !== skipToken && Boolean(realData) && missingReportKeys(dims, realData).length > 0;
+  useEffect(() => {
+    if (stillMissing && !isFetching && !error) refetch();
+  }, [stillMissing, isFetching, error, refetch]);
   const days = source.kind === "ready" ? source.days : 0;
   const sample = useMemo(() => (demo && days ? demoGoogleAnalyticsReports(days, dims) : null), [demo, days, dims]);
   const data = sample ?? realData;

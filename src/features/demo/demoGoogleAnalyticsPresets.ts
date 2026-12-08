@@ -82,6 +82,45 @@ const PRESETS: Record<string, Preset> = {
       return [cost, cost * roas, roas];
     },
   },
+  adsCampaigns: {
+    dimension: "sessionGoogleAdsCampaignName",
+    keys: ["Brand search", "Spring launch", "Competitor terms", "Retargeting"],
+    metrics: ["advertiserAdCost", "advertiserAdClicks", "advertiserAdImpressions", "keyEvents", "advertiserAdCostPerKeyEvent", "returnOnAdSpend"],
+    share: 0.05,
+    values: (c, i) => {
+      const cost = c * (2.1 + i * 0.6);
+      const events = Math.max(1, Math.round(c * (0.09 - i * 0.02)));
+      return [cost, c, c * 18, events, cost / events, 3.4 - i * 0.8];
+    },
+  },
+  adsAdGroups: {
+    dimension: "sessionGoogleAdsAdGroupName",
+    keys: ["Brand – exact", "Analytics tool", "GA4 alternative", "Website stats"],
+    metrics: ["advertiserAdCost", "advertiserAdClicks", "advertiserAdImpressions", "keyEvents"],
+    share: 0.05,
+    values: (c, i) => [c * (2 + i * 0.5), c, c * 20, Math.round(c * 0.06)],
+  },
+  adsKeywords: {
+    dimension: "sessionGoogleAdsKeyword",
+    keys: ["acme analytics", "website analytics", "google analytics alternative", "privacy analytics", "web stats tool"],
+    metrics: ["advertiserAdCost", "advertiserAdClicks", "advertiserAdImpressions", "advertiserAdCostPerClick"],
+    share: 0.04,
+    values: (c, i) => [c * (1.2 + i * 0.7), c, c * 16, 1.2 + i * 0.7],
+  },
+  adsWastedQueries: {
+    dimension: "sessionGoogleAdsQuery",
+    keys: ["free analytics download", "analytics jobs", "what is a web stat", "acme login"],
+    metrics: ["advertiserAdCost", "advertiserAdClicks", "keyEvents"],
+    share: 0.008,
+    values: (c, i) => [c * (2.6 - i * 0.3), c, 0],
+  },
+  adsNetworks: {
+    dimension: "sessionGoogleAdsAdNetworkType",
+    keys: ["Google Search", "Search partners", "Display Network", "YouTube"],
+    metrics: ["advertiserAdCost", "advertiserAdClicks", "advertiserAdImpressions", "keyEvents"],
+    share: 0.05,
+    values: (c, i) => [c * (2.4 - i * 0.4), c, c * (14 + i * 30), Math.round(c * (0.08 - i * 0.015))],
+  },
 };
 
 export function isDemoPreset(key: string): boolean {

@@ -18,6 +18,13 @@ import type { Placed } from "@/features/analytics/widgetCatalog";
 import type { TrackerOptions } from "@/features/workspace/tracker";
 import { formsQuery } from "@/features/integrations/lib/formsClient";
 import { invoicesQuery } from "@/features/invoices/lib/invoicesClient";
+import {
+  gaReportsCacheKey,
+  gaReportsQuery,
+  mergeGaReports,
+  missingReportKeys,
+  type GaReportsArgs,
+} from "@/features/googleAnalytics/lib/gaReportsQuery";
 import type { InvoicingProfile, InvoicingProfileResponse } from "@/features/invoices/types";
 import type {
   FormsApp, FormsAppTestResult, PaymentSettings, PaymentSettingsInput, PaymentTestResult,
@@ -2995,18 +3002,18 @@ export const api = createApi({
         params: { days, start, end, refresh: refresh ? 1 : undefined },
       }),
       serializeQueryArgs: ({ queryArgs }) => ({ ...queryArgs, refresh: undefined }),
+      keepUnusedDataFor: 1800,
       providesTags: ["GoogleAnalyticsReport"],
     }),
 
-    getGoogleAnalyticsReports: build.query<
-      GoogleAnalyticsReports,
-      { workspaceId: string; days: number; start?: string; end?: string; dims: string; refresh?: boolean }
-    >({
-      query: ({ workspaceId, days, start, end, dims, refresh }) => ({
-        url: `/api/workspaces/${workspaceId}/google-analytics/reports`,
-        params: { days, start, end, dims, refresh: refresh ? 1 : undefined },
-      }),
-      serializeQueryArgs: ({ queryArgs }) => ({ ...queryArgs, refresh: undefined }),
+    getGoogleAnalyticsReports: build.query<GoogleAnalyticsReports, GaReportsArgs>({
+      queryFn: (args, queryApi, extra, baseQuery) => gaReportsQuery(args, queryApi, extra, baseQuery),
+      serializeQueryArgs: ({ queryArgs }) => gaReportsCacheKey(queryArgs),
+      merge: mergeGaReports,
+      forceRefetch: ({ currentArg, endpointState }) =>
+        Boolean(currentArg) &&
+        missingReportKeys(currentArg!.dims, endpointState?.data as GoogleAnalyticsReports | undefined).length > 0,
+      keepUnusedDataFor: 1800,
       providesTags: ["GoogleAnalyticsReport"],
     }),
 
