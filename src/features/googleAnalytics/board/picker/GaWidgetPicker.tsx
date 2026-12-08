@@ -63,7 +63,7 @@ export function GaWidgetPicker({ opened, initialWidget, added, onClose, onPrevie
       opened={opened}
       onClose={onClose}
       title={title}
-      size={1040}
+      size={1240}
       padding={0}
       centered
       classNames={{ header: classes.modalHeader, title: classes.modalTitle, body: classes.modalBody }}

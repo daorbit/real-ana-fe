@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { TextInput } from "@mantine/core";
-import { CircleCheck, Search, SearchX } from "lucide-react";
+import { Search, SearchX } from "lucide-react";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { GA_CATALOG, searchCatalog, type GaCatalogItem } from "@/features/googleAnalytics/board/gaWidgetCatalog";
 import { GaPickerNav, type GaPickerGroup } from "@/features/googleAnalytics/board/picker/GaPickerNav";
@@ -10,18 +10,12 @@ import classes from "@/features/googleAnalytics/board/picker/gaPicker.module.css
 export function GaPickerLibrary({ added, onPick }: { added: string; onPick: (item: GaCatalogItem) => void }) {
   const [group, setGroup] = useState<GaPickerGroup>("All");
   const [query, setQuery] = useState("");
-  const available = useMemo(() => {
-    const onBoard = new Set(added.split(","));
-    return GA_CATALOG.filter((item) => !onBoard.has(item.id));
-  }, [added]);
-  const items = useMemo(() => searchCatalog(available, query, group), [available, query, group]);
-  const empty = query.trim()
-    ? { icon: SearchX, title: "No widgets match", description: `Nothing matches "${query.trim()}".` }
-    : { icon: CircleCheck, title: "All added", description: "Every widget in this group is already on your board." };
+  const onBoard = useMemo(() => new Set(added.split(",").filter(Boolean)), [added]);
+  const items = useMemo(() => searchCatalog(GA_CATALOG, query, group), [query, group]);
 
   return (
     <div className={classes.library}>
-      <GaPickerNav items={available} value={group} onChange={setGroup} />
+      <GaPickerNav items={GA_CATALOG} value={group} onChange={setGroup} />
       <div className={classes.main}>
         <TextInput
           size="sm"
@@ -34,11 +28,11 @@ export function GaPickerLibrary({ added, onPick }: { added: string; onPick: (ite
           data-autofocus
         />
         {items.length === 0 ? (
-          <EmptyState compact {...empty} />
+          <EmptyState compact icon={SearchX} title="No widgets match" description={`Nothing matches "${query.trim()}".`} />
         ) : (
           <div className={classes.grid}>
             {items.map((item) => (
-              <GaPickerCard key={item.id} item={item} onPick={() => onPick(item)} />
+              <GaPickerCard key={item.id} item={item} added={onBoard.has(item.id)} onPick={() => onPick(item)} />
             ))}
           </div>
         )}

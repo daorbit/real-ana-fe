@@ -1,0 +1,118 @@
+.svg {
+  width: 100%;
+  max-width: 190px;
+  height: 66px;
+  overflow: visible;
+}
+
+.frame {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.panel {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.ink {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rule {
+  fill: var(--border-strong);
+}
+
+.faint {
+  fill: var(--muted);
+  opacity: 0.35;
+}
+
+.soft {
+  fill: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.accent {
+  fill: var(--accent);
+}
+
+.stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dashed {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.area {
+  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.good {
+  fill: var(--green);
+}
+
+.bad {
+  fill: var(--red);
+}
+
+.goodStroke {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.badStroke {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.label {
+  fill: var(--text-2);
+  font-size: 9px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+.big {
+  fill: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.onAccent {
+  fill: var(--surface);
+  font-size: 8px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.pulse {
+  fill: color-mix(in srgb, var(--green) 25%, transparent);
+}
+
+.ring {
+  fill: none;
+  stroke: var(--accent);
+}
