@@ -21,7 +21,8 @@ function sourceText(spec: GaWidgetSpec): string {
   if (!item) return "";
   if (item.kind === "live") return `${item.keyLabel.toLowerCase()} × activeUsers (realtime)`;
   if (item.kind !== "report") return `date × ${GA_METRIC_API_NAMES[spec.metric ?? ""] ?? spec.metric}`;
-  return `${item.dimension} × ${spec.metric}`;
+  const base = `${item.dimension} × ${spec.metric}`;
+  return item.where ? `${base}, where ${item.where}` : base;
 }
 
 export function GaPickerSetup({ spec, onChange }: { spec: GaWidgetSpec; onChange: (spec: GaWidgetSpec) => void }) {

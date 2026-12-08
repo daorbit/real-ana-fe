@@ -4,6 +4,7 @@ import { GA_METRICS, gaMetricName, type GaMetricKey } from "@/features/googleAna
 import { GA_REPORT_METRICS, type GaReportMetric } from "@/features/googleAnalytics/board/gaReportCatalog";
 import {
   GA_CATALOG_BY_ID,
+  reportKeyOf,
   type GaCatalogItem,
   type GaSpan,
   type GaView,
@@ -98,7 +99,7 @@ export function reportDimensionsOf(specs: (GaWidgetSpec | null)[]): string {
   const dims = new Set<string>();
   for (const spec of specs) {
     const item = spec ? catalogItemOf(spec) : undefined;
-    if (item?.kind === "report" && item.dimension) dims.add(item.dimension);
+    if (item?.kind === "report" && reportKeyOf(item)) dims.add(reportKeyOf(item));
   }
   return [...dims].sort().join(",");
 }
@@ -106,6 +107,10 @@ export function reportDimensionsOf(specs: (GaWidgetSpec | null)[]): string {
 export function mergeDimensions(dims: string, extra: string | null): string {
   if (!extra) return dims;
   return [...new Set([...dims.split(",").filter(Boolean), extra])].sort().join(",");
+}
+
+export function addedWidgetsOf(specs: (GaWidgetSpec | null)[]): string {
+  return [...new Set(specs.flatMap((spec) => (spec ? [spec.widget] : [])))].sort().join(",");
 }
 
 export function newPanelId(): string {

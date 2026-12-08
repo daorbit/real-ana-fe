@@ -8,6 +8,7 @@ import type {
   GoogleAnalyticsTotals,
 } from "@/shared/types";
 import { DEMO_SERVICE_ACCOUNT } from "@/features/demo/demoSearchConsole";
+import { demoPresetReport, isDemoPreset } from "@/features/demo/demoGoogleAnalyticsPresets";
 
 const DEMO_PROPERTY_ID = "123456789";
 const DEMO_PROPERTY_NAME = "Acme – GA4";
@@ -155,6 +156,10 @@ export function demoGoogleAnalyticsReports(days: number, dims: string): GoogleAn
   const users = Math.round(420 * days * 0.82);
   const reports: GoogleAnalyticsReports["reports"] = {};
   for (const dimension of dims.split(",").filter(Boolean)) {
+    if (isDemoPreset(dimension)) {
+      reports[dimension] = demoPresetReport(dimension, users);
+      continue;
+    }
     reports[dimension] = {
       dimension,
       metrics: dimension === "eventName" ? DEMO_EVENT_METRICS : DEMO_METRICS,

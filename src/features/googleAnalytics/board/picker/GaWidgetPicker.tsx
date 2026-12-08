@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ActionIcon, Button, Modal } from "@mantine/core";
 import { ArrowLeft, Plus } from "lucide-react";
-import { GA_CATALOG_BY_ID, type GaCatalogItem } from "@/features/googleAnalytics/board/gaWidgetCatalog";
+import { GA_CATALOG_BY_ID, reportKeyOf, type GaCatalogItem } from "@/features/googleAnalytics/board/gaWidgetCatalog";
 import { catalogItemOf, specFromCatalog, type GaWidgetSpec } from "@/features/googleAnalytics/board/gaWidgetSpec";
 import { GaPickerLibrary } from "@/features/googleAnalytics/board/picker/GaPickerLibrary";
 import { GaPickerSetup } from "@/features/googleAnalytics/board/picker/GaPickerSetup";
@@ -10,6 +10,7 @@ import classes from "@/features/googleAnalytics/board/picker/gaPicker.module.css
 type Props = {
   opened: boolean;
   initialWidget: string | null;
+  added: string;
   onClose: () => void;
   onPreview: (dimension: string | null) => void;
   onAdd: (spec: GaWidgetSpec) => void;
@@ -20,14 +21,15 @@ function initialDraft(widgetId: string | null): GaWidgetSpec | null {
   return item ? specFromCatalog(item) : null;
 }
 
-export function GaWidgetPicker({ opened, initialWidget, onClose, onPreview, onAdd }: Props) {
+export function GaWidgetPicker({ opened, initialWidget, added, onClose, onPreview, onAdd }: Props) {
   const [draft, setDraft] = useState<GaWidgetSpec | null>(null);
 
   useEffect(() => {
     if (opened) setDraft(initialDraft(initialWidget));
   }, [opened, initialWidget]);
 
-  const dimension = draft ? (catalogItemOf(draft)?.dimension ?? null) : null;
+  const draftItem = draft ? catalogItemOf(draft) : undefined;
+  const dimension = draftItem?.kind === "report" ? reportKeyOf(draftItem) || null : null;
   useEffect(() => onPreview(opened ? dimension : null), [opened, dimension, onPreview]);
 
   const pick = (item: GaCatalogItem) => setDraft(specFromCatalog(item));
@@ -79,7 +81,7 @@ export function GaWidgetPicker({ opened, initialWidget, onClose, onPreview, onAd
           </footer>
         </>
       ) : (
-        <GaPickerLibrary onPick={pick} />
+        <GaPickerLibrary added={added} onPick={pick} />
       )}
     </Modal>
   );

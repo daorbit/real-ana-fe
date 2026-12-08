@@ -18,6 +18,7 @@ type Props = {
 
 export function GaBoardWorkspace({ source, compact, picker, onApi, onCount, onAdd }: Props) {
   const [boardDims, setBoardDims] = useState("");
+  const [added, setAdded] = useState("");
   const [previewDim, setPreviewDim] = useState<string | null>(null);
   const reports = useGaReportsData(source, mergeDimensions(boardDims, previewDim));
   const value = useMemo(() => ({ source, reports }), [source, reports]);
@@ -28,10 +29,11 @@ export function GaBoardWorkspace({ source, compact, picker, onApi, onCount, onAd
         <GaBoardStack onDims={setBoardDims} />
       ) : (
         <>
-          <GaBoard onApi={onApi} onDims={setBoardDims} onCount={onCount} />
+          <GaBoard onApi={onApi} onDims={setBoardDims} onWidgets={setAdded} onCount={onCount} />
           <GaWidgetPicker
             opened={picker.opened}
             initialWidget={picker.initialWidget}
+            added={added}
             onClose={picker.onClose}
             onPreview={setPreviewDim}
             onAdd={onAdd}

@@ -1,20 +1,27 @@
 import { useMemo, useState } from "react";
 import { TextInput } from "@mantine/core";
-import { Search, SearchX } from "lucide-react";
+import { CircleCheck, Search, SearchX } from "lucide-react";
 import { EmptyState } from "@/shared/ui/EmptyState";
-import { searchCatalog, type GaCatalogItem } from "@/features/googleAnalytics/board/gaWidgetCatalog";
+import { GA_CATALOG, searchCatalog, type GaCatalogItem } from "@/features/googleAnalytics/board/gaWidgetCatalog";
 import { GaPickerNav, type GaPickerGroup } from "@/features/googleAnalytics/board/picker/GaPickerNav";
 import { GaPickerCard } from "@/features/googleAnalytics/board/picker/GaPickerCard";
 import classes from "@/features/googleAnalytics/board/picker/gaPicker.module.css";
 
-export function GaPickerLibrary({ onPick }: { onPick: (item: GaCatalogItem) => void }) {
+export function GaPickerLibrary({ added, onPick }: { added: string; onPick: (item: GaCatalogItem) => void }) {
   const [group, setGroup] = useState<GaPickerGroup>("All");
   const [query, setQuery] = useState("");
-  const items = useMemo(() => searchCatalog(query, group), [query, group]);
+  const available = useMemo(() => {
+    const onBoard = new Set(added.split(","));
+    return GA_CATALOG.filter((item) => !onBoard.has(item.id));
+  }, [added]);
+  const items = useMemo(() => searchCatalog(available, query, group), [available, query, group]);
+  const empty = query.trim()
+    ? { icon: SearchX, title: "No widgets match", description: `Nothing matches "${query.trim()}".` }
+    : { icon: CircleCheck, title: "All added", description: "Every widget in this group is already on your board." };
 
   return (
     <div className={classes.library}>
-      <GaPickerNav value={group} onChange={setGroup} />
+      <GaPickerNav items={available} value={group} onChange={setGroup} />
       <div className={classes.main}>
         <TextInput
           size="sm"
@@ -27,7 +34,7 @@ export function GaPickerLibrary({ onPick }: { onPick: (item: GaCatalogItem) => v
           data-autofocus
         />
         {items.length === 0 ? (
-          <EmptyState compact icon={SearchX} title="No widgets match" description={`Nothing matches "${query.trim()}".`} />
+          <EmptyState compact {...empty} />
         ) : (
           <div className={classes.grid}>
             {items.map((item) => (

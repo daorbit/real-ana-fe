@@ -5,6 +5,7 @@ import { useGaBoard } from "@/features/googleAnalytics/board/GaBoardContext";
 import {
   EMPTY_HEIGHT,
   GA_PANEL,
+  addedWidgets,
   GA_TAB,
   arrangeRow,
   arrangeRows,
@@ -31,12 +32,13 @@ const SAVE_DELAY_MS = 400;
 type Props = {
   onApi: (api: DockviewApi | null) => void;
   onDims: (dims: string) => void;
+  onWidgets: (widgets: string) => void;
   onCount: (count: number) => void;
 };
 
 type Ready = { api: DockviewApi; restored: boolean };
 
-export function GaBoard({ onApi, onDims, onCount }: Props) {
+export function GaBoard({ onApi, onDims, onWidgets, onCount }: Props) {
   const { source } = useGaBoard();
   const workspaceId = source.workspaceId;
   const boardRef = useRef<HTMLDivElement>(null);
@@ -70,6 +72,7 @@ export function GaBoard({ onApi, onDims, onCount }: Props) {
 
     const sync = () => {
       onDims(reportDimensions(dock));
+      onWidgets(addedWidgets(dock));
       onCount(dock.totalPanels);
       setCount(dock.totalPanels);
     };
@@ -117,7 +120,7 @@ export function GaBoard({ onApi, onDims, onCount }: Props) {
       subs.forEach((sub) => sub.dispose());
       onApi(null);
     };
-  }, [ready, workspaceId, onApi, onDims, onCount]);
+  }, [ready, workspaceId, onApi, onDims, onWidgets, onCount]);
 
   return (
     <div className={classes.boardWrap}>

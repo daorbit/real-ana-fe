@@ -9,6 +9,7 @@ import {
   type DockRowItem,
 } from "@/shared/dock/dockRows";
 import {
+  addedWidgetsOf,
   catalogItemOf,
   isWidgetSpec,
   newPanelId,
@@ -75,4 +76,8 @@ export function addWidget(api: DockviewApi, spec: GaWidgetSpec): IDockviewPanel 
 
 export function reportDimensions(api: DockviewApi): string {
   return reportDimensionsOf(api.panels.map(panelSpec));
+}
+
+export function addedWidgets(api: DockviewApi): string {
+  return addedWidgetsOf(api.panels.map(panelSpec));
 }

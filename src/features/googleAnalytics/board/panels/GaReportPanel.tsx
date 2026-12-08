@@ -2,24 +2,40 @@ import { num } from "@/shared/lib";
 import { useGaBoard } from "@/features/googleAnalytics/board/GaBoardContext";
 import {
   GA_REPORT_METRICS,
+  PREVIOUS_PREFIX,
+  changeText,
   formatDimensionKey,
   type GaReportMetric,
 } from "@/features/googleAnalytics/board/gaReportCatalog";
-import type { GaCatalogItem, GaView } from "@/features/googleAnalytics/board/gaWidgetCatalog";
+import { reportKeyOf, type GaCatalogItem, type GaView } from "@/features/googleAnalytics/board/gaWidgetCatalog";
 import { GaPanelState } from "@/features/googleAnalytics/board/panels/GaPanelState";
 import { GaDataTable } from "@/features/googleAnalytics/board/panels/GaDataTable";
 import { GaBreakdown } from "@/features/googleAnalytics/board/panels/GaBreakdown";
 
 const SECONDARY: GaReportMetric[] = ["activeUsers", "sessions", "screenPageViews", "eventCount", "keyEvents"];
 
-function tableMetrics(available: string[], metric: string): string[] {
-  const others = SECONDARY.filter((m) => m !== metric && available.includes(m));
-  return [metric, ...others].slice(0, 3);
+function tableMetrics(item: GaCatalogItem, available: string[], metric: string): string[] {
+  const candidates = item.report ? item.metrics : SECONDARY;
+  const others = candidates.filter((m) => m !== metric && available.includes(m));
+  return [metric, ...others].slice(0, item.report ? 4 : 3);
+}
+
+function change(current: number, previous: number): number {
+  if (!previous) return current ? Infinity : 0;
+  return ((current - previous) / previous) * 100;
 }
 
 const SIGNALS_DIMENSIONS = new Set(["userAgeBracket", "userGender"]);
 
 function emptyCopy(item: GaCatalogItem, metricLabel: string) {
+  if (item.where || item.group === "Conversions") {
+    return {
+      emptyTitle: "Nothing matched yet",
+      emptyText: item.where
+        ? `GA4 has no ${metricLabel.toLowerCase()} for these dates where ${item.where}. Try a longer range, or refresh later.`
+        : item.description,
+    };
+  }
   if (item.dimension && SIGNALS_DIMENSIONS.has(item.dimension)) {
     return {
       emptyTitle: "Needs Google signals",
@@ -45,18 +61,19 @@ export function GaReportPanel({
 }) {
   const { reports } = useGaBoard();
   const dimension = item.dimension ?? "";
-  const report = reports.data?.reports[dimension];
+  const report = reports.data?.reports[reportKeyOf(item)];
   const selected = (metric ?? item.metric ?? "activeUsers") as GaReportMetric;
   const def = GA_REPORT_METRICS[selected];
 
   const index = report ? report.metrics.indexOf(selected) : -1;
+  const previousIndex = report && item.compare ? report.metrics.indexOf(`${PREVIOUS_PREFIX}${selected}`) : -1;
   const sorted = report
     ? item.ordered
       ? report.rows
       : [...report.rows].sort((a, b) => (b.values[index] ?? 0) - (a.values[index] ?? 0))
     : [];
   const visible = sorted
-    .filter((row) => !def.additive || (row.values[index] ?? 0) > 0)
+    .filter((row) => !def.additive || (row.values[index] ?? 0) > 0 || (row.values[previousIndex] ?? 0) > 0)
     .slice(0, top ?? sorted.length);
 
   return (
@@ -71,8 +88,26 @@ export function GaReportPanel({
       {() => {
         if (!report) return null;
         const label = (key: string) => formatDimensionKey(dimension, key);
+        if (view === "table" && item.compare) {
+          return (
+            <GaDataTable
+              keyLabel={item.keyLabel}
+              columns={[
+                { id: selected, label: def.label, format: def.format },
+                { id: "previous", label: "Before", format: def.format },
+                { id: "change", label: "Change", format: changeText },
+              ]}
+              rows={visible.map((row) => {
+                const current = row.values[index] ?? 0;
+                const previous = row.values[previousIndex] ?? 0;
+                return { key: row.key, label: label(row.key), values: [current, previous, change(current, previous)] };
+              })}
+              highlight={selected}
+            />
+          );
+        }
         if (view === "table") {
-          const ids = tableMetrics(report.metrics, selected);
+          const ids = tableMetrics(item, report.metrics, selected);
           return (
             <GaDataTable
               keyLabel={item.keyLabel}
