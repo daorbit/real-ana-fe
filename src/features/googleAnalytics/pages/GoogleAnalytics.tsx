@@ -17,9 +17,12 @@ import { GaSetupScreen } from "@/features/googleAnalytics/setup/GaSetupScreen";
 import { useGaWidgetSource } from "@/features/googleAnalytics/widgets/useGaWidgetSource";
 import { GaBoardWorkspace } from "@/features/googleAnalytics/board/GaBoardWorkspace";
 import { GaBoardControls } from "@/features/googleAnalytics/board/GaBoardControls";
+import { GaLockButton } from "@/features/googleAnalytics/board/GaLockButton";
+import { GaMobileBar } from "@/features/googleAnalytics/board/GaMobileBar";
 import { addWidget } from "@/features/googleAnalytics/board/gaDock";
-import { saveBoard } from "@/features/googleAnalytics/board/gaBoardStorage";
 import type { GaWidgetSpec } from "@/features/googleAnalytics/board/gaWidgetSpec";
+import { useDemo } from "@/features/demo/context";
+import { usePermissions } from "@/features/workspace/context";
 
 const LOADING_ROWS: BrickRow[] = [{ height: 420 }, { height: 360, cols: 2 }];
 
@@ -38,6 +41,9 @@ export default function GoogleAnalytics() {
   const [api, setApi] = useState<DockviewApi | null>(null);
   const [count, setCount] = useState(0);
   const [pickerState, setPickerState] = useState<PickerState>({ opened: false, initialWidget: null });
+  const [locked, setLocked] = useState(false);
+  const { demo } = useDemo();
+  const canEdit = usePermissions().canEdit && !demo;
 
   const openPicker = useCallback((widgetId?: string) => setPickerState({ opened: true, initialWidget: widgetId ?? null }), []);
   const closePicker = useCallback(() => setPickerState((s) => ({ ...s, opened: false })), []);
@@ -58,15 +64,11 @@ export default function GoogleAnalytics() {
       title: "Clear this board?",
       body: "All widgets come off the board. Your Google Analytics data isn't touched.",
       confirmLabel: "Clear board",
-      onConfirm: () => {
-        if (!api || !workspaceId) return;
-        api.clear();
-        saveBoard(workspaceId, api);
-      },
+      onConfirm: () => api?.clear(),
     });
 
   const ready = source.kind === "ready";
-  const editable = ready && !compact && Boolean(api);
+  const editable = ready && !compact && Boolean(api) && canEdit;
 
   return (
     <AppShell>
@@ -75,14 +77,15 @@ export default function GoogleAnalytics() {
         description={ready ? propertyLine(source.propertyName, source.propertyId) : "Your GA4 numbers, inside Quantalog."}
         docsPath={DOCS_SLUGS.googleAnalytics}
         actions={
-          ready ? (
+          ready && !compact ? (
             <Group gap="xs" wrap="nowrap">
               <GaDateRangePicker value={dates} onChange={setDates} />
-              {editable && count > 0 && (
+              {editable && count > 0 && !locked && (
                 <Button size="xs" variant="default" leftSection={<Trash2 size={14} />} onClick={clearBoard}>
                   Clear board
                 </Button>
               )}
+              {editable && count > 0 && <GaLockButton locked={locked} onToggle={() => setLocked((v) => !v)} />}
               {editable && (
                 <Button size="xs" leftSection={<Plus size={14} />} onClick={() => openPicker()}>
                   Add widget
@@ -98,10 +101,19 @@ export default function GoogleAnalytics() {
         <GaSetupScreen workspaceId={workspaceId} source={source} />
       ) : (
         <GaBoardControls.Provider value={controls}>
+          {compact && (
+            <GaMobileBar
+              propertyName={source.propertyName}
+              propertyId={source.propertyId}
+              dates={dates}
+              onDates={setDates}
+            />
+          )}
           <GaBoardWorkspace
             key={source.workspaceId}
             source={source}
             compact={compact}
+            locked={locked}
             picker={picker}
             onApi={setApi}
             onCount={setCount}

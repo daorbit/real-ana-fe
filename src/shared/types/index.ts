@@ -2605,6 +2605,11 @@ export type GoogleAnalyticsStatus = {
   } | null;
 };
 
+export type GoogleAnalyticsBoard = {
+  layout: Record<string, unknown> | null;
+  updatedAt: string | null;
+};
+
 export type GoogleAnalyticsTotals = {
   users: number;
   newUsers: number;

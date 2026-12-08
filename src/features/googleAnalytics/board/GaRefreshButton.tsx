@@ -11,7 +11,7 @@ function RefreshIcon({ name, fetching, retry }: Refresh & { name: string }) {
   return (
     <Tooltip label="Refresh" withArrow openDelay={300}>
       <ActionIcon
-        size="sm"
+        size="md"
         variant="subtle"
         className={classes.iconButton}
         aria-label={`Refresh ${name}`}
@@ -19,7 +19,7 @@ function RefreshIcon({ name, fetching, retry }: Refresh & { name: string }) {
         loaderProps={{ size: 12 }}
         onClick={retry}
       >
-        <RotateCw size={14} />
+        <RotateCw size={15} />
       </ActionIcon>
     </Tooltip>
   );

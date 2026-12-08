@@ -103,15 +103,46 @@
 }
 
 @media (max-width: 48em) {
+  .trigger {
+    width: 100%;
+  }
+
+  .triggerDates {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .panel {
     flex-direction: column;
   }
 
   .presets {
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     width: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
     border-right: 0;
     border-bottom: 1px solid var(--border);
+  }
+
+  .presets::-webkit-scrollbar {
+    display: none;
+  }
+
+  .preset {
+    flex-shrink: 0;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .calendar {
+    padding: 12px;
+  }
+
+  .draft {
+    white-space: normal;
   }
 }

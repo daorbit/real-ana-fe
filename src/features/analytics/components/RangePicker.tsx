@@ -145,6 +145,8 @@ export function RangePicker({
                 leftSection={customLocked ? <Lock size={13} /> : <CalendarDays size={15} />}
                 onClick={() => (customLocked ? promptUpgrade() : setOpen((o) => !o))}
                 disabled={disabled}
+                aria-label={customLabel}
+                data-unset={!isCustom || undefined}
               >
                 {customLabel}
               </Button>

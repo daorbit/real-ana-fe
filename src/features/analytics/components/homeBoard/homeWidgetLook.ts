@@ -1,8 +1,4 @@
-import type { LucideIcon } from "lucide-react";
-import { widgetIcon } from "@/features/dashboards/widgetIcons";
 import { WIDGET_MAP, type WidgetId } from "@/features/analytics/widgetCatalog";
-import { listSources, metricSources } from "@/features/analytics/components/widgets/widgetSources";
-import { toRankTone, type RankTone } from "@/shared/ui/rank/tones";
 
 export type RefreshSource = "stats" | "live" | "search" | "ga" | "seo";
 export type WidgetSource = "quantalog" | "search" | "ga" | "seo";
@@ -10,8 +6,6 @@ export type WidgetSource = "quantalog" | "search" | "ga" | "seo";
 export type WidgetLook = {
   label: string;
   subtitle: string;
-  icon: LucideIcon;
-  tone: RankTone;
   refresh: RefreshSource | null;
   source: WidgetSource;
 };
@@ -28,44 +22,7 @@ function sourceOf(refresh: RefreshSource | null): WidgetSource {
   return "quantalog";
 }
 
-const TONES: Partial<Record<WidgetId, RankTone>> = {
-  traffic: "indigo",
-  livePages: "emerald",
-  worldMap: "blue",
-  clicks: "pink",
-  heatmap: "amber",
-  seoScore: "teal",
-  targets: "violet",
-  scrollDepth: "cyan",
-  landingPages: "cyan",
-  outbound: "orange",
-  errors: "rose",
-  myTasks: "violet",
-  leads: "orange",
-  invoices: "emerald",
-};
-
-const GROUP_TONES: Record<string, RankTone> = {
-  Search: "blue",
-  "Google Analytics": "orange",
-  Workspace: "violet",
-};
-
 const UNREFRESHABLE = new Set<WidgetId>(["targets", "myTasks", "leads", "invoices"]);
-
-const METRICS = metricSources(null, 0, 0);
-const LISTS = listSources(null);
-
-function toneOf(id: WidgetId): RankTone {
-  const group = WIDGET_MAP[id]?.group ?? "";
-  return (
-    TONES[id] ??
-    (METRICS[id] ? toRankTone(METRICS[id].color) : undefined) ??
-    LISTS[id]?.tone ??
-    GROUP_TONES[group] ??
-    "teal"
-  );
-}
 
 function refreshOf(id: WidgetId): RefreshSource | null {
   const group = WIDGET_MAP[id]?.group;
@@ -83,8 +40,6 @@ export function widgetLook(id: WidgetId): WidgetLook {
   return {
     label: meta?.label ?? id,
     subtitle: meta?.description ?? "",
-    icon: widgetIcon(id),
-    tone: toneOf(id),
     refresh,
     source: sourceOf(refresh),
   };

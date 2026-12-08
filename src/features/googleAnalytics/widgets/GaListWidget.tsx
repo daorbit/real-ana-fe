@@ -1,7 +1,7 @@
 import { FileText, Flag, Globe, MonitorSmartphone, Share2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { MiniList } from "@/features/analytics/components/widgets/MiniList";
-import { WidgetSkeleton } from "@/shared/ui/WidgetSkeleton";
+import { WidgetLoader } from "@/shared/ui/WidgetLoader";
 import type { Bucket, GoogleAnalyticsOverview } from "@/shared/types";
 import type { RankTone } from "@/shared/ui/rank/tones";
 import { GaWidgetCard } from "@/features/googleAnalytics/widgets/GaWidgetCard";
@@ -84,7 +84,7 @@ export function GaListWidget({ kind, source }: { kind: GaListKind; source: GaSou
   return (
     <GaWidgetCard icon={config.icon} title={config.title}>
       {source.kind === "loading" || loading ? (
-        <WidgetSkeleton bare />
+        <WidgetLoader bare />
       ) : (
         <GaWidgetNotice source={source} failure={failure} onRetry={retry} />
       )}

@@ -7,6 +7,7 @@ export type GaReadySource = Extract<GaSource, { kind: "ready" }>;
 export type GaBoardValue = {
   source: GaReadySource;
   reports: ReturnType<typeof useGaReportsData>;
+  locked?: boolean;
 };
 
 export const GaBoardContext = createContext<GaBoardValue | null>(null);

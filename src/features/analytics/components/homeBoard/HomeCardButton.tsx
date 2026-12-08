@@ -19,7 +19,7 @@ export function HomeCardButton({
     <Tooltip label={tooltip} withArrow openDelay={300}>
       <ActionIcon
         size="md"
-        variant="default"
+        variant="subtle"
         className={classes.iconButton}
         aria-label={label}
         aria-busy={busy}

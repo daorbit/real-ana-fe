@@ -1,6 +1,6 @@
 import { TrendingUp } from "lucide-react";
 import dayjs from "dayjs";
-import { WidgetSkeleton } from "@/shared/ui/WidgetSkeleton";
+import { WidgetLoader } from "@/shared/ui/WidgetLoader";
 import { GA_METRICS } from "@/features/googleAnalytics/gaMetrics";
 import { GaWidgetCard } from "@/features/googleAnalytics/widgets/GaWidgetCard";
 import { GaWidgetNotice } from "@/features/googleAnalytics/widgets/GaWidgetNotice";
@@ -22,7 +22,7 @@ export function GaTrendWidget({ source }: { source: GaSource }) {
   return (
     <GaWidgetCard icon={TrendingUp} title="Google Analytics traffic" subtitle={subtitle} propertyId={data?.propertyId}>
       {source.kind === "loading" || loading ? (
-        <WidgetSkeleton bare />
+        <WidgetLoader bare />
       ) : !ready ? (
         <GaWidgetNotice source={source} failure={failure} onRetry={retry} />
       ) : data.daily.length === 0 ? (

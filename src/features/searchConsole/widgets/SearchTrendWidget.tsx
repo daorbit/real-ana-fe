@@ -5,7 +5,7 @@ import { SearchPerformanceChart } from "@/features/searchConsole/components/Sear
 import { MetricLegend } from "@/features/searchConsole/components/MetricLegend";
 import { SearchWidgetNotice } from "@/features/searchConsole/widgets/SearchWidgetNotice";
 import { SearchWidgetCard } from "@/features/searchConsole/widgets/SearchWidgetCard";
-import { WidgetSkeleton } from "@/shared/ui/WidgetSkeleton";
+import { WidgetLoader } from "@/shared/ui/WidgetLoader";
 import { useSearchPerformanceData } from "@/features/searchConsole/widgets/useSearchWidgetData";
 import type { SearchSource } from "@/features/searchConsole/widgets/useSearchWidgetSource";
 import classes from "@/shared/ui/sourceWidget/sourceWidget.module.css";
@@ -22,7 +22,7 @@ export function SearchTrendWidget({ source }: { source: SearchSource }) {
   return (
     <SearchWidgetCard icon={TrendingUp} title="Search performance" subtitle={subtitle}>
       {source.kind === "loading" || loading ? (
-        <WidgetSkeleton bare />
+        <WidgetLoader bare />
       ) : !ready ? (
         <SearchWidgetNotice source={source} failure={failure} onRetry={retry} />
       ) : data.daily.length === 0 ? (

@@ -8,6 +8,6 @@ export type HomeLayout = {
 
 export const HOME_LAYOUT: HomeLayout = {
   metrics: ["visitors", "searchClicks", "gaUsers", "pageviews"],
-  main: ["traffic", "worldMap", "searchTrend", "seoScore", "heatmap"],
-  side: ["livePages", "topPages", "searchQueries", "gaChannels", "searchOpportunities", "searchRankings", "gaKeyEvents"],
+  main: ["traffic", "worldMap", "searchTrend", "heatmap", "gaKeyEvents"],
+  side: ["livePages", "topPages", "searchQueries", "gaChannels", "searchOpportunities", "searchRankings"],
 };

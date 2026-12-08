@@ -11,7 +11,7 @@ export function HomeWidgetRefresh({ id }: { id: WidgetId }) {
   const spinning = busy(source);
   return (
     <HomeCardButton label={`Refresh ${label}`} tooltip="Refresh" busy={spinning} onClick={() => refresh(source)}>
-      <RotateCw size={14} className={spinning ? "spin" : undefined} />
+      <RotateCw size={15} className={spinning ? "spin" : undefined} />
     </HomeCardButton>
   );
 }

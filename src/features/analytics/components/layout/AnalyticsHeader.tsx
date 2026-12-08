@@ -16,6 +16,7 @@ export function AnalyticsHeader({
   lastUpdated,
   exportMenu,
   onHelp,
+  hidden,
 }: {
   subtitle: ReactNode;
   onRefresh: () => void;
@@ -23,9 +24,12 @@ export function AnalyticsHeader({
   lastUpdated: Date | null;
   exportMenu: ReactNode;
   onHelp: () => void;
+  hidden?: boolean;
 }) {
   const { t } = useTranslation();
   useRegisterHeaderHelp(onHelp);
+
+  if (hidden) return null;
 
   return (
     <header className={classes.header}>

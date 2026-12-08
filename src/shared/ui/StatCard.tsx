@@ -146,9 +146,12 @@ export function StatCard({
               <Info size={14} className={`stat-hint ${classes.hint}`} />
             </Tooltip>
           )}
-          <span className={classes.spacer} />
-          {badge}
-          {onExplain && <StatExplainButton open={open} explaining={explaining} onToggle={toggleExplain} />}
+          {(badge || onExplain) && (
+            <span className={classes.badges}>
+              {badge}
+              {onExplain && <StatExplainButton open={open} explaining={explaining} onToggle={toggleExplain} />}
+            </span>
+          )}
         </div>
 
         <div className={`stat-card-value ${classes.value}`}>

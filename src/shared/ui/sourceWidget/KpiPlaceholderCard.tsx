@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Card } from "@mantine/core";
 import type { LucideIcon } from "lucide-react";
-import { WidgetSkeleton } from "@/shared/ui/WidgetSkeleton";
+import { WidgetLoader } from "@/shared/ui/WidgetLoader";
 import { useDocked } from "@/shared/ui/widgetChrome/docked";
 import classes from "@/shared/ui/sourceWidget/sourceWidget.module.css";
 
@@ -25,7 +25,7 @@ export function KpiPlaceholderCard({
           {label}
         </div>
       )}
-      {busy ? <WidgetSkeleton bare /> : children}
+      {busy ? <WidgetLoader bare /> : children}
     </Card>
   );
 }

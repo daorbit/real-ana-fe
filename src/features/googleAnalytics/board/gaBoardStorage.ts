@@ -1,22 +1,35 @@
 import type { DockviewApi, SerializedDockview } from "dockview-react";
 import { isWidgetSpec, type GaWidgetSpec } from "@/features/googleAnalytics/board/gaWidgetSpec";
 
-const KEY_PREFIX = "quantalog:ga-board:v4:";
+const LEGACY_KEY_PREFIX = "quantalog:ga-board:v4:";
 
-function storageKey(workspaceId: string): string {
-  return `${KEY_PREFIX}${workspaceId}`;
+function legacyKey(workspaceId: string): string {
+  return `${LEGACY_KEY_PREFIX}${workspaceId}`;
 }
 
-function readSaved(workspaceId: string): SerializedDockview | null {
+export function asSerializedBoard(value: unknown): SerializedDockview | null {
+  const board = value as Partial<SerializedDockview> | null;
+  return board && typeof board === "object" && board.grid && board.panels ? (board as SerializedDockview) : null;
+}
+
+export function readLegacyBoard(workspaceId: string): SerializedDockview | null {
   try {
-    const raw = localStorage.getItem(storageKey(workspaceId));
-    return raw ? (JSON.parse(raw) as SerializedDockview) : null;
+    const raw = localStorage.getItem(legacyKey(workspaceId));
+    return raw ? asSerializedBoard(JSON.parse(raw)) : null;
   } catch {
     return null;
   }
 }
 
-function savedSpecs(saved: SerializedDockview): GaWidgetSpec[] {
+export function clearLegacyBoard(workspaceId: string) {
+  try {
+    localStorage.removeItem(legacyKey(workspaceId));
+  } catch {
+    return;
+  }
+}
+
+export function boardSpecs(saved: SerializedDockview): GaWidgetSpec[] {
   return Object.values(saved.panels ?? {})
     .map((panel) => (panel.params as { spec?: unknown } | undefined)?.spec)
     .filter(isWidgetSpec);
@@ -24,18 +37,9 @@ function savedSpecs(saved: SerializedDockview): GaWidgetSpec[] {
 
 export type GaRestoreResult = "restored" | "cleared" | "none";
 
-export function saveBoard(workspaceId: string, api: DockviewApi) {
-  try {
-    localStorage.setItem(storageKey(workspaceId), JSON.stringify(api.toJSON()));
-  } catch {
-    return;
-  }
-}
-
-export function restoreBoard(workspaceId: string, api: DockviewApi): GaRestoreResult {
-  const saved = readSaved(workspaceId);
+export function restoreBoard(api: DockviewApi, saved: SerializedDockview | null): GaRestoreResult {
   if (!saved) return "none";
-  if (savedSpecs(saved).length === 0) return "cleared";
+  if (boardSpecs(saved).length === 0) return "cleared";
   try {
     api.fromJSON(saved);
     return api.totalPanels > 0 ? "restored" : "none";
@@ -45,16 +49,11 @@ export function restoreBoard(workspaceId: string, api: DockviewApi): GaRestoreRe
   }
 }
 
-export function savedBoardHeight(workspaceId: string): number | null {
-  const height = readSaved(workspaceId)?.grid?.height;
+export function savedBoardHeight(saved: SerializedDockview | null): number | null {
+  const height = saved?.grid?.height;
   return typeof height === "number" && height > 0 ? height : null;
 }
 
-export function hasSavedBoard(workspaceId: string): boolean {
-  return readSaved(workspaceId) !== null;
-}
-
-export function savedBoardSpecs(workspaceId: string): GaWidgetSpec[] {
-  const saved = readSaved(workspaceId);
-  return saved ? savedSpecs(saved).sort((a, b) => a.row - b.row) : [];
+export function orderedBoardSpecs(saved: SerializedDockview): GaWidgetSpec[] {
+  return boardSpecs(saved).sort((a, b) => a.row - b.row);
 }

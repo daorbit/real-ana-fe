@@ -146,6 +146,8 @@ export function ComparePicker({
               }
               onClick={() => (isLocked("custom") ? promptUpgrade("custom") : setOpen((o) => !o))}
               disabled={disabled}
+              aria-label={customLabel}
+              data-unset={value.mode !== "custom" || undefined}
             >
               {customLabel}
             </Button>

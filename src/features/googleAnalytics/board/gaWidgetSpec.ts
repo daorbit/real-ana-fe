@@ -33,11 +33,11 @@ export const GA_OVERVIEW_ICON = LayoutDashboard;
 
 export const GA_TOP_OPTIONS = [5, 10, 25];
 
-export const GA_WIDTHS: { label: string; span: GaSpan }[] = [
-  { label: "Small", span: 1 },
-  { label: "Medium", span: 2 },
-  { label: "Large", span: 3 },
-  { label: "Full", span: 4 },
+export const GA_WIDTHS: { label: string; short: string; span: GaSpan }[] = [
+  { label: "Small", short: "S", span: 1 },
+  { label: "Medium", short: "M", span: 2 },
+  { label: "Large", short: "L", span: 3 },
+  { label: "Full", short: "Full", span: 4 },
 ];
 
 export function catalogItemOf(spec: GaWidgetSpec): GaCatalogItem | undefined {

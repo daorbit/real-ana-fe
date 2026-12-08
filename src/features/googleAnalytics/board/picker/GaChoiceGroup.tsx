@@ -1,8 +1,7 @@
 import { UnstyledButton } from "@mantine/core";
-import type { LucideIcon } from "lucide-react";
 import classes from "@/features/googleAnalytics/board/picker/gaPicker.module.css";
 
-export type GaChoice<T extends string | number> = { value: T; label: string; icon?: LucideIcon };
+export type GaChoice<T extends string | number> = { value: T; label: string; title?: string };
 
 export function GaChoiceGroup<T extends string | number>({
   label,
@@ -18,18 +17,19 @@ export function GaChoiceGroup<T extends string | number>({
   return (
     <div className={classes.field}>
       <span className={classes.fieldLabel}>{label}</span>
-      <div className={classes.choices} role="radiogroup" aria-label={label}>
+      <div className={classes.segment} role="radiogroup" aria-label={label}>
         {options.map((option) => (
           <UnstyledButton
             key={option.value}
             role="radio"
             aria-checked={option.value === value}
-            className={option.icon ? classes.choiceTile : classes.choice}
+            aria-label={option.title}
+            title={option.title}
+            className={classes.segmentOption}
             data-active={option.value === value || undefined}
             onClick={() => onChange(option.value)}
           >
-            {option.icon && <option.icon size={18} />}
-            <span>{option.label}</span>
+            {option.label}
           </UnstyledButton>
         ))}
       </div>

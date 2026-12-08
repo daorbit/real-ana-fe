@@ -186,7 +186,7 @@
     position: absolute;
     inset-block: 4px;
     left: 4px;
-    width: calc((100% - 8px) / 4);
+    width: calc((100% - 8px) / 5);
     border-radius: 999px;
     background: color-mix(in srgb, var(--accent) 14%, transparent);
     opacity: 0;
@@ -201,6 +201,13 @@
   .m-tabbar__slider[data-index="1"] { transform: translateX(100%); }
   .m-tabbar__slider[data-index="2"] { transform: translateX(200%); }
   .m-tabbar__slider[data-index="3"] { transform: translateX(300%); }
+  .m-tabbar__slider[data-index="4"] { transform: translateX(400%); }
+  .m-tab__logo {
+    display: block;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
 
   .m-tabbar__tabs:has(.m-tab[data-active="true"]:active) .m-tabbar__slider {
     scale: 1.08 0.92;
@@ -382,11 +389,23 @@
     border-radius: 10px;
   }
 
-  .range-picker,
-  .compare-picker {
+  .range-picker {
     width: 100%;
     min-width: 0;
   }
+  .compare-picker {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .range-picker .mantine-Button-root[data-unset],
+  .compare-picker .mantine-Button-root[data-unset] {
+    width: 34px;
+    padding: 0;
+  }
+  .range-picker .mantine-Button-root[data-unset] .mantine-Button-label,
+  .compare-picker .mantine-Button-root[data-unset] .mantine-Button-label { display: none; }
+  .range-picker .mantine-Button-root[data-unset] .mantine-Button-section,
+  .compare-picker .mantine-Button-root[data-unset] .mantine-Button-section { margin: 0; }
   .range-picker > .range-segmented,
   .compare-picker > .range-segmented {
     flex: 1;
@@ -426,32 +445,7 @@
 
   /* ------------------------------------------------------- stat cards --- */
 
-  .stat-card-body { padding: 12px !important; }
-  .stat-card-body > .mantine-Group-root:first-child {
-    margin-bottom: 6px;
-  }
-
-  /* The trend badge moves under the number, so the label keeps the full
-     width of the card instead of being cut to "Vis…" by the badge beside it. */
-  .stat-card-body {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-  .stat-card-body > .mantine-Group-root:first-child {
-    display: contents;
-  }
-  .stat-card-body > .mantine-Group-root:first-child > :first-child {
-    order: 1;
-    margin-bottom: 6px;
-  }
-  .stat-card-body > .mantine-Group-root:first-child > :last-child {
-    order: 3;
-    margin-top: 8px;
-    justify-content: flex-start;
-  }
-  .stat-card-body > .stat-card-value { order: 2; }
-
-  .stat-card-value { font-size: 1.2188rem !important; }
+  .stat-card-body { padding: 12px 12px 0 !important; }
 
   /* ------------------------------------------------------------ home --- */
 

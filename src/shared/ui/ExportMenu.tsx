@@ -73,6 +73,7 @@ export function ExportMenu({
           rightSection={<ChevronDown size={14} />}
           loading={busy}
           disabled={!workspaceId}
+          aria-label="Export"
         >
           Export
         </Button>

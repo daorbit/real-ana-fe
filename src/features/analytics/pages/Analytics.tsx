@@ -38,6 +38,8 @@ import layoutClasses from "@/features/analytics/components/layout/AnalyticsLayou
 import { RangePicker } from "@/features/analytics/components/RangePicker";
 import { ComparePicker } from "@/features/analytics/components/ComparePicker";
 import { ExportMenu } from "@/shared/ui/ExportMenu";
+import { RefreshButton } from "@/shared/ui/Refresh";
+import { useMediaQuery } from "@mantine/hooks";
 import { AnalyticsPanelSkeleton, AnalyticsSkeleton } from "@/features/analytics/components/layout/AnalyticsSkeleton";
 import { HelpDrawer } from "@/shared/ui/HelpDrawer";
 import { AnalyticsHeader } from "@/features/analytics/components/layout/AnalyticsHeader";
@@ -80,6 +82,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 export default function Analytics() {
   useTitle("Analytics");
   const { t } = useTranslation();
+  const phone = useMediaQuery("(max-width: 48em)") ?? false;
   const billing = useActiveBilling();
   const { active, loading } = useWorkspace();
   const { canEdit } = usePermissions();
@@ -320,6 +323,17 @@ export default function Analytics() {
     </>
   ) : null;
 
+  const exportMenu = (
+    <ExportMenu
+      workspaceId={active?._id}
+      range={range}
+      from={rangeState.from}
+      to={rangeState.to}
+      filter={serializeFilter(filter)}
+      sites={siteScope}
+    />
+  );
+
   const chrome = (
     <>
       <HelpDrawer
@@ -335,19 +349,19 @@ export default function Analytics() {
         refreshing={refreshing}
         lastUpdated={lastUpdated}
         onHelp={() => setHelpOpen(true)}
-        exportMenu={
-          <ExportMenu
-            workspaceId={active?._id}
-            range={range}
-            from={rangeState.from}
-            to={rangeState.to}
-            filter={serializeFilter(filter)}
-            sites={siteScope}
-          />
-        }
+        exportMenu={exportMenu}
+        hidden={phone}
       />
 
       <AnalyticsControlDeck
+        actions={
+          phone ? (
+            <>
+              <RefreshButton onRefresh={refresh} refreshing={refreshing} lastUpdated={lastUpdated} />
+              {exportMenu}
+            </>
+          ) : undefined
+        }
         range={<RangePicker value={rangeState} onChange={setRangeState} disabled={updating} />}
         compare={<ComparePicker value={compareState} onChange={setCompareState} disabled={updating} />}
         updating={updating}

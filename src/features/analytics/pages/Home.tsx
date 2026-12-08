@@ -71,7 +71,7 @@ export default function Home() {
   const booting = loading || Boolean(active && !stats);
 
   const toolbar = (
-    <Group justify="flex-end" align="center" mb="md" gap="md" wrap="wrap" className="home-toolbar">
+    <Group justify="flex-end" align="center" mb="md" gap="md" wrap="wrap" className="home-toolbar" visibleFrom="sm">
       {!booting && <HomeGreeting firstName={user?.firstName ?? ""} last={lastVisit} />}
       <Group gap="sm" wrap="wrap" justify="flex-end" className="home-toolbar-btns">
         <RefreshButton onRefresh={refresh} refreshing={refreshing} lastUpdated={lastUpdated} />

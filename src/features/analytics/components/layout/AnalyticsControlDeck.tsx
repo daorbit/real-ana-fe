@@ -12,6 +12,7 @@ export function AnalyticsControlDeck({
   active,
   onSection,
   status,
+  actions,
 }: {
   range: ReactNode;
   compare: ReactNode;
@@ -21,6 +22,7 @@ export function AnalyticsControlDeck({
   active: string;
   onSection: (value: string) => void;
   status?: ReactNode;
+  actions?: ReactNode;
 }) {
   const bar = useRef<HTMLDivElement>(null);
 
@@ -60,6 +62,7 @@ export function AnalyticsControlDeck({
           {compare}
           {updating && <Loader size={14} color="gray" type="oval" aria-label="Updating" />}
           {status && <span className={classes.status}>{status}</span>}
+          {actions && <div className={classes.deckActions}>{actions}</div>}
         </div>
         {chips && <div className={classes.chips}>{chips}</div>}
       </div>

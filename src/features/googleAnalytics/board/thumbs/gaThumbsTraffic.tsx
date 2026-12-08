@@ -108,8 +108,9 @@ export const TRAFFIC_THUMBS: Record<string, () => ReactElement> = {
   ),
   aiReferrals: () => (
     <g>
-      <path className={c.accent} d="M28 10 L32 24 L46 28 L32 32 L28 46 L24 32 L10 28 L24 24 Z" />
-      <path className={c.soft} d="M46 40 L48 46 L54 48 L48 50 L46 56 L44 50 L38 48 L44 46 Z" />
+      <path className={c.frame} d="M10 14 Q10 8 16 8 H46 Q52 8 52 14 V32 Q52 38 46 38 H26 L18 46 V38 H16 Q10 38 10 32 Z" />
+      <rect className={c.accent} x={17} y={16} width={26} height={3} rx={1.5} />
+      <rect className={c.soft} x={17} y={24} width={18} height={3} rx={1.5} />
       {["chatgpt", "perplexity", "gemini"].map((t, i) => (
         <g key={t}>
           <text className={c.label} x={64} y={17 + i * 16}>

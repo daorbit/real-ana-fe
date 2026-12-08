@@ -1,5 +1,5 @@
 import { ActionIcon, Menu } from "@mantine/core";
-import { Check, Maximize2, Minimize2, MoreHorizontal } from "lucide-react";
+import { Check, Maximize2, Minimize2, MoreHorizontal, Trash2 } from "lucide-react";
 import { GA_VIEW_META } from "@/features/googleAnalytics/board/gaWidgetSpec";
 import type { GaView } from "@/features/googleAnalytics/board/gaWidgetCatalog";
 import classes from "@/features/googleAnalytics/board/gaBoard.module.css";
@@ -11,14 +11,15 @@ type Props = {
   maximized: boolean;
   onView: (view: GaView) => void;
   onToggleSize: () => void;
+  onRemove?: () => void;
 };
 
-export function GaPanelMenu({ name, views, view, maximized, onView, onToggleSize }: Props) {
+export function GaPanelMenu({ name, views, view, maximized, onView, onToggleSize, onRemove }: Props) {
   return (
-    <Menu position="bottom-end" width={190} withinPortal>
+    <Menu position="bottom-end" width={200} withinPortal>
       <Menu.Target>
-        <ActionIcon size="sm" variant="subtle" className={classes.iconButton} aria-label={`More options for ${name}`}>
-          <MoreHorizontal size={14} />
+        <ActionIcon size="md" variant="subtle" className={classes.iconButton} aria-label={`More options for ${name}`}>
+          <MoreHorizontal size={16} />
         </ActionIcon>
       </Menu.Target>
       <Menu.Dropdown>
@@ -45,6 +46,11 @@ export function GaPanelMenu({ name, views, view, maximized, onView, onToggleSize
         <Menu.Item leftSection={maximized ? <Minimize2 size={14} /> : <Maximize2 size={14} />} onClick={onToggleSize}>
           {maximized ? "Restore size" : "Expand"}
         </Menu.Item>
+        {onRemove && (
+          <Menu.Item color="red" leftSection={<Trash2 size={14} />} onClick={onRemove}>
+            Remove from board
+          </Menu.Item>
+        )}
       </Menu.Dropdown>
     </Menu>
   );

@@ -72,7 +72,7 @@ RTK Query only reuses a prefetched result if the **arguments are identical**. If
 
 ## Expected requests on a cold `/app` load (signed in)
 
-`/api/auth/me`, `/api/workspaces`, `/api/notifications/unread-count`, `/:wid/theme`, `/:wid/stats?range=24h`, `/:wid/live`, `/:wid/sites`, plus Orbit status and the Search Console, Google Analytics and SEO queries of Home's fixed widgets. Notification preferences load only when the push prompt can actually appear. The push subscription is re-sent at most once a day (`features/activity/pushSync.ts`).
+`/api/auth/me`, `/api/workspaces`, `/api/notifications/unread-count`, `/:wid/theme`, `/:wid/stats?range=24h`, `/:wid/live`, `/:wid/sites`, plus Orbit status and the Search Console and Google Analytics queries of Home's fixed widgets. Notification preferences load only when the push prompt can actually appear. The push subscription is re-sent at most once a day (`features/activity/pushSync.ts`).
 
 If a change adds to this list or makes any of these requests repeat, either fix it or explain why in your final message.
 

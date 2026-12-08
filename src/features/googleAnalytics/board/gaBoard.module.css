@@ -1,40 +1,78 @@
 .tab {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
   height: 100%;
   min-width: 0;
-  padding: 0 8px 0 4px;
+  padding: 0 8px 0 18px;
 }
 
 .grip {
-  flex-shrink: 0;
+  position: absolute;
+  top: 50%;
+  left: -1px;
+  width: 16px;
+  height: 28px;
+  padding: 7px 3px;
+  margin-top: -14px;
+  border-radius: 6px;
   color: var(--muted);
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+:global(.dv-groupview:hover) .grip {
+  opacity: 0.7;
 }
 
 .tab:hover .grip {
+  opacity: 1;
   color: var(--text-2);
 }
 
 .tabText {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .tabTitle {
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  margin-top: var(--mantine-spacing-sm);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.saveState {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.saveState[data-state="saved"] svg {
+  color: var(--green);
+}
+
 .tabSub {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 400;
   color: var(--muted);
   overflow: hidden;
@@ -45,32 +83,33 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   height: 100%;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+:global(.dv-groupview:hover) .actions,
+:global(.dv-groupview:focus-within) .actions,
+.actions:has([aria-expanded="true"]),
+.actions:has([data-loading]) {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
 }
 
 .iconButton {
   color: var(--muted);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .iconButton:hover {
   color: var(--text);
   background: var(--surface-2);
-}
-
-.viewSwitch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
-.viewSwitch .iconButton[data-active] {
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .empty {
@@ -154,11 +193,37 @@
   margin-top: var(--mantine-spacing-md);
 }
 
+.mobileBar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.mobileProperty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mobileLogo {
+  display: block;
+  flex-shrink: 0;
+}
+
+.mobileRange > * {
+  width: 100%;
+}
+
 .stackCard {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--surface);
   overflow: hidden;
 }
@@ -178,8 +243,17 @@
   min-width: 0;
 }
 
+.stackCard[data-kind="number"] .stackBody {
+  height: 150px;
+}
+
+.stackCard[data-kind="table"] .stackBody,
+.stackCard[data-kind="bars"] .stackBody {
+  height: 380px;
+}
+
 .stackBody {
   display: flex;
   flex-direction: column;
-  height: 340px;
+  height: 300px;
 }

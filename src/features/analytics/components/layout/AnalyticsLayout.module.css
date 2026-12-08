@@ -115,6 +115,13 @@
   font-weight: 600;
 }
 
+.deckActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
 .status {
   display: inline-flex;
   align-items: center;
@@ -208,9 +215,36 @@
     flex-shrink: 0;
   }
 
-  .controls > :first-child {
+  .controls {
+    gap: 8px;
+  }
+
+  .controls > :first-child,
+  .range {
     flex: 1 1 100%;
     margin-right: 0;
+  }
+
+  .filters {
+    padding-bottom: 12px;
+  }
+
+  .deckActions :global(.mantine-ActionIcon-root),
+  .deckActions :global(.mantine-Button-root) {
+    min-width: 34px;
+    min-height: 34px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+
+  .deckActions :global(.mantine-Button-label),
+  .deckActions :global(.mantine-Button-section[data-position="right"]) {
+    display: none;
+  }
+
+  .deckActions :global(.mantine-Button-section) {
+    margin: 0;
   }
 
   .controls > :global(.mantine-Loader-root) {

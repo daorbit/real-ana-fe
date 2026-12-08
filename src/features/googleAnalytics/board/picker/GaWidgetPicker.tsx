@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { ActionIcon, Button, Modal } from "@mantine/core";
-import { ArrowLeft, Plus } from "lucide-react";
+import { Modal } from "@mantine/core";
 import { GA_CATALOG_BY_ID, reportKeyOf, type GaCatalogItem } from "@/features/googleAnalytics/board/gaWidgetCatalog";
 import { catalogItemOf, specFromCatalog, type GaWidgetSpec } from "@/features/googleAnalytics/board/gaWidgetSpec";
 import { GaPickerLibrary } from "@/features/googleAnalytics/board/picker/GaPickerLibrary";
@@ -11,6 +10,7 @@ type Props = {
   opened: boolean;
   initialWidget: string | null;
   added: string;
+  boardCount: number;
   onClose: () => void;
   onPreview: (dimension: string | null) => void;
   onAdd: (spec: GaWidgetSpec) => void;
@@ -21,7 +21,7 @@ function initialDraft(widgetId: string | null): GaWidgetSpec | null {
   return item ? specFromCatalog(item) : null;
 }
 
-export function GaWidgetPicker({ opened, initialWidget, added, onClose, onPreview, onAdd }: Props) {
+export function GaWidgetPicker({ opened, initialWidget, added, boardCount, onClose, onPreview, onAdd }: Props) {
   const [draft, setDraft] = useState<GaWidgetSpec | null>(null);
 
   useEffect(() => {
@@ -36,52 +36,26 @@ export function GaWidgetPicker({ opened, initialWidget, added, onClose, onPrevie
   const back = () => setDraft(null);
   const add = () => {
     if (!draft) return;
-    const item = catalogItemOf(draft);
-    onAdd({ ...draft, name: draft.name.trim() || (item?.name ?? "Widget") });
+    onAdd({ ...draft, name: draft.name.trim() || (draftItem?.name ?? "Widget") });
     onClose();
   };
-
-  const title = draft ? (
-    <span className={classes.titleRow}>
-      <ActionIcon variant="subtle" size="md" className={classes.back} aria-label="Back to widgets" onClick={back}>
-        <ArrowLeft size={18} />
-      </ActionIcon>
-      <span className={classes.titleText}>
-        <span className={classes.title}>Set up {catalogItemOf(draft)?.name}</span>
-        <span className={classes.step}>Step 2 of 2 · Choose what it shows and how</span>
-      </span>
-    </span>
-  ) : (
-    <span className={classes.titleText}>
-      <span className={classes.title}>Add a widget</span>
-      <span className={classes.step}>Step 1 of 2 · Pick what you want to see</span>
-    </span>
-  );
 
   return (
     <Modal
       opened={opened}
       onClose={onClose}
-      title={title}
-      size={1240}
+      withCloseButton={false}
+      size={1120}
       padding={0}
+      radius={12}
       centered
-      classNames={{ header: classes.modalHeader, title: classes.modalTitle, body: classes.modalBody }}
+      aria-label={draft ? `Set up ${draftItem?.name ?? "widget"}` : "Add a widget"}
+      classNames={{ content: classes.modal, body: classes.modalBody }}
     >
       {draft ? (
-        <>
-          <GaPickerSetup spec={draft} onChange={setDraft} />
-          <footer className={classes.footer}>
-            <Button variant="default" onClick={back}>
-              Back
-            </Button>
-            <Button leftSection={<Plus size={16} />} onClick={add}>
-              Add to board
-            </Button>
-          </footer>
-        </>
+        <GaPickerSetup spec={draft} onChange={setDraft} onBack={back} onClose={onClose} onAdd={add} />
       ) : (
-        <GaPickerLibrary added={added} onPick={pick} />
+        <GaPickerLibrary added={added} boardCount={boardCount} onPick={pick} onClose={onClose} />
       )}
     </Modal>
   );

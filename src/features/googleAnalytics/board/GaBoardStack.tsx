@@ -2,18 +2,19 @@ import { useEffect, useState } from "react";
 import { MonitorSmartphone } from "lucide-react";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { useGaBoard } from "@/features/googleAnalytics/board/GaBoardContext";
-import { hasSavedBoard, savedBoardSpecs } from "@/features/googleAnalytics/board/gaBoardStorage";
+import type { SerializedDockview } from "dockview-react";
+import { orderedBoardSpecs } from "@/features/googleAnalytics/board/gaBoardStorage";
 import { defaultBoardSpecs } from "@/features/googleAnalytics/board/gaDefaultBoard";
 import { reportDimensionsOf, widgetSubtitle } from "@/features/googleAnalytics/board/gaWidgetSpec";
 import { GaWidgetBody } from "@/features/googleAnalytics/board/GaWidgetBody";
 import { GaRefreshButton } from "@/features/googleAnalytics/board/GaRefreshButton";
 import classes from "@/features/googleAnalytics/board/gaBoard.module.css";
 
-export function GaBoardStack({ onDims }: { onDims: (dims: string) => void }) {
+type Props = { saved: SerializedDockview | null; onDims: (dims: string) => void };
+
+export function GaBoardStack({ saved, onDims }: Props) {
   const { source } = useGaBoard();
-  const [specs, setSpecs] = useState(() =>
-    hasSavedBoard(source.workspaceId) ? savedBoardSpecs(source.workspaceId) : defaultBoardSpecs(),
-  );
+  const [specs, setSpecs] = useState(() => (saved ? orderedBoardSpecs(saved) : defaultBoardSpecs()));
 
   useEffect(() => onDims(reportDimensionsOf(specs)), [specs, onDims]);
 

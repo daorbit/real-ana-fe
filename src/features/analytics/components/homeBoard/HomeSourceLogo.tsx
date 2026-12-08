@@ -16,11 +16,11 @@ export function HomeSourceLogo({ id }: { id: WidgetId }) {
 
   return (
     <Tooltip label={`From ${label}`} withArrow openDelay={300}>
-      <span className={classes.sourceLogo} aria-label={`From ${label}`}>
+      <span className={classes.sourceLogo} role="img" aria-label={`From ${label}`}>
         {logo ? (
-          <img src={logo} alt="" width={16} height={16} loading="lazy" decoding="async" />
+          <img src={logo} alt="" width={13} height={13} loading="lazy" decoding="async" />
         ) : (
-          <QuantalogMark size={16} />
+          <QuantalogMark size={13} />
         )}
       </span>
     </Tooltip>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Popover, UnstyledButton } from "@mantine/core";
 import { DatePicker } from "@mantine/dates";
+import { useMediaQuery } from "@mantine/hooks";
 import { CalendarDays, Check, ChevronDown } from "lucide-react";
 import dayjs from "dayjs";
 import {
@@ -17,6 +18,7 @@ type Draft = [string | null, string | null];
 
 export function GaDateRangePicker({ value, onChange }: { value: GaDateRange; onChange: (range: GaDateRange) => void }) {
   const [opened, setOpened] = useState(false);
+  const phone = useMediaQuery("(max-width: 48em)") ?? false;
   const [draft, setDraft] = useState<Draft>([value.start, value.end]);
 
   const open = () => {
@@ -67,10 +69,10 @@ export function GaDateRangePicker({ value, onChange }: { value: GaDateRange; onC
           <div className={classes.calendar}>
             <DatePicker
               type="range"
-              numberOfColumns={2}
+              numberOfColumns={phone ? 1 : 2}
               value={draft}
               onChange={setDraft}
-              defaultDate={dayjs(value.end).subtract(1, "month").format("YYYY-MM-DD")}
+              defaultDate={dayjs(value.end).subtract(phone ? 0 : 1, "month").format("YYYY-MM-DD")}
               maxDate={dayjs().format("YYYY-MM-DD")}
               minDate="2015-08-14"
               allowSingleDateInRange

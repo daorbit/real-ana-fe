@@ -1,11 +1,11 @@
 .boardWrap {
-  margin-top: var(--mantine-spacing-md);
+  margin-top: var(--mantine-spacing-xs);
 }
 
 .resizer {
   display: grid;
   place-items: center;
-  height: 16px;
+  height: 20px;
   cursor: ns-resize;
   touch-action: none;
 }
@@ -14,7 +14,7 @@
   width: 44px;
   height: 4px;
   border-radius: 2px;
-  background: var(--border-strong);
+  background: var(--border);
 }
 
 .resizer:hover .resizerGrip,
@@ -30,14 +30,6 @@
 .board {
   box-sizing: content-box;
   height: var(--dock-board-height, 460px);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.board:has(:global(.dv-watermark)) {
-  border-color: transparent;
   background: transparent;
 }
 
@@ -45,7 +37,7 @@
   color-scheme: inherit;
   --dv-group-view-background-color: var(--surface);
   --dv-tabs-and-actions-container-background-color: var(--surface);
-  --dv-tabs-and-actions-container-height: 60px;
+  --dv-tabs-and-actions-container-height: 58px;
   --dv-tabs-and-actions-container-font-size: 13px;
   --dv-activegroup-visiblepanel-tab-background-color: transparent;
   --dv-activegroup-hiddenpanel-tab-background-color: transparent;
@@ -56,7 +48,7 @@
   --dv-inactivegroup-visiblepanel-tab-color: var(--text);
   --dv-inactivegroup-hiddenpanel-tab-color: var(--muted);
   --dv-tab-divider-color: transparent;
-  --dv-separator-border: var(--border);
+  --dv-separator-border: transparent;
   --dv-paneview-header-border-color: var(--border);
   --dv-paneview-active-outline-color: var(--accent);
   --dv-drag-over-background-color: color-mix(in srgb, var(--accent) 12%, transparent);
@@ -65,9 +57,9 @@
   --dv-edge-dock-indicator-color: var(--accent);
   --dv-edge-drop-strip-size: 8px;
   --dv-sash-color: transparent;
-  --dv-active-sash-color: var(--accent);
+  --dv-active-sash-color: transparent;
   --dv-active-sash-transition-duration: 0.1s;
-  --dv-active-sash-transition-delay: 0.2s;
+  --dv-active-sash-transition-delay: 0.1s;
   --dv-icon-hover-background-color: var(--surface-2);
   --dv-scrollbar-background-color: var(--border);
   --dv-tabs-container-scrollbar-color: var(--border);
@@ -80,7 +72,7 @@
   --dv-tab-margin: 0;
   --dv-tab-border-radius: 8px;
   --dv-tab-close-icon-size: 10px;
-  --dv-border-radius: 8px;
+  --dv-border-radius: 10px;
   --dv-sash-border-radius: 4px;
   --dv-dropdown-border-radius: 8px;
   --dv-spacing-padding: 0px;
@@ -89,35 +81,53 @@
   background: transparent;
 }
 
+:global(.dockview-theme-quantalog.dv-dockview),
+:global(.dockview-theme-quantalog .dv-dockview),
+:global(.dockview-theme-quantalog .dv-split-view-container),
+:global(.dockview-theme-quantalog .dv-view) {
+  background-color: transparent;
+}
+
 :global(.dockview-theme-quantalog .dv-groupview),
 :global(.dockview-theme-quantalog .dv-groupview.dv-active-group),
 :global(.dockview-theme-quantalog .dv-groupview:focus-within) {
-  border: 0;
-  border-radius: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   outline: none;
+  background: var(--surface);
   overflow: hidden;
 }
 
 :global(.dockview-theme-quantalog .dv-split-view-container .dv-view:not(:first-child)::before) {
+  display: none;
+}
+
+:global(.dockview-theme-quantalog .dv-sash) {
+  display: grid;
+  place-items: center;
+}
+
+:global(.dockview-theme-quantalog .dv-sash::after) {
   content: "";
-  position: absolute;
-  z-index: 5;
-  background-color: var(--border-strong);
-  pointer-events: none;
+  border-radius: 2px;
+  background: transparent;
+  transition: background-color 0.12s ease;
 }
 
-:global(.dockview-theme-quantalog .dv-split-view-container.dv-horizontal > .dv-view-container > .dv-view:not(:first-child)::before) {
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 100%;
+:global(.dockview-theme-quantalog .dv-split-view-container.dv-horizontal > .dv-sash-container > .dv-sash::after) {
+  width: 3px;
+  height: 40px;
 }
 
-:global(.dockview-theme-quantalog .dv-split-view-container.dv-vertical > .dv-view-container > .dv-view:not(:first-child)::before) {
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
+:global(.dockview-theme-quantalog .dv-split-view-container.dv-vertical > .dv-sash-container > .dv-sash::after) {
+  width: 40px;
+  height: 3px;
+}
+
+:global(.dockview-theme-quantalog .dv-sash.dv-enabled:hover::after),
+:global(.dockview-theme-quantalog .dv-sash.dv-enabled:active::after) {
+  background: var(--accent);
 }
 
 :global(.dockview-theme-quantalog .dv-tabs-and-actions-container .dv-void-container) {
@@ -126,14 +136,20 @@
 
 :global(.dockview-theme-quantalog .dv-tabs-and-actions-container) {
   align-items: center;
-  padding: 0 12px 0 8px;
-  border-bottom: 1px solid var(--border);
+  padding: 0 10px 0 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  border-radius: 0;
 }
 
 :global(.dockview-theme-quantalog .dv-scrollable),
 :global(.dockview-theme-quantalog .dv-tabs-container) {
   height: 100%;
   align-items: center;
+}
+
+:global(.dockview-theme-quantalog .dv-tabs-container) {
+  overscroll-behavior: auto;
+  touch-action: pan-x pan-y;
 }
 
 :global(.dockview-theme-quantalog .dv-tab) {
@@ -143,6 +159,10 @@
   cursor: grab;
 }
 
+:global(.dockview-theme-quantalog .dv-tab:active) {
+  cursor: grabbing;
+}
+
 :global(.dockview-theme-quantalog .dv-tab > *) {
   display: flex;
   align-items: center;
@@ -150,8 +170,12 @@
   min-width: 0;
 }
 
+:global(.dockview-theme-quantalog .dv-tabs-and-actions-container .dv-tabs-container > .dv-tab.dv-active-tab::after) {
+  display: none;
+}
+
 :global(.dockview-theme-quantalog .dv-content-container) {
-  padding-top: 4px;
+  padding-top: 0;
 }
 
 :global(.dockview-theme-quantalog .dv-tab.dv-inactive-tab) {
@@ -162,8 +186,48 @@
   display: none;
 }
 
-:global(.dockview-theme-quantalog .dv-drop-target-anchor) {
+:global(.dockview-theme-quantalog .dv-drop-target-anchor),
+:global(.dockview-theme-quantalog .dv-drop-target-selection) {
+  border-radius: 10px;
+}
+
+:global(.dockview-theme-quantalog .dv-drop-target-anchor::after),
+:global(.dockview-theme-quantalog .dv-drop-target-selection::after) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 5px 10px;
   border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+:global(.dockview-theme-quantalog .dv-drop-target-left::after) {
+  content: "Place left";
+}
+
+:global(.dockview-theme-quantalog .dv-drop-target-right::after) {
+  content: "Place right";
+}
+
+:global(.dockview-theme-quantalog .dv-drop-target-top::after) {
+  content: "Place above";
+}
+
+:global(.dockview-theme-quantalog .dv-drop-target-bottom::after) {
+  content: "Place below";
+}
+
+:global(.dockview-theme-quantalog .dv-drop-target-small-horizontal::after),
+:global(.dockview-theme-quantalog .dv-drop-target-small-vertical::after),
+:global(.dockview-theme-quantalog .dv-drop-target-selection-line::after),
+:global(.dockview-theme-quantalog .dv-drop-target-anchor-line::after) {
+  content: none;
 }
 
 :global(.dockview-theme-quantalog .dv-watermark) {
@@ -176,4 +240,9 @@
   display: flex;
   align-items: center;
   height: 100%;
+}
+
+.board[data-locked] :global(.dv-tab),
+.board[data-locked] :global(.dv-void-container) {
+  cursor: default;
 }

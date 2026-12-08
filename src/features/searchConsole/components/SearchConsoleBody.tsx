@@ -112,21 +112,21 @@ export function SearchConsoleBody({
 
   return (
     <>
-      <SearchPageHeader
-        actions={
-          <PageFinder
-            workspaceId={workspaceId}
-            siteId={siteId}
-            propertyUrl={link.propertyUrl}
-            days={days}
-            type={type}
-            onOpen={openPage}
-          />
-        }
-      />
+      <SearchPageHeader />
 
       <div className={classes.page}>
         <SearchConsoleToolbar
+          finder={
+            <PageFinder
+              workspaceId={workspaceId}
+              siteId={siteId}
+              propertyUrl={link.propertyUrl}
+              days={days}
+              type={type}
+              onOpen={openPage}
+              className={classes.iconButton}
+            />
+          }
           workspaceId={workspaceId}
           siteId={siteId}
           days={days}

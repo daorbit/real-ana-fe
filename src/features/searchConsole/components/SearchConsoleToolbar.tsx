@@ -1,5 +1,6 @@
+import type { ReactNode } from "react";
 import { Menu, Tooltip, UnstyledButton } from "@mantine/core";
-import { ExternalLink, Globe, Link2Off, LogOut, MoreHorizontal, RotateCw } from "lucide-react";
+import { ExternalLink, Link2Off, LogOut, MoreHorizontal, RotateCw } from "lucide-react";
 import { useRefreshSearchPerformanceMutation } from "@/app/store";
 import { errMessage, notify } from "@/shared/lib/notify";
 import { timeAgo } from "@/shared/lib";
@@ -20,7 +21,9 @@ export function SearchConsoleToolbar({
   link,
   busy,
   fetchedAt,
+  finder,
 }: {
+  finder?: ReactNode;
   workspaceId: string;
   siteId: string;
   days: number;
@@ -53,9 +56,7 @@ export function SearchConsoleToolbar({
   return (
     <div className={classes.toolbar}>
       <div className={classes.headerText}>
-        <span className={classes.brandMark} aria-hidden>
-          <Globe size={16} />
-        </span>
+        <img src="/brands/google-search-console.svg" alt="" width={26} height={26} className={classes.brandMark} />
         <div className={classes.propertyText}>
           <span className={classes.propertyName}>{propertyLabel(link.propertyUrl)}</span>
           <span className={classes.meta}>{meta.join(" · ")}</span>
@@ -65,8 +66,9 @@ export function SearchConsoleToolbar({
       <div className={classes.headerActions}>
         <div className={classes.filters}>
           <SearchTypeMenu type={type} onChange={onTypeChange} disabled={refreshing} />
-          <SearchRangeSelect days={days} onChange={onDaysChange} disabled={refreshing} />
+          <SearchRangeSelect days={days} onChange={onDaysChange} disabled={refreshing} className={classes.rangeSeg} />
         </div>
+        {finder}
         <Tooltip label="Fetch the latest from Google" withArrow>
           <UnstyledButton
             className={classes.iconButton}

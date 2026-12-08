@@ -1,7 +1,6 @@
 import "dockview-react/dist/styles/dockview.css";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DockviewReact, type DockviewApi, type DockviewReadyEvent } from "dockview-react";
-import { useGaBoard } from "@/features/googleAnalytics/board/GaBoardContext";
+import { DockviewReact, type DockviewApi, type DockviewReadyEvent, type SerializedDockview } from "dockview-react";
 import {
   EMPTY_HEIGHT,
   GA_PANEL,
@@ -14,8 +13,9 @@ import {
   newRowHeight,
   reportDimensions,
 } from "@/features/googleAnalytics/board/gaDock";
-import { restoreBoard, saveBoard, savedBoardHeight } from "@/features/googleAnalytics/board/gaBoardStorage";
+import { restoreBoard, savedBoardHeight } from "@/features/googleAnalytics/board/gaBoardStorage";
 import { buildDefaultBoard } from "@/features/googleAnalytics/board/gaDefaultBoard";
+import { blockStackingDrops } from "@/features/googleAnalytics/board/gaDropRules";
 import { QUANTALOG_DOCK_THEME } from "@/shared/dock/dockTheme";
 import { setBoardHeight } from "@/shared/dock/boardSize";
 import { useBoardResize } from "@/shared/dock/useBoardResize";
@@ -27,9 +27,12 @@ import classes from "@/shared/dock/dock.module.css";
 
 const COMPONENTS = { [GA_PANEL]: GaPanel };
 const TABS = { [GA_TAB]: GaPanelTab };
-const SAVE_DELAY_MS = 400;
+const SAVE_DELAY_MS = 800;
 
 type Props = {
+  saved: SerializedDockview | null;
+  locked: boolean;
+  onSave: (api: DockviewApi) => void;
   onApi: (api: DockviewApi | null) => void;
   onDims: (dims: string) => void;
   onWidgets: (widgets: string) => void;
@@ -38,29 +41,31 @@ type Props = {
 
 type Ready = { api: DockviewApi; restored: boolean };
 
-export function GaBoard({ onApi, onDims, onWidgets, onCount }: Props) {
-  const { source } = useGaBoard();
-  const workspaceId = source.workspaceId;
+export function GaBoard({ saved, locked, onSave, onApi, onDims, onWidgets, onCount }: Props) {
   const boardRef = useRef<HTMLDivElement>(null);
+  const initial = useRef(saved);
+  const saveRef = useRef(onSave);
   const [ready, setReady] = useState<Ready | null>(null);
   const [count, setCount] = useState(0);
   const api = ready?.api ?? null;
 
-  const save = useCallback(() => {
-    if (api) saveBoard(workspaceId, api);
-  }, [api, workspaceId]);
-  const startResize = useBoardResize(boardRef, api, save);
+  useEffect(() => {
+    saveRef.current = onSave;
+  }, [onSave]);
 
-  const onReady = useCallback(
-    ({ api: dock }: DockviewReadyEvent) => {
-      const height = savedBoardHeight(workspaceId);
-      if (height) setBoardHeight(boardRef.current, dock, height);
-      const restored = restoreBoard(workspaceId, dock);
-      if (restored === "none") buildDefaultBoard(dock);
-      setReady({ api: dock, restored: restored === "restored" && Boolean(height) });
-    },
-    [workspaceId],
-  );
+  const saveNow = useCallback(() => {
+    if (api) saveRef.current(api);
+  }, [api]);
+  const startResize = useBoardResize(boardRef, api, saveNow);
+
+  const onReady = useCallback(({ api: dock }: DockviewReadyEvent) => {
+    const layout = initial.current;
+    const height = savedBoardHeight(layout);
+    if (height) setBoardHeight(boardRef.current, dock, height);
+    const restored = restoreBoard(dock, layout);
+    if (restored === "none") buildDefaultBoard(dock);
+    setReady({ api: dock, restored: restored === "restored" && Boolean(height) });
+  }, []);
 
   useEffect(() => {
     if (!ready) return;
@@ -107,10 +112,11 @@ export function GaBoard({ onApi, onDims, onWidgets, onCount }: Props) {
     const subs = [
       dock.onDidAddPanel(changed),
       dock.onDidRemovePanel(changed),
+      blockStackingDrops(dock),
       dock.onDidLayoutChange(() => {
         sync();
         clearTimeout(timer);
-        timer = setTimeout(() => saveBoard(workspaceId, dock), SAVE_DELAY_MS);
+        timer = setTimeout(() => saveRef.current(dock), SAVE_DELAY_MS);
       }),
     ];
     onApi(dock);
@@ -120,11 +126,11 @@ export function GaBoard({ onApi, onDims, onWidgets, onCount }: Props) {
       subs.forEach((sub) => sub.dispose());
       onApi(null);
     };
-  }, [ready, workspaceId, onApi, onDims, onWidgets, onCount]);
+  }, [ready, onApi, onDims, onWidgets, onCount]);
 
   return (
     <div className={classes.boardWrap}>
-      <div ref={boardRef} className={classes.board}>
+      <div ref={boardRef} className={classes.board} data-locked={locked || undefined}>
         <DockviewReact
           theme={QUANTALOG_DOCK_THEME}
           components={COMPONENTS}
@@ -134,10 +140,12 @@ export function GaBoard({ onApi, onDims, onWidgets, onCount }: Props) {
           watermarkComponent={GaBoardEmpty}
           singleTabMode="fullwidth"
           disableFloatingGroups
+          locked={locked}
+          disableDnd={locked}
           onReady={onReady}
         />
       </div>
-      {api && count > 0 && (
+      {api && count > 0 && !locked && (
         <div
           className={classes.resizer}
           role="separator"

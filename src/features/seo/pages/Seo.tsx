@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
-  Badge, Box, Button, Card, Modal, Group,
+  Badge, Box, Card, Modal, Group,
   Table, Text, ThemeIcon, Tooltip, ActionIcon, ScrollArea, Skeleton,
   Pagination,
 } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import {
-  RefreshCw, History, Trash2, Trophy,
-  TrendingUp, TrendingDown, Minus, Printer,
+  History, Trash2, Trophy,
+  TrendingUp, TrendingDown, Minus,
 } from "lucide-react";
+import { SeoReportActions } from "@/features/seo/components/layout/SeoReportActions";
 import { useTranslation } from "react-i18next";
 import { AppShell } from "@/app/AppShell";
 import { AuditCrawlView } from "@/features/seo/components/audit/AuditCrawlView";
@@ -268,6 +270,7 @@ function Block({ id, children }: { id: SeoSubId; children: ReactNode }) {
 export default function Seo() {
   useTitle("SEO");
   const { t } = useTranslation();
+  const phone = useMediaQuery("(max-width: 48em)") ?? false;
   const { active } = useWorkspace();
   const { canEdit } = usePermissions();
   const { refreshUser } = useAuth();
@@ -576,6 +579,16 @@ export default function Seo() {
         onBackToLatest={() => setViewingId(null)}
       />
     ) : null;
+  const reportActions = (compact: boolean) =>
+    report ? (
+      <SeoReportActions
+        compact={compact}
+        printHref={`/app/seo/${siteId}/report/${report._id}/print`}
+        onHistory={history.length > 0 ? () => setHistoryOpen(true) : undefined}
+        onRerun={canEdit ? () => void run(true) : undefined}
+        rerunning={analyzing}
+      />
+    ) : null;
   const inspectBar = (hero: boolean) => (
     <SeoInspectBar
       hero={hero}
@@ -592,7 +605,14 @@ export default function Seo() {
       onRun={() => run(false)}
       analyzing={analyzing}
       pages={seoPages.pages}
-      footer={hero ? undefined : reportMeta ?? <Skeleton height={10} width={200} radius="sm" />}
+      footer={
+        hero ? undefined : (
+          <>
+            {reportMeta ?? <Skeleton height={10} width={200} radius="sm" />}
+            {phone && reportActions(true)}
+          </>
+        )
+      }
     />
   );
 
@@ -610,36 +630,7 @@ export default function Seo() {
         title={pageTitle}
         description={pageDescription}
         docsPath={DOCS_SLUGS.seo}
-        actions={
-          report && (
-            <Group gap="sm">
-              {history.length > 0 && (
-                <Button variant="default" leftSection={<History size={15} />} onClick={() => setHistoryOpen(true)}>
-                  Audit history
-                </Button>
-              )}
-              <Button
-                variant="default"
-                leftSection={<Printer size={15} />}
-                component="a"
-                href={`/app/seo/${siteId}/report/${report._id}/print`}
-                target="_blank"
-              >
-                Export report
-              </Button>
-              {canEdit && (
-                <Button
-                  variant="default"
-                  leftSection={<RefreshCw size={15} />}
-                  disabled={analyzing}
-                  onClick={() => run(true)}
-                >
-                  Re-run audit
-                </Button>
-              )}
-            </Group>
-          )
-        }
+        actions={phone ? undefined : reportActions(false)}
       />
 
       {showStart ? (

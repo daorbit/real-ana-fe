@@ -39,7 +39,7 @@ export function MobileTabBar({
           data-visible={activeIndex >= 0 || undefined}
           aria-hidden
         />
-        {TABS.map(({ to, labelKey, label, icon: Icon, exact }) => {
+        {TABS.map(({ to, labelKey, label, icon: Icon, image, exact }) => {
           const active = !moreOpen && onTab(to, exact);
           return (
             <Link
@@ -58,7 +58,11 @@ export function MobileTabBar({
               }}
             >
               <span className="m-tab__pill">
-                <Icon size={24} />
+                {image ? (
+                  <img src={image} width={22} height={22} alt="" className="m-tab__logo" />
+                ) : (
+                  Icon && <Icon size={24} />
+                )}
               </span>
               <span className="m-tab__label">{t(labelKey, label)}</span>
             </Link>

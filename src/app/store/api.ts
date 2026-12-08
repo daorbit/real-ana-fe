@@ -49,7 +49,7 @@ import type {
   GoogleReviewsStatus, GoogleReviewLocation, GoogleAvailableLocations,
   GoogleReviewsList, GoogleSyncResult, GooglePlaceResult,
   SearchConsoleStatus, SearchConsoleProperties, SearchPerformance,
-  GoogleAnalyticsStatus, GoogleAnalyticsOverview, GoogleAnalyticsRealtime, GoogleAnalyticsReports,
+  GoogleAnalyticsStatus, GoogleAnalyticsBoard, GoogleAnalyticsOverview, GoogleAnalyticsRealtime, GoogleAnalyticsReports,
   SearchBreakdown, SearchBreakdownDimension, SearchSitemaps, SearchInspection,
   SearchType, SearchBreakdownSort, SearchInsights, SearchDrilldown, SearchHourly,
   SearchFilter, SearchVitalsDevice, SearchWebVitals, SearchPageVitals, SearchIndexing, SearchIndexCheckRun,
@@ -2993,6 +2993,30 @@ export const api = createApi({
       invalidatesTags: ["GoogleAnalytics", "GoogleAnalyticsReport"],
     }),
 
+    getGoogleAnalyticsBoard: build.query<GoogleAnalyticsBoard, string>({
+      query: (workspaceId) => `/api/workspaces/${workspaceId}/google-analytics/board`,
+      keepUnusedDataFor: 1800,
+    }),
+
+    saveGoogleAnalyticsBoard: build.mutation<
+      GoogleAnalyticsBoard,
+      { workspaceId: string; layout: Record<string, unknown> | null }
+    >({
+      query: ({ workspaceId, layout }) => ({
+        url: `/api/workspaces/${workspaceId}/google-analytics/board`,
+        method: "PUT",
+        body: { layout },
+      }),
+      async onQueryStarted({ workspaceId }, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled;
+          dispatch(api.util.upsertQueryData("getGoogleAnalyticsBoard", workspaceId, data));
+        } catch {
+          return;
+        }
+      },
+    }),
+
     getGoogleAnalyticsOverview: build.query<
       GoogleAnalyticsOverview,
       { workspaceId: string; days: number; start?: string; end?: string; refresh?: boolean }
@@ -3358,6 +3382,8 @@ export const {
   useSetGoogleAnalyticsPropertyMutation,
   useDisconnectGoogleAnalyticsMutation,
   useGetGoogleAnalyticsOverviewQuery,
+  useGetGoogleAnalyticsBoardQuery,
+  useSaveGoogleAnalyticsBoardMutation,
   useGetGoogleAnalyticsRealtimeQuery,
   useGetGoogleAnalyticsReportsQuery,
   useGetSearchConsoleStatusQuery,

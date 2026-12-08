@@ -3,7 +3,6 @@ import type { WidgetId } from "@/features/analytics/widgetCatalog";
 import { useHomeBoard } from "@/features/analytics/components/homeBoard/HomeBoardContext";
 import { HomeWidgetHead } from "@/features/analytics/components/homeBoard/HomeWidgetHead";
 import { HomeWidgetRefresh } from "@/features/analytics/components/homeBoard/HomeWidgetRefresh";
-import { HomeSourceLogo } from "@/features/analytics/components/homeBoard/HomeSourceLogo";
 import classes from "@/features/analytics/components/homeBoard/homeBoard.module.css";
 
 export function HomeCard({ id }: { id: WidgetId }) {
@@ -15,7 +14,6 @@ export function HomeCard({ id }: { id: WidgetId }) {
         <HomeWidgetHead id={id} />
         <div className={classes.actions}>
           {actions?.(id)}
-          <HomeSourceLogo id={id} />
           <HomeWidgetRefresh id={id} />
         </div>
       </header>
