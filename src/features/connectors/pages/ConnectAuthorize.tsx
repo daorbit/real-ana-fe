@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button, Loader, Title, Text } from "@mantine/core";
@@ -8,8 +8,9 @@ import { AuthBrand } from "@/features/auth/components/AuthBrand";
 import { useAuthorizationRequest } from "@/features/connectors/hooks/useAuthorizationRequest";
 import { PermissionList } from "@/features/connectors/components/PermissionList";
 import { WorkspaceSelect } from "@/features/connectors/components/WorkspaceSelect";
+import { workspaceOptions } from "@/features/connectors/lib/workspaceOptions";
 import { accessSummary } from "@/features/connectors/lib/scopeAccess";
-import { assistantForHost } from "@/features/integrations/lib/aiAssistants";
+import { assistantForApp } from "@/features/integrations/lib/aiAssistants";
 import { rememberReturnPath } from "@/shared/lib/session";
 import { useTitle } from "@/shared/lib/useTitle";
 import classes from "./ConnectAuthorize.module.css";
@@ -58,8 +59,8 @@ function Problem({ title, body }: { title: string; body: string }) {
   );
 }
 
-function ClientMark({ host }: { host: string }) {
-  const assistant = assistantForHost(host);
+function ClientMark({ host, name }: { host: string; name: string }) {
+  const assistant = assistantForApp({ assistant: null, clientHost: host, clientName: name });
   return (
     <span className={classes.mark}>
       {assistant ? <img src={assistant.logo} alt="" className={classes.markImage} /> : <Bot size={26} />}
@@ -77,14 +78,15 @@ export default function ConnectAuthorize() {
 
   const { request, loadError, loading, deciding, decide } = useAuthorizationRequest(requestId, signedIn);
   const [workspaceId, setWorkspaceId] = useState<string | null>(null);
+  const options = useMemo(() => (request ? workspaceOptions(request) : []), [request]);
 
   useEffect(() => {
     if (signedIn) setPending(null);
   }, [signedIn]);
 
   useEffect(() => {
-    if (request?.workspaces.length && !workspaceId) setWorkspaceId(request.workspaces[0].id);
-  }, [request, workspaceId]);
+    if (options.length && !workspaceId) setWorkspaceId(options[0].id);
+  }, [options, workspaceId]);
 
   useEffect(() => {
     if (authLoading || user) return;
@@ -135,7 +137,7 @@ export default function ConnectAuthorize() {
   return (
     <Shell>
       <div className={classes.marks} aria-hidden>
-        <ClientMark host={request.client.redirectHost} />
+        <ClientMark host={request.client.redirectHost} name={request.client.name} />
         <span className={classes.dots}>
           <i />
           <i />
@@ -152,7 +154,7 @@ export default function ConnectAuthorize() {
       <section className={classes.section}>
         <p className={classes.label}>Workspace</p>
         <WorkspaceSelect
-          workspaces={request.workspaces}
+          workspaces={options}
           value={workspaceId}
           disabled={busy}
           onChange={setWorkspaceId}

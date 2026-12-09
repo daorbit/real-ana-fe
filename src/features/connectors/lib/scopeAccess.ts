@@ -6,8 +6,8 @@ export function grantsWrites(scopes: ConnectorScope[]): boolean {
 
 export function accessSummary(scopes: ConnectorScope[]): string {
   return grantsWrites(scopes)
-    ? "Access to one workspace. It can add and edit tasks and notes, and can't delete anything."
-    : "Read-only access to one workspace.";
+    ? "Access to the workspaces you choose. It can add and edit tasks and notes, and can't delete anything."
+    : "Read-only access to the workspaces you choose.";
 }
 
 export function accessAssurance(scopes: ConnectorScope[]): string {

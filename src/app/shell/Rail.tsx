@@ -12,6 +12,7 @@ import { NavGroups } from "./NavGroups";
 import { RailWorkspaceHeader } from "./RailWorkspaceHeader";
 import { AccountMenu } from "./AccountMenu";
 import { DemoCard, OrbitCard } from "./RailCards";
+import { AiToolsCard } from "./AiToolsCard";
 import { useNavGroups } from "./useNavGroups";
 import { LogoutDialog } from "./LogoutDialog";
 import { MobileMoreSheet } from "./mobile/MobileMoreSheet";
@@ -73,7 +74,7 @@ export function Rail({
   );
 
   if (mobile) {
-    const cards = isDemo ? <DemoCard collapsed={false} onExit={logout} /> : undefined;
+    const cards = isDemo ? <DemoCard collapsed={false} onExit={logout} /> : <AiToolsCard collapsed={false} />;
 
     return (
       <MantineShell.Navbar p={0}>
@@ -124,6 +125,7 @@ export function Rail({
         {isDemo && <DemoCard collapsed={collapsed} onExit={logout} />}
 
         <div className={classes.foot} data-collapsed={collapsed || undefined}>
+          {!isDemo && <AiToolsCard collapsed={collapsed} />}
           <OrbitCard collapsed={collapsed} />
           <div className={classes.accountRow}>
             <AccountMenu

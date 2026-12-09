@@ -20,6 +20,7 @@ import {
 import { useSearchConsoleConnection } from "../../hooks/useSearchConsoleConnection";
 import { useGoogleAnalyticsConnection } from "../../hooks/useGoogleAnalyticsConnection";
 import { useAiAssistants } from "../../hooks/useAiAssistants";
+import { AI_ASSISTANTS } from "../../lib/aiAssistants";
 import { AiAssistantsConnection } from "../assistants/AiAssistantsConnection";
 import { FormsIntegrations } from "../FormsIntegrations";
 import { SearchConsoleConnection } from "../SearchConsoleConnection";
@@ -52,7 +53,7 @@ export function ConnectionsBoard() {
   const searchConsole = useSearchConsoleConnection(searchWorkspaceId);
   const googleAnalytics = useGoogleAnalyticsConnection(searchWorkspaceId);
   const integrations = useFormsIntegrations(lockedReason ? null : workspaceId);
-  const assistants = useAiAssistants(workspaceId, !isDemo);
+  const assistants = useAiAssistants(workspaceId, !isDemo, AI_ASSISTANTS);
 
   const formEntries = useMemo<Searchable[]>(
     () =>

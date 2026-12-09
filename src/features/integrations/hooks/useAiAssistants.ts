@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useConnectedApps } from "@/features/connectors/hooks/useConnectedApps";
 import type { ConnectedApp } from "@/features/connectors/lib/connectorApi";
 import { confirmDelete } from "@/shared/lib/notify";
-import { AI_ASSISTANTS, assistantForApp, workspaceMcpUrl, type AssistantInfo } from "../lib/aiAssistants";
+import { assistantForApp, assistantMcpUrl, type AssistantInfo } from "../lib/aiAssistants";
 import { CATEGORY_TITLE } from "../lib/catalog";
 import { tileState, type Searchable } from "../lib/filter";
 import type { IntegrationTile } from "../types";
@@ -44,25 +44,25 @@ function toTile(info: AssistantInfo, connections: ConnectedApp[], elsewhere: Con
   };
 }
 
-export function useAiAssistants(workspaceId: string | null, enabled: boolean) {
+export function useAiAssistants(workspaceId: string | null, enabled: boolean, tools: AssistantInfo[]) {
   const connected = useConnectedApps(enabled && Boolean(workspaceId));
 
   const items = useMemo<AssistantItem[]>(() => {
-    return AI_ASSISTANTS.map((info) => {
+    return tools.map((info) => {
       const mine = connected.apps.filter((app) => assistantForApp(app)?.id === info.id);
-      const connections = mine.filter((app) => app.workspaceId === workspaceId);
-      const elsewhere = mine.filter((app) => app.workspaceId !== workspaceId);
+      const connections = mine.filter((app) => app.workspaceId === null || app.workspaceId === workspaceId);
+      const elsewhere = mine.filter((app) => app.workspaceId !== null && app.workspaceId !== workspaceId);
       const tile = toTile(info, connections, elsewhere);
       return {
         info,
         tile,
         connections,
         elsewhere,
-        mcpUrl: workspaceMcpUrl(connected.mcpUrl, workspaceId, info.id),
+        mcpUrl: assistantMcpUrl(connected.mcpUrl, info.id),
         entry: { name: tile.name, description: tile.description, group: CATEGORY_TITLE.ai, state: tileState(tile) },
       };
     });
-  }, [connected.apps, connected.mcpUrl, workspaceId]);
+  }, [connected.apps, connected.mcpUrl, workspaceId, tools]);
 
   const disconnect = (app: ConnectedApp) => {
     confirmDelete({

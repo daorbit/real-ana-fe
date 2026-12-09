@@ -1,9 +1,10 @@
 import { Menu } from "@mantine/core";
 import { Check, ChevronsUpDown } from "lucide-react";
-import type { AuthorizationRequest } from "@/features/connectors/lib/connectorApi";
 import classes from "./WorkspaceSelect.module.css";
 
-type Workspace = AuthorizationRequest["workspaces"][number];
+export type WorkspaceOption = { id: string; name: string; role: string };
+
+type Workspace = WorkspaceOption;
 
 interface Props {
   workspaces: Workspace[];
