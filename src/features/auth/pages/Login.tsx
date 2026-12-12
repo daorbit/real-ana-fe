@@ -17,8 +17,6 @@ import TurnstileWidget, { turnstileConfigured } from "@/features/auth/components
 import { TotpPrompt } from "@/features/auth/components/TotpPrompt";
 import { LegalConsent } from "@/features/auth/components/LegalConsent";
 import { AccountLockedDialog } from "@/features/auth/components/AccountLockedDialog";
-import { PasskeyFieldButton } from "@/features/auth/components/PasskeyFieldButton";
-import { usePasskeySignIn } from "@/features/auth/passkeys/usePasskeySignIn";
 import { useAuthToast } from "@/features/auth/useAuthToast";
 import { notify } from "@/shared/lib/notify";
 import { consumeReturnPath } from "@/shared/lib/session";
@@ -53,14 +51,6 @@ export default function Login() {
   // After any successful sign-in, prefer the page a session-expiry bounced the
   // user off; fall back to the dashboard.
   const goAfterLogin = () => nav(consumeReturnPath() ?? "/app");
-
-  const passkey = usePasskeySignIn({
-    onSuccess: () => {
-      notify.success("Welcome back!", "Logged in");
-      goAfterLogin();
-    },
-    onError: showMessage,
-  });
 
   const enterDemo = async () => {
     setDemoBusy(true);
@@ -252,10 +242,8 @@ export default function Login() {
                 type="email"
                 placeholder="you@company.com"
                 size="md"
-                autoComplete="username webauthn"
+                autoComplete="email"
                 value={email}
-                rightSection={passkey.supported ? <PasskeyFieldButton busy={passkey.busy} onClick={() => void passkey.signIn()} /> : undefined}
-                rightSectionWidth={44}
                 error={show("email")}
                 onChange={(e) => setEmail(e.currentTarget.value)}
                 onBlur={blur("email")}

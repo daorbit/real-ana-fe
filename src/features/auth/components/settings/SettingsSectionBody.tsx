@@ -8,7 +8,6 @@ import { SecurityOverview } from "./SecurityOverview";
 import { PasswordPanel } from "./PasswordPanel";
 import { TwoFactorPanel } from "./TwoFactorPanel";
 import { ScreenLockPanel } from "./ScreenLockPanel";
-import { FaceUnlockPanel } from "./FaceUnlockPanel";
 import { SessionsPanel } from "./SessionsPanel";
 import { SecurityGroup } from "./SecurityGroup";
 import { AccountActivityPanel } from "./AccountActivityPanel";
@@ -42,7 +41,6 @@ export function SettingsSectionBody({ id, form }: { id: SettingsSectionId; form:
                 <PasswordPanel />
                 <TwoFactorPanel />
                 <ScreenLockPanel />
-                <FaceUnlockPanel />
               </SecurityGroup>
               <SessionsPanel />
             </Box>

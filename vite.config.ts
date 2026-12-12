@@ -26,9 +26,6 @@ export default defineConfig({
   },
 
   envPrefix: ['VITE_', 'CLOUDFLARE_SITE_KEY'],
-  optimizeDeps: {
-    include: ['@simplewebauthn/browser'],
-  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
