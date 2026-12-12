@@ -16,6 +16,8 @@ export const OVERVIEW_ROWS: BrickRow[] = [
 
 export const INSIGHTS_ROWS: BrickRow[] = [HEADLINE, { height: 170 }, { height: 420, split: "lead" }];
 
+export const KEYWORDS_ROWS: BrickRow[] = [{ height: 44 }, ...brickRows(5, TABLE_ROW), { height: 220 }];
+
 export const BREAKDOWN_ROWS: BrickRow[] = [{ height: 40 }, ...brickRows(8, TABLE_ROW)];
 
 export const DEVICES_ROWS: BrickRow[] = [{ height: 400, split: "trail" }];
@@ -39,6 +41,7 @@ const CONSOLE_HEAD: BrickRow[] = [{ height: 48 }, { height: 40 }];
 const TAB_ROWS: Record<SearchConsoleTabId, BrickRow[]> = {
   overview: OVERVIEW_ROWS,
   insights: INSIGHTS_ROWS,
+  keywords: KEYWORDS_ROWS,
   queries: BREAKDOWN_ROWS,
   pages: BREAKDOWN_ROWS,
   countries: BREAKDOWN_ROWS,
