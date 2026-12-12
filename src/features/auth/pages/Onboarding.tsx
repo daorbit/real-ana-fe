@@ -8,17 +8,18 @@ import { BillingStep } from "@/features/auth/components/onboarding/BillingStep";
 import { Stepper, SetupRail } from "@/features/auth/components/onboarding/Stepper";
 import { ReferralStepBody, ReferralStepFooter } from "@/features/auth/components/onboarding/ReferralStep";
 import { WorkspaceStepBody, WorkspaceStepFooter } from "@/features/auth/components/onboarding/WorkspaceStep";
+import { UseCaseStepBody, UseCaseStepFooter } from "@/features/auth/components/onboarding/UseCaseStep";
 import { SiteStepBody, SiteStepFooter } from "@/features/auth/components/onboarding/SiteStep";
 import { FrameworkStepBody, FrameworkStepFooter } from "@/features/auth/components/onboarding/FrameworkStep";
 import { ReadyStepBody, ReadyStepFooter } from "@/features/auth/components/onboarding/ReadyStep";
-import { useCreateWorkspaceMutation, useCreateSiteMutation, useGenerateOnboardingCopyMutation } from "@/app/store";
+import { useCreateWorkspaceMutation, useCreateSiteMutation, useGenerateOnboardingCopyMutation, useUpdateWorkspaceSetupMutation } from "@/app/store";
 import { useWorkspace } from "@/features/workspace/context";
 import { getFramework } from "@/features/workspace/frameworks";
 import type { FrameworkId } from "@/features/workspace/frameworks";
 import * as v from "@/shared/lib/validate";
 import { notifyError } from "@/shared/lib/notify";
 import { useAuth } from "@/features/auth/context";
-import type { ReferralSource, Site } from "@/shared/types";
+import type { ReferralSource, Site, UseCaseId } from "@/shared/types";
 import { WELCOME_PENDING_KEY } from "@/shared/ui/welcomePending";
 import s from "@/features/auth/components/onboarding/Onboarding.module.css";
 import { useTitle } from "@/shared/lib/useTitle";
@@ -36,6 +37,12 @@ const STEPS = [
     hint: "Where your work lives",
     title: "Name your workspace",
     lede: "A workspace holds your sites, forms and reports together — usually your company, or one client.",
+  },
+  {
+    label: "Use cases",
+    hint: "What it's for",
+    title: "What do you want Quantalog for?",
+    lede: "We'll put those pages first and give you a short checklist to get going.",
   },
   {
     label: "Your site",
@@ -74,16 +81,17 @@ const STEPS = [
 ];
 
 const WORKSPACE_STEP = 1;
-const SITE_STEP = 2;
-const FRAMEWORK_STEP = 3;
-const INSTALL_STEP = 4;
-const REFERRAL_STEP = 5;
-const BILLING_STEP = 6;
+const USE_CASE_STEP = 2;
+const SITE_STEP = 3;
+const FRAMEWORK_STEP = 4;
+const INSTALL_STEP = 5;
+const REFERRAL_STEP = 6;
+const BILLING_STEP = 7;
 
 const FIRST_SKIPPABLE_STEP = 1;
 
 const SLUGS = [
-  "details", "workspace", "site", "framework", "install", "referral", "billing",
+  "details", "workspace", "use-case", "site", "framework", "install", "referral", "billing",
 ];
 
 
@@ -188,6 +196,8 @@ export default function Onboarding() {
   const [createWorkspace, { isLoading: creatingWs }] = useCreateWorkspaceMutation();
   const [createSite, { isLoading: creatingSite }] = useCreateSiteMutation();
   const [generateOnboardingCopy] = useGenerateOnboardingCopyMutation();
+  const [updateSetup, { isLoading: savingUseCases }] = useUpdateWorkspaceSetupMutation();
+  const [useCases, setUseCases] = useState<UseCaseId[]>([]);
 
   const [referralSources, setReferralSources] = useState<ReferralSource[]>([]);
 
@@ -261,7 +271,7 @@ export default function Onboarding() {
       // Not worth blocking setup over — the account still gets everything
       // else it needs regardless of whether this saved.
     }
-    setStep(BILLING_STEP);
+    done();
   };
 
   const submitWorkspace = async () => {
@@ -276,10 +286,22 @@ export default function Onboarding() {
       const ws = await createWorkspace({ name: wsName.trim() }).unwrap();
       setWsId(ws._id);
       setActive(ws._id);
-      setStep(SITE_STEP);
+      setStep(USE_CASE_STEP);
     } catch (e) {
       notifyError(e, "Could not create the workspace.");
     }
+  };
+
+  const submitUseCases = async () => {
+    if (wsId && useCases.length) {
+      try {
+        await updateSetup({ workspaceId: wsId, useCases }).unwrap();
+      } catch (e) {
+        notifyError(e, "Could not save your use cases.");
+        return;
+      }
+    }
+    setStep(SITE_STEP);
   };
 
   const submitSiteDetails = () => {
@@ -333,7 +355,8 @@ export default function Onboarding() {
 
   const PREV: Record<number, number | undefined> = {
     [WORKSPACE_STEP]: workspaceOnly ? undefined : 0,
-    [SITE_STEP]: WORKSPACE_STEP,
+    [USE_CASE_STEP]: WORKSPACE_STEP,
+    [SITE_STEP]: USE_CASE_STEP,
     [FRAMEWORK_STEP]: SITE_STEP,
     [INSTALL_STEP]: FRAMEWORK_STEP,
     [REFERRAL_STEP]: INSTALL_STEP,
@@ -344,7 +367,7 @@ export default function Onboarding() {
 
   const displaySteps = workspaceOnly
     ? STEPS.filter((_, i) => i !== 0 && i !== REFERRAL_STEP)
-    : STEPS;
+    : STEPS.filter((_, i) => i !== BILLING_STEP);
   const displayStep = workspaceOnly
     ? STEPS.slice(0, step).filter((_, i) => i !== 0 && i !== REFERRAL_STEP).length
     : step;
@@ -397,8 +420,15 @@ export default function Onboarding() {
         onBack={workspaceOnly ? undefined : () => setStep(0)}
         onSubmit={submitWorkspace}
       />
+    ) : step === USE_CASE_STEP ? (
+      <UseCaseStepFooter
+        loading={savingUseCases}
+        selectedCount={useCases.length}
+        onBack={() => setStep(WORKSPACE_STEP)}
+        onSubmit={() => void submitUseCases()}
+      />
     ) : step === SITE_STEP ? (
-      <SiteStepFooter onBack={() => setStep(WORKSPACE_STEP)} onSubmit={submitSiteDetails} />
+      <SiteStepFooter onBack={() => setStep(USE_CASE_STEP)} onSubmit={submitSiteDetails} />
     ) : step === FRAMEWORK_STEP ? (
       <FrameworkStepFooter loading={creatingSite} onBack={() => setStep(SITE_STEP)} onSubmit={submitFramework} />
     ) : step === INSTALL_STEP && site ? (
@@ -454,6 +484,8 @@ export default function Onboarding() {
                 onSubmit={submitWorkspace}
               />
             )}
+
+            {step === USE_CASE_STEP && <UseCaseStepBody value={useCases} onChange={setUseCases} />}
 
             {step === SITE_STEP && (
               <SiteStepBody

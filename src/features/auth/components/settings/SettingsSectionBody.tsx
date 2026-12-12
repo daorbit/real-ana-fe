@@ -2,6 +2,7 @@ import { Box } from "@mantine/core";
 import { AppearanceSection } from "@/features/auth/components/AppearanceSection";
 import { InfoPanel } from "./InfoPanel";
 import { SidebarPanel } from "./sidebar/SidebarPanel";
+import { UseCasesPanel } from "@/features/useCases/components/UseCasesPanel";
 import { NotificationsPanel } from "./NotificationsPanel";
 import { SecurityOverview } from "./SecurityOverview";
 import { PasswordPanel } from "./PasswordPanel";
@@ -21,6 +22,8 @@ export function SettingsSectionBody({ id, form }: { id: SettingsSectionId; form:
       return <InfoPanel form={form} />;
     case "appearance":
       return <AppearanceSection bare />;
+    case "useCases":
+      return <UseCasesPanel />;
     case "sidebar":
       return <SidebarPanel />;
     case "notifications":

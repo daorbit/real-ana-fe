@@ -11,7 +11,8 @@ import { SearchButton } from "./SearchButton";
 import { NavGroups } from "./NavGroups";
 import { RailWorkspaceHeader } from "./RailWorkspaceHeader";
 import { AccountMenu } from "./AccountMenu";
-import { DemoCard, OrbitCard } from "./RailCards";
+import { DemoCard } from "./RailCards";
+import { OrbitButton } from "./OrbitButton";
 import { AiToolsCard } from "./AiToolsCard";
 import { useNavGroups } from "./useNavGroups";
 import { LogoutDialog } from "./LogoutDialog";
@@ -108,7 +109,12 @@ export function Rail({
       </MantineShell.Section>
 
       <MantineShell.Section mb="lg">
-        <SearchButton collapsed={collapsed} />
+        <div className={classes.searchRow} data-collapsed={collapsed || undefined}>
+          <div className={classes.searchField}>
+            <SearchButton collapsed={collapsed} />
+          </div>
+          <OrbitButton collapsed={collapsed} />
+        </div>
       </MantineShell.Section>
 
       <MantineShell.Section grow component={ScrollArea} type="never">
@@ -126,7 +132,6 @@ export function Rail({
 
         <div className={classes.foot} data-collapsed={collapsed || undefined}>
           {!isDemo && <AiToolsCard collapsed={collapsed} />}
-          <OrbitCard collapsed={collapsed} />
           <div className={classes.accountRow}>
             <AccountMenu
               collapsed={collapsed}

@@ -31,6 +31,7 @@ import { SearchOverviewTab } from "./SearchOverviewTab";
 import { SearchBreakdownTab } from "./SearchBreakdownTab";
 import { SearchDevicesTab } from "./SearchDevicesTab";
 import { SearchInsightsTab } from "./SearchInsightsTab";
+import { SearchKeywordsTab } from "./keywords/SearchKeywordsTab";
 import { SearchSitemapsTab } from "./SearchSitemapsTab";
 import { SearchHourlyCard } from "./SearchHourlyCard";
 import { SearchBrandedCard, type BrandValue } from "./SearchBrandedCard";
@@ -86,7 +87,7 @@ export function SearchConsoleBody({
 
   const shared = { workspaceId, siteId, days, type, filters };
   const hasQueries = typeHasQueries(type);
-  const tabs = SEARCH_CONSOLE_TABS.filter((t) => hasQueries || t.id !== "queries");
+  const tabs = SEARCH_CONSOLE_TABS.filter((t) => hasQueries || (t.id !== "queries" && t.id !== "keywords"));
   const tabDef = tabs.find((t) => t.id === tab) ?? tabs[0];
 
   const askAboutQuery = (text: string) => {
@@ -107,7 +108,7 @@ export function SearchConsoleBody({
 
   const changeType = (next: SearchType) => {
     setType(next);
-    if (!typeHasQueries(next) && tab === "queries") onTabChange("overview");
+    if (!typeHasQueries(next) && (tab === "queries" || tab === "keywords")) onTabChange("overview");
   };
 
   return (
@@ -191,6 +192,10 @@ export function SearchConsoleBody({
             ))}
 
           {tab === "insights" && <SearchInsightsTab {...shared} onOpenQuery={setQuery} onOpenPage={openPage} />}
+
+          {tab === "keywords" && hasQueries && (
+            <SearchKeywordsTab workspaceId={workspaceId} siteId={siteId} days={days} type={type} onOpenQuery={setQuery} />
+          )}
 
           {tab === "queries" && hasQueries && (
             <SearchBreakdownTab

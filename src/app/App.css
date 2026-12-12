@@ -1142,7 +1142,6 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
  * than blinking away, and the row collapses behind it so the cards below
  * slide up rather than jumping.
  */
-.rail-orbit[data-leaving],
 .nav-link[data-leaving] {
   animation: rail-orbit-fade-out 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
   pointer-events: none;

@@ -7,7 +7,8 @@ import type { NavItem } from "../navItems";
 import classes from "./MobileMoreSheet.module.css";
 
 export function isActivePath(pathname: string, to: string): boolean {
-  return pathname === to || pathname.startsWith(`${to}/`);
+  const path = to.split("?")[0];
+  return pathname === path || pathname.startsWith(`${path}/`);
 }
 
 export function MobileNavRow({

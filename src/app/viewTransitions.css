@@ -12,7 +12,6 @@
   mix-blend-mode: normal;
 }
 
-html[data-vt="orbit"] .rail-orbit,
 html[data-vt="orbit"] .rail-orbit-mini {
   view-transition-name: orbit-hero;
 }
@@ -20,7 +19,7 @@ html[data-vt="orbit"] .rail-orbit-mini {
 ::view-transition-group(orbit-hero) {
   z-index: 10;
   overflow: clip;
-  border-radius: 16px;
+  border-radius: 10px;
   background: var(--surface);
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.55);
   animation-duration: 580ms;

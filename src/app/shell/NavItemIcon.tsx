@@ -9,7 +9,8 @@ const APP_IMAGE_FILE: Partial<Record<WorkspaceAppId, string>> = {
 
 export function navImage(item: Pick<NavItem, "app" | "brandLogo">): string | undefined {
   if (item.brandLogo) return item.brandLogo;
-  if (typeof item.app === "string") return appLogoUrl(APP_IMAGE_FILE[item.app] ?? `quantalog-${item.app}.svg`);
+  const app = Array.isArray(item.app) ? item.app[0] : item.app;
+  if (app) return appLogoUrl(APP_IMAGE_FILE[app] ?? `quantalog-${app}.svg`);
   return undefined;
 }
 

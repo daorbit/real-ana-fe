@@ -11,12 +11,13 @@ import type {
   FunnelStepInput, FunnelReport, FunnelOverviewRow, SavedFunnel, RetentionCohort, FlowNode, FlowEdge,
   HeatmapDevice, HeatmapPagesResponse, PageHeatmap,
   EmailStatus, EmailSegment, EmailSegmentId, EmailRecipient, EmailSendResult, MailTemplate,
-  MailLayout, Branding, BrandingInput, NavPrefs,
+  MailLayout, Branding, BrandingInput, NavPrefs, WorkspaceSetupResponse,
   MediaAsset, MediaListResult, MediaKind, MediaUploadInput,
 } from "@/shared/types";
 import type { Placed } from "@/features/analytics/widgetCatalog";
 import type { TrackerOptions } from "@/features/workspace/tracker";
 import { formsQuery } from "@/features/integrations/lib/formsClient";
+import { setupRequest, type SetupUpdate } from "@/features/useCases/lib/setupRequest";
 import { invoicesQuery } from "@/features/invoices/lib/invoicesClient";
 import {
   gaReportsCacheKey,
@@ -52,6 +53,7 @@ import type {
   GoogleAnalyticsStatus, GoogleAnalyticsBoard, GoogleAnalyticsOverview, GoogleAnalyticsRealtime, GoogleAnalyticsReports,
   SearchBreakdown, SearchBreakdownDimension, SearchSitemaps, SearchInspection,
   SearchType, SearchBreakdownSort, SearchInsights, SearchDrilldown, SearchHourly,
+  SearchTrackedKeywords, SearchCompetingPages,
   SearchFilter, SearchVitalsDevice, SearchWebVitals, SearchPageVitals, SearchIndexing, SearchIndexCheckRun,
   NotificationPage, NotificationPrefsResponse, LiveAudience,
 } from "@/shared/types";
@@ -142,7 +144,7 @@ const baseQuery: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =
   return result;
 };
 
-export const API_TAGS = ["Workspace", "Site", "Stats", "ApiKey", "InstallStatus", "Layout", "Theme", "AdminUser", "AdminUserBilling", "Funnel", "Share", "Seo", "Competitor", "DemoUsage", "DbStats", "EmailSegment", "Plan", "AddonPack", "Billing", "Coupon", "Fx", "ReportSchedule", "Segment", "Marker", "Members", "Branding", "Media", "Usage", "LinkedIn", "Instagram", "ScheduledPost", "SentPost", "OrbitConversation", "GoogleReviews", "GoogleReviewList", "SearchConsole", "SearchPerformance", "GoogleAnalytics", "GoogleAnalyticsReport", "Notification", "NotificationCount", "NotificationPrefs", "Referral", "AdminReferral", "Audit", "FormsApps", "FormsPayments", "FormsCalendar", "FormsSheets", "FormsWebhook", "Telegram", "WhatsApp", "AdminOpsAlerts", "InvoicingProfile", "DbConnection"] as const;
+export const API_TAGS = ["Workspace", "Site", "Stats", "ApiKey", "InstallStatus", "Layout", "Theme", "AdminUser", "AdminUserBilling", "Funnel", "Share", "Seo", "Competitor", "DemoUsage", "DbStats", "EmailSegment", "Plan", "AddonPack", "Billing", "Coupon", "Fx", "ReportSchedule", "Segment", "Marker", "Members", "Branding", "Media", "Usage", "LinkedIn", "Instagram", "ScheduledPost", "SentPost", "OrbitConversation", "GoogleReviews", "GoogleReviewList", "SearchConsole", "SearchPerformance", "SearchKeywords", "GoogleAnalytics", "GoogleAnalyticsReport", "Notification", "NotificationCount", "NotificationPrefs", "Referral", "AdminReferral", "Audit", "FormsApps", "FormsPayments", "FormsCalendar", "FormsSheets", "FormsWebhook", "Telegram", "WhatsApp", "AdminOpsAlerts", "InvoicingProfile", "DbConnection"] as const;
 
 export const api = createApi({
   reducerPath: "api",
@@ -355,6 +357,25 @@ export const api = createApi({
             api.util.updateQueryData("getWorkspaces", undefined, (draft) => {
               const ws = draft.find((w) => w._id === workspaceId);
               if (ws) ws.apps = data.apps;
+            }),
+          );
+        } catch {
+          return;
+        }
+      },
+    }),
+
+    updateWorkspaceSetup: build.mutation<WorkspaceSetupResponse, SetupUpdate>({
+      query: setupRequest,
+      async onQueryStarted({ workspaceId }, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled;
+          dispatch(
+            api.util.updateQueryData("getWorkspaces", undefined, (draft) => {
+              const ws = draft.find((w) => w._id === workspaceId);
+              if (!ws) return;
+              ws.setup = data.setup;
+              ws.apps = data.apps;
             }),
           );
         } catch {
@@ -3136,6 +3157,55 @@ export const api = createApi({
       providesTags: (_r, _e, { siteId }) => [{ type: "SearchPerformance", id: siteId }],
     }),
 
+    getSearchKeywords: build.query<
+      SearchTrackedKeywords,
+      { workspaceId: string; siteId: string; days: number; type: SearchType }
+    >({
+      query: ({ workspaceId, siteId, days, type }) => ({
+        url: `/api/workspaces/${workspaceId}/sites/${siteId}/search-console/keywords`,
+        params: { days, type },
+      }),
+      providesTags: (_r, _e, { siteId }) => [
+        { type: "SearchPerformance", id: siteId },
+        { type: "SearchKeywords", id: siteId },
+      ],
+    }),
+
+    saveSearchKeywords: build.mutation<
+      { queries: string[]; limit: number },
+      { workspaceId: string; siteId: string; queries: string[] }
+    >({
+      query: ({ workspaceId, siteId, queries }) => ({
+        url: `/api/workspaces/${workspaceId}/sites/${siteId}/search-console/keywords`,
+        method: "PUT",
+        body: { queries },
+      }),
+      invalidatesTags: (_r, _e, { siteId }) => [{ type: "SearchKeywords", id: siteId }],
+    }),
+
+    trackSearchKeyword: build.mutation<
+      { queries: string[]; limit: number; added: boolean },
+      { workspaceId: string; siteId: string; query: string }
+    >({
+      query: ({ workspaceId, siteId, query }) => ({
+        url: `/api/workspaces/${workspaceId}/sites/${siteId}/search-console/keywords`,
+        method: "POST",
+        body: { query },
+      }),
+      invalidatesTags: (r, _e, { siteId }) => (r?.added ? [{ type: "SearchKeywords", id: siteId }] : []),
+    }),
+
+    getSearchCompeting: build.query<
+      SearchCompetingPages,
+      { workspaceId: string; siteId: string; days: number; type: SearchType }
+    >({
+      query: ({ workspaceId, siteId, days, type }) => ({
+        url: `/api/workspaces/${workspaceId}/sites/${siteId}/search-console/competing`,
+        params: { days, type },
+      }),
+      providesTags: (_r, _e, { siteId }) => [{ type: "SearchPerformance", id: siteId }],
+    }),
+
     getSearchDrilldown: build.query<
       SearchDrilldown,
       {
@@ -3287,6 +3357,7 @@ export const {
   useCreateWorkspaceMutation,
   useRenameWorkspaceMutation,
   useDeleteWorkspaceMutation,
+  useUpdateWorkspaceSetupMutation,
   useGetShareQuery,
   useSetShareMutation,
   useWriteShareCaptionMutation,
@@ -3405,6 +3476,10 @@ export const {
   useGetSearchInspectionQuery,
   useAskSearchOrbitMutation,
   useGetSearchInsightsQuery,
+  useGetSearchKeywordsQuery,
+  useSaveSearchKeywordsMutation,
+  useTrackSearchKeywordMutation,
+  useGetSearchCompetingQuery,
   useGetSearchDrilldownQuery,
   useGetEmailStatusQuery,
   useGetEmailSegmentsQuery,

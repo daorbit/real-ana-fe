@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Group, Button } from "@mantine/core";
 import { BarChart3, FolderKanban, Plus } from "lucide-react";
@@ -27,6 +27,8 @@ import { useWorkspace } from "@/features/workspace/context";
 import { DashboardSkeleton } from "@/shared/ui/DashboardSkeleton";
 import { useTitle } from "@/shared/lib/useTitle";
 
+const SetupChecklist = lazy(() => import("@/features/useCases/components/SetupChecklist"));
+
 export default function Home() {
   useTitle("Home");
   const { active, loading } = useWorkspace();
@@ -46,6 +48,7 @@ export default function Home() {
   const lastVisit = useLastVisit(workspaceId, JSON.stringify(siteScope ?? null), stats && !switching ? stats : null);
   const { sites, lastUpdated: sitesLoadedAt, refresh: refreshSites } = useSites(workspaceId);
   const setup = setupStateFor(sites, Boolean(sitesLoadedAt));
+  const showChecklist = Boolean(active?.setup?.useCases?.length) && !active?.setup?.dismissedAt;
 
   const { refresh: refreshWidget, busy } = useHomeRefresh({
     refreshStats: refresh,
@@ -133,6 +136,12 @@ export default function Home() {
   return (
     <AppShell>
       {toolbar}
+
+      {showChecklist && (
+        <Suspense fallback={null}>
+          <SetupChecklist />
+        </Suspense>
+      )}
 
       <div className={`${dimClasses.dim} an-report`} data-switching={switching || undefined}>
         <SearchWidgetsProvider>

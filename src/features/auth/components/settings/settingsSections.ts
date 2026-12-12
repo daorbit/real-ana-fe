@@ -1,7 +1,7 @@
-import { BellRing, Palette, PanelLeft, ShieldCheck, UserRound } from "lucide-react";
+import { BellRing, ListChecks, Palette, PanelLeft, ShieldCheck, UserRound } from "lucide-react";
 import { APPS_PATH } from "@/features/integrations/lib/appsPath";
 
-export type SettingsSectionId = "profile" | "appearance" | "sidebar" | "notifications" | "security";
+export type SettingsSectionId = "profile" | "appearance" | "useCases" | "sidebar" | "notifications" | "security";
 
 export interface SettingsSection {
   id: SettingsSectionId;
@@ -28,6 +28,14 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
     descriptionKey: "settings.appearancePageDesc",
     description: "Theme, colours and layout of your dashboard.",
     icon: Palette,
+  },
+  {
+    id: "useCases",
+    labelKey: "settings.tabUseCases",
+    label: "Use cases",
+    descriptionKey: "settings.useCasesPageDesc",
+    description: "What this workspace is for. It decides which pages come first and what your checklist suggests.",
+    icon: ListChecks,
   },
   {
     id: "sidebar",

@@ -1,8 +1,4 @@
-import {
-  Home, Swords, Images, Flag, BellRing, Filter, ReceiptText,
-  ListTodo, Mail, Radar, Link2,
-  // AppWindow, ScanSearch, FlaskConical, Star,
-} from "lucide-react";
+import { Home, Swords, Images, Flag, BellRing, Filter, ReceiptText, ListTodo, Mail, Radar, Link2, Coins } from "lucide-react";
 import type { WorkspaceAppId } from "@/shared/types";
 import { ADMIN_SECTIONS, adminSectionPath, type AdminSectionId } from "@/features/admin/lib/adminSections";
 import { AllAppsColorIcon } from "./colorIcons";
@@ -29,6 +25,7 @@ export type NavItem = {
   brandLogo?: string;
   app?: WorkspaceAppId | WorkspaceAppId[];
   showWhenOff?: boolean;
+  hiddenWhen?: WorkspaceAppId;
   tone?: NavTone;
   quiet?: boolean;
   children?: NavChild[];
@@ -43,6 +40,7 @@ export type NavGroup = {
   items: NavItem[];
   collapsible?: boolean;
   bare?: boolean;
+  startClosed?: boolean;
 };
 
 export const NAV_GROUPS: NavGroup[] = [
@@ -80,6 +78,7 @@ export const NAV_GROUPS: NavGroup[] = [
         children: [
           { to: "/app/lead-insights", labelKey: "nav.leadInsights", label: "Lead insights", keywords: "form analytics forms responses conversion", icon: FormAnalyticsNavIcon },
           { to: "/app/lead-sources", labelKey: "nav.leadSources", label: "Lead sources", keywords: "utm campaigns referrers attribution", icon: LeadSourcesNavIcon },
+          { to: "/app/revenue", labelKey: "nav.revenue", label: "Revenue", keywords: "money sales payments invoices revenue by source roi", icon: Coins },
           { to: "/app/bookings", labelKey: "nav.bookings", label: "Bookings", keywords: "meetings calendar appointments", icon: BookingsNavIcon },
         ],
       },
@@ -92,11 +91,11 @@ export const NAV_GROUPS: NavGroup[] = [
     heading: "Q Apps",
     items: [
       // { to: "/app/insights", labelKey: "nav.insights", label: "Insights", icon: ScanSearch, app: "insights" },
-      { to: "/app/growth-radar", labelKey: "nav.growthRadar", label: "Growth Radar", keywords: "opportunities insights findings signals", icon: Radar, app: "growthRadar" },
+      { to: "/app/growth-radar", labelKey: "nav.growthRadar", label: "Growth Radar", keywords: "opportunities insights findings signals alerts traffic drop spike", icon: Radar, app: "growthRadar" },
+      { to: "/app/growth-radar?tab=alerts", labelKey: "nav.alerts", label: "Alerts", keywords: "traffic drop spike", icon: BellRing, app: "alerts", hiddenWhen: "growthRadar" },
       { to: "/app/goals", labelKey: "nav.goals", label: "Goals", icon: Flag, app: "goals" },
       { to: "/app/funnels", labelKey: "nav.funnels", label: "Funnels", icon: Filter, app: "funnels" },
       // { to: "/app/experiments", labelKey: "nav.experiments", label: "A/B tests", icon: FlaskConical, app: "experiments" },
-      { to: "/app/alerts", labelKey: "nav.alerts", label: "Alerts", icon: BellRing, app: "alerts" },
       { to: "/app/compare", labelKey: "nav.compare", label: "Compare", icon: Swords, app: "compare" },
       // { to: "/app/popups", labelKey: "nav.popups", label: "Popups", icon: AppWindow, app: "popups" },
       { to: "/app/bio", labelKey: "nav.bio", label: "Link-in-bio", keywords: "smart links bio page linktree", icon: Link2, app: "bio" },
@@ -111,6 +110,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     headingKey: "nav.groupWorkspace",
     heading: "Workspace",
+    startClosed: true,
     items: [
       { to: "/app/members", labelKey: "nav.members", label: "Members", icon: MembersNavIcon, tone: "cyan" },
       { to: "/app/branding", labelKey: "nav.branding", label: "Branding", icon: BrandingNavIcon, tone: "violet" },

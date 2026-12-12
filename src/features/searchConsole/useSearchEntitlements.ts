@@ -13,6 +13,7 @@ export function useSearchEntitlements() {
     rowLimit: search?.rowLimit ?? null,
     insights: search?.insights ?? "full",
     pageViews: search?.pageViews ?? true,
+    trackedKeywords: search?.trackedKeywords ?? 100,
     inspectionQuota: inspections?.planQuota ?? 0,
     canInspect: inspections
       ? inspections.used < inspections.planQuota || inspections.addonCredits > 0

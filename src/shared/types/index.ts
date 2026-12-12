@@ -753,6 +753,7 @@ export type QuotaSummary = {
     rowLimit: number | null;
     insights: "none" | "limited" | "full";
     pageViews: boolean;
+    trackedKeywords?: number;
     inspections: { planQuota: number; used: number; addonCredits: number };
   };
   dashboards?: FeatureAllowance;
@@ -1154,8 +1155,29 @@ export type Workspace = {
   billing: QuotaSummary;
   navPrefs?: NavPrefs | null;
   apps?: WorkspaceApps;
+  setup?: WorkspaceSetup;
   icon?: WorkspaceIcon | null;
 };
+
+export type UseCaseId =
+  | "traffic"
+  | "seo"
+  | "leads"
+  | "conversion"
+  | "social"
+  | "reviews"
+  | "email"
+  | "invoices"
+  | "agency"
+  | "team";
+
+export type WorkspaceSetup = {
+  useCases?: UseCaseId[];
+  done?: string[];
+  dismissedAt?: string | null;
+};
+
+export type WorkspaceSetupResponse = { setup: WorkspaceSetup; apps: WorkspaceApps };
 
 export type WorkspaceIcon = { logoUrl: string | null; brandLogoUrl?: string | null };
 
@@ -2864,6 +2886,39 @@ export type SearchInsights = {
   lostQueries: SearchLostRow[];
   counts: { queries: number; pages: number; newQueries: number; lostQueries: number; questionQueries: number };
   limited?: boolean;
+  fetchedAt: string;
+};
+
+export type SearchTrackedKeyword = SearchMetrics & {
+  query: string;
+  addedAt: string;
+  previousPosition: number | null;
+  previousClicks: number | null;
+  page: string | null;
+  daily: Array<{ date: string; position: number | null; clicks: number }>;
+};
+
+export type SearchTrackedKeywords = {
+  days: number;
+  type: SearchType;
+  startDate: string;
+  endDate: string;
+  dailyDays: number;
+  keywords: SearchTrackedKeyword[];
+  limit: number;
+  fetchedAt: string;
+};
+
+export type SearchCompetingPage = { page: string; clicks: number; impressions: number; position: number; share: number };
+
+export type SearchCompetingQuery = { query: string; clicks: number; impressions: number; pages: SearchCompetingPage[] };
+
+export type SearchCompetingPages = {
+  days: number;
+  type: SearchType;
+  rows: SearchCompetingQuery[];
+  total: number;
+  limited: boolean;
   fetchedAt: string;
 };
 

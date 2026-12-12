@@ -31,12 +31,14 @@ function NavGroupBlock({
   onToggleAdmin: () => void;
 }) {
   const { t } = useTranslation();
-  const [ownOpen, toggleOwn] = usePersistedFlag(`nav:group:${group.headingKey}`, true);
+  const [ownOpen, toggleOwn] = usePersistedFlag(`nav:group:${group.headingKey}`, !group.startClosed);
   const favourites = useFavouriteDashboards(useWorkspace().active?._id);
   const onFavourite = !collapsed && favourites.some((f) => pathname.startsWith(`${DASHBOARDS_PATH}/${f.id}`));
 
-  const isActive = (to: string) =>
-    pathname === to || (to !== "/app" && pathname.startsWith(`${to}/`));
+  const isActive = (to: string) => {
+    const path = to.split("?")[0];
+    return pathname === path || (path !== "/app" && pathname.startsWith(`${path}/`));
+  };
   const holdsCurrent = group.items.some(
     (n) => !n.external && (isActive(n.to) || Boolean(n.children?.some((c) => isActive(c.to)))),
   );

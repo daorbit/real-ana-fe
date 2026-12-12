@@ -70,38 +70,52 @@
   opacity: 1;
 }
 
-.orbit {
+.searchRow {
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 52px;
-  padding: 8px;
-  border-radius: 12px;
-  background: var(--segment-track);
-  color: var(--text);
-  text-decoration: none;
-  transition: background-color 150ms ease;
+  gap: 6px;
 }
 
-.orbit:hover {
-  background: color-mix(in srgb, var(--text) 12%, transparent);
+.searchRow[data-collapsed] {
+  flex-direction: column;
+  gap: 4px;
 }
 
-.orbit[data-collapsed] {
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  min-height: 40px;
-  padding: 0;
+.searchField {
+  flex: 1;
+  min-width: 0;
 }
 
-.orbitIcon {
+.orbitButton {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
   flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--field-border);
+  border-radius: 10px;
+  background: var(--field-bg);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.orbitButton:hover {
+  border-color: var(--field-border-hover);
+  background: var(--field-bg-hover);
+}
+
+.orbitButton[data-active] {
+  border-color: var(--accent);
+}
+
+.orbitButton[data-collapsed] {
+  width: 40px;
+  height: 40px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.orbitButton[data-collapsed]:hover {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
 .orbitText {
@@ -124,16 +138,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.orbitKbd {
-  flex-shrink: 0;
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--text) 10%, transparent);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted);
 }
 
 .demo {

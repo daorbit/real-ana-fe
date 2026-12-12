@@ -74,6 +74,7 @@ const SocialPosts = lazy(() => import("@/features/social/pages/SocialPosts"));
 const LeadCapture = lazy(() => import("@/features/leadCapture/pages/LeadCapture"));
 const FormAnalytics = lazy(() => import("@/features/leadCapture/pages/FormAnalytics"));
 const LeadSources = lazy(() => import("@/features/leadCapture/pages/LeadSources"));
+const Revenue = lazy(() => import("@/features/revenue/pages/Revenue"));
 const Bookings = lazy(() => import("@/features/leadCapture/pages/Bookings"));
 const Invoices = lazy(() => import("@/features/invoices/pages/Invoices"));
 const LinkFrame = lazy(() => import("@/features/customLinks/pages/LinkFrame"));
@@ -96,7 +97,6 @@ const Goals = lazy(() => import("@/features/goals/pages/Goals"));
 const Funnels = lazy(() => import("@/features/funnels/pages/Funnels"));
 const FunnelView = lazy(() => import("@/features/funnels/pages/FunnelView"));
 const FunnelEdit = lazy(() => import("@/features/funnels/pages/FunnelEdit"));
-const Alerts = lazy(() => import("@/features/alerts/pages/Alerts"));
 // const Popups = lazy(() => import("@/features/popups/pages/Popups"));
 // const PopupStudio = lazy(() => import("@/features/popups/pages/PopupStudio"));
 const BioPages = lazy(() => import("@/features/bio/pages/BioPages"));
@@ -292,7 +292,7 @@ export default function App() {
                 <Route path="/app/funnels/new" element={<FunnelEdit />} />
                 <Route path="/app/funnels/:funnelId" element={<FunnelView />} />
                 <Route path="/app/funnels/:funnelId/edit" element={<FunnelEdit />} />
-                <Route path="/app/alerts" element={<Alerts />} />
+                <Route path="/app/alerts" element={<Navigate to="/app/growth-radar?tab=alerts" replace />} />
                 {/* <Route path="/app/popups" element={<Popups />} /> */}
                 {/* <Route path="/app/popups/new" element={<PopupStudio />} /> */}
                 {/* <Route path="/app/popups/:popupId" element={<PopupStudio />} /> */}
@@ -335,6 +335,7 @@ export default function App() {
                 <Route path="/app/lead-capture" element={<LeadCapture />} />
                 <Route path="/app/lead-insights" element={<FormAnalytics />} />
                 <Route path="/app/lead-sources" element={<LeadSources />} />
+                <Route path="/app/revenue" element={<Revenue />} />
                 <Route path="/app/bookings" element={<Bookings />} />
                 <Route path="/app/invoices" element={<Invoices />} />
                 <Route path="/app/link/:slug" element={<LinkFrame />} />

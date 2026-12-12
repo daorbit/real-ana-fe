@@ -3,11 +3,7 @@ import {
   ActionIcon, Alert, Box, Button, Center, Group, Loader, ScrollArea, Stack, Text,
   Textarea, Title, Tooltip, UnstyledButton,
 } from "@mantine/core";
-import {
-  AlertTriangle, ArrowUp, ClipboardList, Copy, Download, FileText, FolderPlus,
-  History, Mic, Palette, Pencil, Paperclip, Puzzle, RefreshCw, RotateCcw, Share2, Square,
-  Volume2, VolumeX, X,
-} from "lucide-react";
+import { AlertTriangle, ArrowUp, ClipboardList, Copy, Download, FileText, FolderPlus, History, Mic, Palette, Pencil, Paperclip, RefreshCw, RotateCcw, Share2, Volume2, VolumeX, X, Square } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useAskParam } from "@/features/orbit/hooks/useAskParam";
 import { useMediaQuery } from "@mantine/hooks";
@@ -22,7 +18,6 @@ import { useOrbit } from "@/features/orbit/components/OrbitProvider";
 import { useWorkspace } from "@/features/workspace/context";
 import { useIsPlatformAdmin } from "@/features/auth/context";
 import { pickOrbitSuggestions } from "@/features/orbit/orbitSuggestions";
-import { ORBIT_EXTENSION_URL, canInstallOrbitExtension } from "@/features/orbit/orbitExtension";
 import { copyRichText } from "@/features/orbit/richCopy";
 import type { OrbitMessage } from "@/features/orbit/useOrbitChat";
 import { useTypewriter } from "@/features/orbit/useTypewriter";
@@ -1071,27 +1066,11 @@ export default function Orbit() {
               <ActionIcon
                 variant="subtle"
                 color="gray"
-                size="md"
+                size="lg"
                 onClick={chat.reset}
                 aria-label="Start over"
               >
-                <RotateCcw size={15} />
-              </ActionIcon>
-            </Tooltip>
-          )}
-          {canInstallOrbitExtension() && (
-            <Tooltip label="Get Orbit for Chrome" withArrow>
-              <ActionIcon
-                component="a"
-                href={ORBIT_EXTENSION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="subtle"
-                color="gray"
-                size="md"
-                aria-label="Get Orbit for Chrome"
-              >
-                <Puzzle size={16} />
+                <RotateCcw size={20} />
               </ActionIcon>
             </Tooltip>
           )}
@@ -1099,15 +1078,15 @@ export default function Orbit() {
             <ActionIcon
               variant="subtle"
               color="gray"
-              size="md"
+              size="lg"
               onClick={() => setHistoryOpen(true)}
               aria-label="Conversations"
             >
-              <History size={16} />
+              <History size={20} />
             </ActionIcon>
           </Tooltip>
           <Box visibleFrom="sm">
-            <ActivityBellIcon variant="subtle" size="md" iconSize={16} />
+            <ActivityBellIcon variant="subtle" size="lg" iconSize={20} />
           </Box>
         </Group>
       </div>

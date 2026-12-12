@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button, Modal, Text } from "@mantine/core";
-import { ListPlus } from "lucide-react";
+import { ListPlus, Target } from "lucide-react";
 import { useGetSearchDrilldownQuery } from "@/app/store";
 import { ErrorState } from "@/shared/ui/ErrorState";
 import { errMessage } from "@/shared/lib/notify";
@@ -9,6 +9,7 @@ import { demoSearchDrilldown } from "@/features/demo/demoSearchConsole";
 import type { SearchFilter, SearchType } from "@/shared/types";
 import { METRIC_BY_KEY, pagePath, type MetricKey } from "../searchMetrics";
 import { useSearchTask } from "../useSearchTask";
+import { useTrackKeyword } from "../useTrackKeyword";
 import { SearchMetricTiles, toggleMetric } from "./SearchMetricTiles";
 import { SearchPerformanceChart } from "./SearchPerformanceChart";
 import { SearchTopTable } from "./SearchTopTable";
@@ -42,6 +43,7 @@ export function SearchQuerySheet({
   const [selected, setSelected] = useState<MetricKey[]>(["clicks", "impressions"]);
   const [shown, setShown] = useState<string | null>(query);
   const task = useSearchTask(workspaceId);
+  const keyword = useTrackKeyword(workspaceId, siteId);
 
   useEffect(() => {
     if (query) {
@@ -130,10 +132,20 @@ export function SearchQuerySheet({
               onOpenRow={(row) => onOpenPage(row.key)}
             />
 
-            {(onAskOrbit || task.enabled) && (
+            {(onAskOrbit || task.enabled || keyword.enabled) && (
               <div className={classes.actions}>
                 {onAskOrbit && shown && (
                   <AskOrbitSearchButton quiet label="Ask Orbit about this query" onClick={() => onAskOrbit(shown)} />
+                )}
+                {keyword.enabled && shown && (
+                  <Button
+                    variant="default"
+                    leftSection={<Target size={15} />}
+                    loading={keyword.busy}
+                    onClick={() => void keyword.track(shown)}
+                  >
+                    Track this keyword
+                  </Button>
                 )}
                 {task.enabled && (
                   <Button variant="default" leftSection={<ListPlus size={15} />} loading={task.busy} onClick={makeTask}>

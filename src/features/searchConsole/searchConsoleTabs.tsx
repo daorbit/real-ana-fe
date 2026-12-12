@@ -1,7 +1,4 @@
-import {
-  FileCheck2, FileSearch, Gauge, Globe2, LayoutDashboard, LayoutList, Lightbulb, Link2, ListTree,
-  MonitorSmartphone, Search, type LucideIcon,
-} from "lucide-react";
+import { FileCheck2, FileSearch, Gauge, Globe2, LayoutDashboard, Lightbulb, Link2, ListTree, MonitorSmartphone, Search, Target, type LucideIcon, LayoutList } from "lucide-react";
 import { countryLabel } from "@/shared/lib";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
 import { alpha3ToAlpha2 } from "@/shared/lib/countryCodes";
@@ -12,6 +9,7 @@ import classes from "./components/searchConsole.module.css";
 export type SearchConsoleTabId =
   | "overview"
   | "insights"
+  | "keywords"
   | "queries"
   | "pages"
   | "countries"
@@ -34,6 +32,12 @@ export const SEARCH_CONSOLE_TABS: { id: SearchConsoleTabId; label: string; icon:
     label: "Insights",
     icon: Lightbulb,
     intro: "Your Google data turned into a ranked to-do list: quick wins, slipping pages and new demand.",
+  },
+  {
+    id: "keywords",
+    label: "Keywords",
+    icon: Target,
+    intro: "Track the searches that matter to you, and find pages competing for the same search.",
   },
   { id: "queries", label: "Queries", icon: Search, intro: "Every search that showed your site in Google results." },
   {
@@ -81,7 +85,7 @@ export const SEARCH_CONSOLE_TABS: { id: SearchConsoleTabId; label: string; icon:
   },
 ];
 
-const UNFILTERED_TABS: SearchConsoleTabId[] = ["vitals", "indexing", "links", "sitemaps"];
+const UNFILTERED_TABS: SearchConsoleTabId[] = ["keywords", "vitals", "indexing", "links", "sitemaps"];
 
 export function tabHasFilters(tab: SearchConsoleTabId): boolean {
   return !UNFILTERED_TABS.includes(tab);
