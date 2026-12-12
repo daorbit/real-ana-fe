@@ -6,21 +6,18 @@ import { GA_CATALOG, searchCatalog, type GaCatalogItem } from "@/features/google
 import { GaPickerHeader } from "@/features/googleAnalytics/board/picker/GaPickerHeader";
 import { GaPickerNav, type GaPickerGroup } from "@/features/googleAnalytics/board/picker/GaPickerNav";
 import { GaPickerCard } from "@/features/googleAnalytics/board/picker/GaPickerCard";
+import { boardLine } from "@/features/googleAnalytics/board/picker/gaPickerCopy";
 import classes from "@/features/googleAnalytics/board/picker/gaPicker.module.css";
 
 type Props = {
   added: string;
   boardCount: number;
   onPick: (item: GaCatalogItem) => void;
+  onBack: () => void;
   onClose: () => void;
 };
 
-function boardLine(count: number): string {
-  if (count === 0) return "Your board is empty";
-  return count === 1 ? "1 widget on this board" : `${count} widgets on this board`;
-}
-
-export function GaPickerLibrary({ added, boardCount, onPick, onClose }: Props) {
+export function GaPickerLibrary({ added, boardCount, onPick, onBack, onClose }: Props) {
   const [group, setGroup] = useState<GaPickerGroup>("All");
   const [query, setQuery] = useState("");
   const onBoard = useMemo(() => new Set(added.split(",").filter(Boolean)), [added]);
@@ -28,7 +25,13 @@ export function GaPickerLibrary({ added, boardCount, onPick, onClose }: Props) {
 
   return (
     <div className={classes.shell}>
-      <GaPickerHeader title="Add a widget" step="Step 1 of 2 · Pick what you want to see" onClose={onClose}>
+      <GaPickerHeader
+        title="All widgets"
+        step="Step 1 of 2 · Pick one widget to set up"
+        backLabel="Back to questions"
+        onBack={onBack}
+        onClose={onClose}
+      >
         <TextInput
           placeholder="Search widgets, like events, cities or daily visits"
           aria-label="Search widgets"
@@ -49,7 +52,7 @@ export function GaPickerLibrary({ added, boardCount, onPick, onClose }: Props) {
               <span className={classes.groupLabel}>{group === "All" ? "All widgets" : group}</span>
               <div className={classes.grid}>
                 {items.map((item) => (
-                  <GaPickerCard key={item.id} item={item} added={onBoard.has(item.id)} onPick={() => onPick(item)} />
+                  <GaPickerCard key={item.id} item={item} added={!item.custom && onBoard.has(item.id)} onPick={() => onPick(item)} />
                 ))}
               </div>
             </>

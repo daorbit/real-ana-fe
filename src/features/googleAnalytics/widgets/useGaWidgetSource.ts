@@ -21,9 +21,10 @@ export type GaSource =
       period: string;
       propertyName: string;
       propertyId: string;
+      filter?: string;
     };
 
-export type GaSourceInput = { workspaceId?: string; range?: string; dates?: GaDateRange };
+export type GaSourceInput = { workspaceId?: string; range?: string; dates?: GaDateRange; filter?: string };
 
 function periodOf(range: string | undefined, dates: GaDateRange | undefined) {
   if (dates) return { days: rangeDays(dates), start: dates.start, end: dates.end, period: rangeLabel(dates) };
@@ -31,7 +32,7 @@ function periodOf(range: string | undefined, dates: GaDateRange | undefined) {
   return { days, period: `Last ${days} days` };
 }
 
-export function useGaWidgetSource({ workspaceId, range, dates }: GaSourceInput): GaSource {
+export function useGaWidgetSource({ workspaceId, range, dates, filter }: GaSourceInput): GaSource {
   const { demo } = useDemo();
   const { data: realStatus, isLoading, isError } = useGetGoogleAnalyticsStatusQuery(
     demo || !workspaceId ? skipToken : workspaceId,
@@ -51,5 +52,6 @@ export function useGaWidgetSource({ workspaceId, range, dates }: GaSourceInput):
     ...periodOf(range, dates),
     propertyName: status.connection.propertyName || status.connection.propertyId,
     propertyId: status.connection.propertyId,
+    ...(filter ? { filter } : {}),
   };
 }

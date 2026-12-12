@@ -13,14 +13,18 @@ import {
   REVENUE_REPORT_METRICS,
   VISIT_REPORT_METRICS,
   type GaReportMetric,
+  type GaReportMetricDef,
 } from "@/features/googleAnalytics/board/gaReportCatalog";
 
-export type GaView = "table" | "bars" | "donut" | "columns" | "line" | "number";
-export type GaWidgetKind = "overview" | "time" | "report" | "live";
+export type GaView = "list" | "map" | "table" | "bars" | "donut" | "columns" | "line" | "number";
+export type GaWidgetKind = "overview" | "time" | "report" | "live" | "joined";
 export type GaLiveSource = "pages" | "countries" | "devices";
+export type GaJoinedSource = "revenueSources" | "revenuePages" | "searchPages";
 export type GaSpan = 1 | 2 | 3 | 4;
 
 export type GaCatalogGroup =
+  | "Custom"
+  | "Quantalog"
   | "Overview"
   | "Acquisition"
   | "Engagement"
@@ -33,6 +37,8 @@ export type GaCatalogGroup =
   | "Realtime";
 
 export const GA_CATALOG_GROUPS: GaCatalogGroup[] = [
+  "Custom",
+  "Quantalog",
   "Overview",
   "Acquisition",
   "Engagement",
@@ -56,6 +62,7 @@ export type GaCatalogItem = {
   where?: string;
   compare?: boolean;
   live?: GaLiveSource;
+  joined?: GaJoinedSource;
   keyLabel: string;
   metric: string | null;
   metrics: string[];
@@ -64,7 +71,12 @@ export type GaCatalogItem = {
   top: number | null;
   span: GaSpan;
   ordered?: boolean;
+  custom?: boolean;
+  metricDefs?: Record<string, GaReportMetricDef>;
 };
+
+export const CUSTOM_WIDGET_ID = "custom";
+export const CUSTOM_VIEWS: GaView[] = ["list", "table", "bars", "donut", "columns"];
 
 const TIME_METRICS: GaMetricKey[] = ["sessions", "users", "newUsers", "views", "keyEvents"];
 const LIST: GaView[] = ["table", "bars", "donut", "columns"];
@@ -84,6 +96,7 @@ function report(
   span: GaSpan,
   extra: Partial<GaCatalogItem> = {},
 ): GaCatalogItem {
+  const all: GaView[] = extra.ordered || views.includes("list") ? views : ["list", ...views];
   return {
     id,
     name,
@@ -94,8 +107,8 @@ function report(
     keyLabel,
     metric,
     metrics: ALL_REPORT_METRICS,
-    views,
-    view: views[0],
+    views: all,
+    view: all[0],
     top: extra.ordered ? null : 10,
     span,
     ...extra,
@@ -120,7 +133,72 @@ function live(id: string, name: string, description: string, source: GaLiveSourc
   };
 }
 
+function joined(
+  id: string,
+  name: string,
+  description: string,
+  source: GaJoinedSource,
+  dimension: string,
+  keyLabel: string,
+): GaCatalogItem {
+  return {
+    id,
+    name,
+    group: "Quantalog",
+    description,
+    kind: "joined",
+    joined: source,
+    dimension,
+    keyLabel,
+    metric: null,
+    metrics: [],
+    views: ["table"],
+    view: "table",
+    top: 10,
+    span: 4,
+  };
+}
+
 export const GA_CATALOG: GaCatalogItem[] = [
+  {
+    id: CUSTOM_WIDGET_ID,
+    name: "Custom report",
+    group: "Custom",
+    description: "Pick any GA4 dimensions and metrics, your own custom ones too, then filter and sort them.",
+    kind: "report",
+    keyLabel: "Dimension",
+    metric: null,
+    metrics: [],
+    views: CUSTOM_VIEWS,
+    view: "list",
+    top: 10,
+    span: 2,
+    custom: true,
+  },
+  joined(
+    "revenueSources",
+    "Visits to leads and revenue",
+    "GA4 sessions from each source beside the leads, customers and revenue it brought. GA4 can't show this.",
+    "revenueSources",
+    "sessionSourceMedium",
+    "Source",
+  ),
+  joined(
+    "revenuePages",
+    "Landing pages to leads",
+    "Which landing pages turn visits into leads and paid customers.",
+    "revenuePages",
+    "landingPage",
+    "Landing page",
+  ),
+  joined(
+    "searchPages",
+    "Landing pages in Google Search",
+    "GA4 sessions beside Search Console clicks, impressions and position for each page.",
+    "searchPages",
+    "landingPage",
+    "Page",
+  ),
   {
     id: "keyMetrics",
     name: "Key metrics",
@@ -204,7 +282,7 @@ export const GA_CATALOG: GaCatalogItem[] = [
   report("adsWastedQueries", "Wasted spend search terms", "Google Ads", "Searches that cost money and brought no key events.", "sessionGoogleAdsQuery", "Search term", "advertiserAdCost", ["table", "bars"], 2, { report: "adsWastedQueries", where: "key events are 0", metrics: ADS_QUERY_METRICS }),
   report("adsNetworks", "Spend by ad network", "Google Ads", "Search, Display, YouTube and the rest, side by side.", "sessionGoogleAdsAdNetworkType", "Network", "advertiserAdCost", ["donut", "bars", "table"], 1, { report: "adsNetworks", metrics: ADS_SPEND_METRICS }),
   report("cityScreens", "Screens in top 5 cities", "Geography", "Page and screen views from your five busiest cities.", "city", "City", "screenPageViews", ["bars", "table", "donut", "columns"], 2, { top: 5 }),
-  report("countries", "Users by country", "Geography", "Where your visitors are.", "country", "Country", "activeUsers", ["bars", "table", "donut", "columns"], 2),
+  report("countries", "Users by country", "Geography", "Where your visitors are.", "country", "Country", "activeUsers", ["map", "list", "bars", "table", "donut", "columns"], 2),
   report("regions", "Users by region", "Geography", "States and regions.", "region", "Region", "activeUsers", LIST, 2),
   report("languages", "Users by language", "Geography", "Browser language of your visitors.", "language", "Language", "activeUsers", ["bars", "table", "donut", "columns"], 1),
   report("devices", "Users by device", "Tech", "Desktop, mobile and tablet split.", "deviceCategory", "Device", "activeUsers", SHARE, 1),
@@ -227,7 +305,9 @@ export function reportKeyOf(item: GaCatalogItem): string {
   return item.report ?? item.dimension ?? "";
 }
 
-export const GA_POPULAR = ["keyMetrics", "dailyVisits", "events", "cityScreens"];
+export function needsReport(item: GaCatalogItem): boolean {
+  return (item.kind === "report" || item.kind === "joined") && Boolean(reportKeyOf(item));
+}
 
 export function searchCatalog(items: GaCatalogItem[], query: string, group: GaCatalogGroup | "All"): GaCatalogItem[] {
   const q = query.trim().toLowerCase();

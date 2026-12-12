@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
+import { pickableRow } from "@/features/googleAnalytics/board/panels/pickableRow";
 import classes from "@/features/googleAnalytics/board/panels/gaPanels.module.css";
 
 export type GaTableColumn = {
@@ -18,12 +19,14 @@ export function GaDataTable({
   rows,
   highlight,
   initialSort = null,
+  onPick,
 }: {
   keyLabel: string;
   columns: GaTableColumn[];
   rows: GaTableRow[];
   highlight?: string;
   initialSort?: Sort;
+  onPick?: (key: string) => void;
 }) {
   const [sort, setSort] = useState<Sort>(initialSort);
   const sorted = useMemo(() => {
@@ -59,7 +62,7 @@ export function GaDataTable({
         </thead>
         <tbody>
           {sorted.map((row, r) => (
-            <tr key={row.key}>
+            <tr key={row.key} className={classes.pickRow} {...pickableRow(row.key, row.label, onPick)}>
               <td className={classes.indexCell}>{r + 1}</td>
               <td className={classes.keyCell} title={row.key}>
                 <span className={classes.keyText}>{row.label}</span>

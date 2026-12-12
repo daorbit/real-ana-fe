@@ -32,7 +32,8 @@ export function panelSpec(panel: IDockviewPanel | undefined): GaWidgetSpec | nul
 
 function specHeight(spec: GaWidgetSpec): number {
   const kind = catalogItemOf(spec)?.kind;
-  return kind === "overview" ? 420 : kind === "time" ? 380 : 360;
+  if (kind === "overview" || kind === "joined") return 420;
+  return kind === "time" ? 380 : 360;
 }
 
 function rowItems(api: DockviewApi): DockRowItem[] {

@@ -8,6 +8,7 @@ export type GaBoardValue = {
   source: GaReadySource;
   reports: ReturnType<typeof useGaReportsData>;
   locked?: boolean;
+  filterBy?: (dimension: string, value: string) => void;
 };
 
 export const GaBoardContext = createContext<GaBoardValue | null>(null);

@@ -2666,6 +2666,23 @@ export type GoogleAnalyticsReport = {
   dimension: string;
   metrics: string[];
   rows: { key: string; values: number[] }[];
+  error?: string;
+};
+
+export type GoogleAnalyticsField = {
+  id: string;
+  label: string;
+  category: string;
+  description: string;
+  custom: boolean;
+  type?: string;
+};
+
+export type GoogleAnalyticsFields = {
+  propertyId: string;
+  dimensions: GoogleAnalyticsField[];
+  metrics: GoogleAnalyticsField[];
+  fetchedAt: string;
 };
 
 export type GoogleAnalyticsReports = {

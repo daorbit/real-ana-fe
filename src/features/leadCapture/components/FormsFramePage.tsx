@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { FolderOpen } from "lucide-react";
 import { AppShell } from "@/app/AppShell";
 import { EmptyState } from "@/shared/ui/EmptyState";
+import { EmbeddedAppFrame } from "@/shared/ui/EmbeddedAppFrame";
 import { useWorkspace } from "@/features/workspace/context";
 import { useAuth } from "@/features/auth/context";
 import { useTitle } from "@/shared/lib/useTitle";
@@ -71,13 +72,10 @@ function FormsFrame({ src, title }: { src: string; title: string }) {
   const sendUnreadCount = useFrameUnreadCount(frameRef);
   const sendTheme = useFrameTheme(frameRef, LEAD_FORMS_BASE);
   return (
-    <iframe
-      ref={frameRef}
-      key={src}
+    <EmbeddedAppFrame
       src={src}
       title={title}
-      className="lead-capture__frame"
-      allow="clipboard-write"
+      frameRef={frameRef}
       onLoad={() => {
         sendUnreadCount();
         sendTheme();

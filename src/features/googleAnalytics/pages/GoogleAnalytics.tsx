@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { Button, Group } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { Plus, Trash2 } from "lucide-react";
+import { FileSpreadsheet, Plus, Trash2 } from "lucide-react";
 import type { DockviewApi } from "dockview-react";
 import { AppShell } from "@/app/AppShell";
 import { PageHeader } from "@/shared/ui/Page";
@@ -20,7 +20,13 @@ import { GaBoardControls } from "@/features/googleAnalytics/board/GaBoardControl
 import { GaLockButton } from "@/features/googleAnalytics/board/GaLockButton";
 import { GaMobileBar } from "@/features/googleAnalytics/board/GaMobileBar";
 import { addWidget } from "@/features/googleAnalytics/board/gaDock";
+import { GaFilterBar } from "@/features/googleAnalytics/filters/GaFilterBar";
+import { useGaBoardFilters } from "@/features/googleAnalytics/filters/useGaBoardFilters";
+import { filterLabel } from "@/features/googleAnalytics/filters/gaFilterDimensions";
+import { useGaReportDownload } from "@/features/googleAnalytics/download/useGaReportDownload";
 import type { GaWidgetSpec } from "@/features/googleAnalytics/board/gaWidgetSpec";
+import type { GaQuestion } from "@/features/googleAnalytics/board/questions/gaQuestions";
+import { addQuestionWidgets } from "@/features/googleAnalytics/board/questions/addQuestionWidgets";
 import { useDemo } from "@/features/demo/context";
 import { usePermissions } from "@/features/workspace/context";
 
@@ -30,33 +36,68 @@ function propertyLine(name: string, id: string): string {
   return name === id ? `GA4 property ${id}` : `GA4 property ${name} · ${id}`;
 }
 
-type PickerState ={ opened: boolean; initialWidget: string | null };
+type PickerState = { opened: boolean; initialWidget: string | null; editing: GaWidgetSpec | null; panelId: string | null };
+
+const CLOSED: PickerState = { opened: false, initialWidget: null, editing: null, panelId: null };
 
 export default function GoogleAnalytics() {
   useTitle("Google Analytics");
   const workspaceId = useWorkspace().active?._id;
   const [dates, setDates] = useGaDateRange(workspaceId);
-  const source = useGaWidgetSource({ workspaceId, dates });
+  const boardFilters = useGaBoardFilters();
+  const source = useGaWidgetSource({ workspaceId, dates, filter: boardFilters.encoded });
   const compact = Boolean(useMediaQuery("(max-width: 48em)"));
   const [api, setApi] = useState<DockviewApi | null>(null);
   const [count, setCount] = useState(0);
-  const [pickerState, setPickerState] = useState<PickerState>({ opened: false, initialWidget: null });
+  const [pickerState, setPickerState] = useState<PickerState>(CLOSED);
   const [locked, setLocked] = useState(false);
   const { demo } = useDemo();
   const canEdit = usePermissions().canEdit && !demo;
 
-  const openPicker = useCallback((widgetId?: string) => setPickerState({ opened: true, initialWidget: widgetId ?? null }), []);
+  const openPicker = useCallback(
+    (widgetId?: string) => setPickerState({ ...CLOSED, opened: true, initialWidget: widgetId ?? null }),
+    [],
+  );
+  const editWidget = useCallback(
+    (panelId: string, spec: GaWidgetSpec) => setPickerState({ ...CLOSED, opened: true, editing: spec, panelId }),
+    [],
+  );
   const closePicker = useCallback(() => setPickerState((s) => ({ ...s, opened: false })), []);
-  const controls = useMemo(() => ({ openPicker }), [openPicker]);
+  const addQuestion = useCallback(
+    (question: GaQuestion) => {
+      if (!api) return;
+      const added = addQuestionWidgets(api, question);
+      if (added === 0) notify.info("Those widgets are already on your board");
+      else notify.success(added === 1 ? "Added 1 widget to your board" : `Added ${added} widgets to your board`);
+    },
+    [api],
+  );
+  const controls = useMemo(() => ({ openPicker, editWidget, addQuestion }), [openPicker, editWidget, addQuestion]);
   const picker = useMemo(() => ({ ...pickerState, onClose: closePicker }), [pickerState, closePicker]);
 
   const onAdd = useCallback(
     (spec: GaWidgetSpec) => {
       if (!api) return;
+      const editing = pickerState.panelId ? api.getPanel(pickerState.panelId) : undefined;
+      if (editing) {
+        editing.api.updateParameters({ spec });
+        editing.api.setTitle(spec.name);
+        notify.success(`${spec.name} updated`);
+        return;
+      }
       addWidget(api, spec).api.setActive();
       notify.success(`${spec.name} added to your board`);
     },
-    [api],
+    [api, pickerState.panelId],
+  );
+
+  const { filterBy: addBoardFilter } = boardFilters;
+  const filterBy = useCallback(
+    (dimension: string, value: string) => {
+      addBoardFilter(dimension, value);
+      notify.success(`Showing ${filterLabel(dimension).toLowerCase()}: ${value}`);
+    },
+    [addBoardFilter],
   );
 
   const clearBoard = () =>
@@ -69,6 +110,7 @@ export default function GoogleAnalytics() {
 
   const ready = source.kind === "ready";
   const editable = ready && !compact && Boolean(api) && canEdit;
+  const report = useGaReportDownload(source.kind === "ready" && !demo ? source : null, api);
 
   return (
     <AppShell>
@@ -80,6 +122,17 @@ export default function GoogleAnalytics() {
           ready && !compact ? (
             <Group gap="xs" wrap="nowrap">
               <GaDateRangePicker value={dates} onChange={setDates} />
+              {!demo && count > 0 && (
+                <Button
+                  size="xs"
+                  variant="default"
+                  leftSection={<FileSpreadsheet size={14} />}
+                  loading={report.busy}
+                  onClick={() => void report.download()}
+                >
+                  Download report
+                </Button>
+              )}
               {editable && count > 0 && !locked && (
                 <Button size="xs" variant="default" leftSection={<Trash2 size={14} />} onClick={clearBoard}>
                   Clear board
@@ -101,6 +154,15 @@ export default function GoogleAnalytics() {
         <GaSetupScreen workspaceId={workspaceId} source={source} />
       ) : (
         <GaBoardControls.Provider value={controls}>
+          {!demo && (
+            <GaFilterBar
+              workspaceId={source.workspaceId}
+              filters={boardFilters.filters}
+              onAdd={boardFilters.add}
+              onRemove={boardFilters.remove}
+              onClear={boardFilters.clear}
+            />
+          )}
           {compact && (
             <GaMobileBar
               propertyName={source.propertyName}
@@ -118,6 +180,7 @@ export default function GoogleAnalytics() {
             onApi={setApi}
             onCount={setCount}
             onAdd={onAdd}
+            onFilter={demo ? undefined : filterBy}
           />
         </GaBoardControls.Provider>
       )}

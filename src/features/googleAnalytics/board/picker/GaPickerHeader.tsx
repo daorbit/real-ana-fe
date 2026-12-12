@@ -8,14 +8,15 @@ type Props = {
   step: string;
   onClose: () => void;
   onBack?: () => void;
+  backLabel?: string;
   children?: ReactNode;
 };
 
-export function GaPickerHeader({ title, step, onClose, onBack, children }: Props) {
+export function GaPickerHeader({ title, step, onClose, onBack, backLabel = "Back to widgets", children }: Props) {
   return (
     <header className={classes.header}>
       {onBack && (
-        <ActionIcon variant="subtle" size="lg" className={classes.back} aria-label="Back to widgets" onClick={onBack}>
+        <ActionIcon variant="subtle" size="lg" className={classes.back} aria-label={backLabel} onClick={onBack}>
           <ChevronLeft size={18} />
         </ActionIcon>
       )}

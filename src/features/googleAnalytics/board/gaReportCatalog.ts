@@ -36,6 +36,9 @@ const money = (value: number) =>
   value >= 1_000_000 ? compact(value) : value.toLocaleString(undefined, { maximumFractionDigits: 2 });
 const seconds = (value: number) => duration(value * 1000);
 const times = (value: number) => `${value.toLocaleString(undefined, { maximumFractionDigits: 2 })}×`;
+const decimal = (value: number) => value.toLocaleString(undefined, { maximumFractionDigits: 2 });
+
+export const GA_FORMATS = { count, money, seconds, times, decimal, ratio };
 
 export const GA_REPORT_METRICS: Record<GaReportMetric, GaReportMetricDef> = {
   activeUsers: { label: "Users", format: count, additive: true },
@@ -62,6 +65,10 @@ export const GA_REPORT_METRICS: Record<GaReportMetric, GaReportMetricDef> = {
   advertiserAdCostPerKeyEvent: { label: "Cost per key event", format: money, additive: false },
   advertiserAdCostPerClick: { label: "Cost per click", format: money, additive: false },
 };
+
+export function reportMetricDef(id: string, defs?: Record<string, GaReportMetricDef>): GaReportMetricDef {
+  return defs?.[id] ?? GA_REPORT_METRICS[id as GaReportMetric] ?? { label: id, format: count, additive: true };
+}
 
 export const PREVIOUS_PREFIX = "previous:";
 

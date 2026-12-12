@@ -16,7 +16,7 @@
 .shell {
   display: flex;
   flex-direction: column;
-  height: min(720px, 84vh);
+  height: min(820px, 90vh);
 }
 
 .header {
@@ -106,13 +106,13 @@
 }
 
 .navItem:hover {
-  background: var(--surface-2);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
   color: var(--text);
 }
 
 .navItem[data-active] {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -123,7 +123,7 @@
 }
 
 .navItem[data-active] .navCount {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .main {
@@ -136,6 +136,11 @@
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
+}
+
+.shell > .main {
+  flex: 1;
+  gap: 16px;
 }
 
 .groupLabel {
@@ -180,7 +185,7 @@
   padding: 0 16px;
   border-radius: 8px;
   background: var(--canvas, var(--surface-2));
-  color: var(--accent);
+  color: var(--accent-text);
   transition: background-color 0.15s ease;
 }
 
@@ -255,7 +260,7 @@
   gap: 2px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0;
   transition: opacity 0.15s ease;
 }
@@ -287,7 +292,7 @@
 
 .setup {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 420px minmax(0, 1fr);
   flex: 1;
   min-height: 0;
 }
@@ -299,6 +304,44 @@
   padding: 20px 24px;
   border-right: 1px solid var(--border);
   overflow-y: auto;
+}
+
+.form[data-sections] {
+  gap: 0;
+  padding-top: 4px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.form[data-sections] .sourceNote {
+  border-top: 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.sectionHint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 .field {
@@ -347,8 +390,8 @@
 }
 
 .segmentOption[data-active] {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -422,7 +465,7 @@
   }
 
   .setup {
-    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-columns: 340px minmax(0, 1fr);
   }
 
   .footerHint {
@@ -431,12 +474,24 @@
 }
 
 @media (max-width: 48em) {
+  .modal {
+    border: 0;
+  }
+
   .shell {
-    height: auto;
+    height: 100%;
+    min-height: 0;
   }
 
   .header {
     flex-wrap: wrap;
+    gap: 8px;
+    min-height: 60px;
+    padding: 10px 12px 10px 16px;
+  }
+
+  .title {
+    font-size: 17px;
   }
 
   .headerSlot {
@@ -445,28 +500,92 @@
     margin-left: 0;
   }
 
-  .library,
-  .setup {
+  .library {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
   }
 
   .nav {
     flex-direction: row;
+    padding: 8px 12px;
     border-right: 0;
     border-bottom: 1px solid var(--border);
     overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navItem {
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .main {
+    padding: 16px 16px 24px;
   }
 
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .form {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+  .setup {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .previewPane {
-    height: 420px;
+    order: -1;
+    flex-shrink: 0;
+    height: 300px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .form {
+    flex-shrink: 0;
+    padding: 4px 16px 20px;
+    border-right: 0;
+    overflow: visible;
+  }
+
+  .form:not([data-sections]) {
+    padding-top: 16px;
+  }
+
+  .segment {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .segment::-webkit-scrollbar {
+    display: none;
+  }
+
+  .segmentOption {
+    flex: 1 0 auto;
+    height: 36px;
+    padding: 0 12px;
+  }
+
+  .footer {
+    gap: 8px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .footerNote {
+    display: none;
+  }
+
+  .footer > :global(.mantine-Button-root) {
+    flex: 1;
+  }
+
+  .form input {
+    font-size: 16px;
   }
 }

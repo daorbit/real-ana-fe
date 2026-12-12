@@ -40,6 +40,10 @@ function failureOf(error: FetchBaseQueryError | SerializedError | undefined): Ga
 
 const FRESH = { subscribe: false, forceRefetch: true } as const;
 
+function filterArg(source: GaSource): { filter?: string } {
+  return source.kind === "ready" && source.filter ? { filter: source.filter } : {};
+}
+
 function safeRetry(active: boolean, refetch: () => unknown) {
   return () => {
     if (active) refetch();
@@ -51,7 +55,7 @@ export function useGaOverviewData(source: GaSource) {
   const dispatch = useDispatch<AppDispatch>();
   const args =
     source.kind === "ready" && !demo
-      ? { workspaceId: source.workspaceId, days: source.days, start: source.start, end: source.end }
+      ? { workspaceId: source.workspaceId, days: source.days, start: source.start, end: source.end, ...filterArg(source) }
       : skipToken;
   const { data: realData, isLoading, isFetching, error } = useGetGoogleAnalyticsOverviewQuery(args);
   const days = source.kind === "ready" ? source.days : 0;
@@ -73,7 +77,7 @@ export function useGaReportsData(source: GaSource, dims: string) {
   const dispatch = useDispatch<AppDispatch>();
   const args =
     source.kind === "ready" && !demo && dims
-      ? { workspaceId: source.workspaceId, days: source.days, start: source.start, end: source.end, dims }
+      ? { workspaceId: source.workspaceId, days: source.days, start: source.start, end: source.end, dims, ...filterArg(source) }
       : skipToken;
   const { data: realData, isLoading, isFetching, error, refetch } = useGetGoogleAnalyticsReportsQuery(args);
   const stillMissing = args !== skipToken && Boolean(realData) && missingReportKeys(dims, realData).length > 0;

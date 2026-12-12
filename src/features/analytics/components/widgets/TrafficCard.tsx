@@ -68,7 +68,7 @@ export function TrafficCard({
           <Text c="dimmed" size="xs" ta="center" maw={340}>
             Install the tracking snippet on a site and live visitors will appear here.
           </Text>
-          <Button component={Link} to="/app/workspaces" size="xs" variant="light" mt={6} leftSection={<Plus size={14} />}>
+          <Button component={Link} to="/app/workspaces" size="xs" variant="outline" mt={6} leftSection={<Plus size={14} />}>
             Get tracking snippet
           </Button>
         </Stack>

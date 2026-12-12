@@ -24,7 +24,7 @@ export type RevenueTotals = {
 };
 
 export type WorkspaceRevenue = {
-  days: RevenueDays;
+  days: number;
   since: string;
   until: string;
   currency: Currency;

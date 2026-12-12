@@ -14,7 +14,7 @@
 }
 
 .bar {
-  background: var(--surface-2);
+  background: color-mix(in srgb, var(--border) 80%, transparent);
 }
 
 .value {

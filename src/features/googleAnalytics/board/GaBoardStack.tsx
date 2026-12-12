@@ -8,6 +8,7 @@ import { defaultBoardSpecs } from "@/features/googleAnalytics/board/gaDefaultBoa
 import { reportDimensionsOf, widgetSubtitle } from "@/features/googleAnalytics/board/gaWidgetSpec";
 import { GaWidgetBody } from "@/features/googleAnalytics/board/GaWidgetBody";
 import { GaRefreshButton } from "@/features/googleAnalytics/board/GaRefreshButton";
+import { stackLayout } from "@/features/googleAnalytics/board/gaStackLayout";
 import classes from "@/features/googleAnalytics/board/gaBoard.module.css";
 
 type Props = { saved: SerializedDockview | null; onDims: (dims: string) => void };
@@ -32,7 +33,7 @@ export function GaBoardStack({ saved, onDims }: Props) {
   return (
     <div className={classes.stack}>
       {specs.map((spec, i) => (
-        <section key={i} className={classes.stackCard} data-kind={spec.view}>
+        <section key={i} className={classes.stackCard} data-layout={stackLayout(spec)}>
           <header className={classes.stackHead}>
             <div className={classes.stackText}>
               <span className={classes.tabTitle}>{spec.name}</span>
@@ -40,7 +41,7 @@ export function GaBoardStack({ saved, onDims }: Props) {
             </div>
             <GaRefreshButton spec={spec} />
           </header>
-          <div className={classes.stackBody}>
+          <div className={classes.stackBody} data-flow={stackLayout(spec) === "flow" || undefined}>
             <GaWidgetBody spec={spec} onChange={(next) => setSpecs((list) => list.map((s, j) => (j === i ? next : s)))} />
           </div>
         </section>

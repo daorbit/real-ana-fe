@@ -16,6 +16,13 @@ import classes from "@/features/googleAnalytics/range/gaDateRange.module.css";
 
 type Draft = [string | null, string | null];
 
+const CALENDAR_CLASSES = {
+  day: classes.day,
+  calendarHeaderControl: classes.calendarHeader,
+  calendarHeaderLevel: classes.calendarHeader,
+  weekday: classes.weekday,
+};
+
 export function GaDateRangePicker({ value, onChange }: { value: GaDateRange; onChange: (range: GaDateRange) => void }) {
   const [opened, setOpened] = useState(false);
   const phone = useMediaQuery("(max-width: 48em)") ?? false;
@@ -35,7 +42,7 @@ export function GaDateRangePicker({ value, onChange }: { value: GaDateRange; onC
   const draftText = draft[0] && draft[1] ? rangeDates({ start: draft[0], end: draft[1] }) : "Pick an end date";
 
   return (
-    <Popover opened={opened} onChange={setOpened} position="bottom-end" radius="md" shadow="md" trapFocus>
+    <Popover opened={opened} onChange={setOpened} position="bottom-end" radius="md" shadow="none" trapFocus>
       <Popover.Target>
         <UnstyledButton className={classes.trigger} onClick={() => (opened ? setOpened(false) : open())} aria-haspopup="dialog">
           <CalendarDays size={15} className={classes.triggerIcon} />
@@ -76,6 +83,7 @@ export function GaDateRangePicker({ value, onChange }: { value: GaDateRange; onC
               maxDate={dayjs().format("YYYY-MM-DD")}
               minDate="2015-08-14"
               allowSingleDateInRange
+              classNames={CALENDAR_CLASSES}
             />
             <footer className={classes.footer}>
               <span className={classes.draft}>{draftText}</span>

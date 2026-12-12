@@ -102,7 +102,7 @@
 }
 
 .onAccent {
-  fill: var(--surface);
+  fill: var(--accent-contrast);
   font-size: 8px;
   font-weight: 700;
   font-family: inherit;

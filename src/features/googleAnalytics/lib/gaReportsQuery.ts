@@ -10,6 +10,7 @@ export type GaReportsArgs = {
   start?: string;
   end?: string;
   dims: string;
+  filter?: string;
   refresh?: boolean;
 };
 
@@ -20,11 +21,17 @@ function keysOf(dims: string): string[] {
 }
 
 function sameRange(a: GaReportsArgs, b: GaReportsArgs): boolean {
-  return a.workspaceId === b.workspaceId && a.days === b.days && a.start === b.start && a.end === b.end;
+  return (
+    a.workspaceId === b.workspaceId &&
+    a.days === b.days &&
+    a.start === b.start &&
+    a.end === b.end &&
+    (a.filter ?? "") === (b.filter ?? "")
+  );
 }
 
-export function gaReportsCacheKey({ workspaceId, days, start, end }: GaReportsArgs) {
-  return { workspaceId, days, start, end };
+export function gaReportsCacheKey({ workspaceId, days, start, end, filter }: GaReportsArgs) {
+  return { workspaceId, days, start, end, ...(filter ? { filter } : {}) };
 }
 
 export function missingReportKeys(dims: string, data: GoogleAnalyticsReports | undefined): string[] {
@@ -54,11 +61,11 @@ export async function gaReportsQuery(
 ): Promise<Result<GoogleAnalyticsReports>> {
   const missing = args.refresh ? [] : missingReportKeys(args.dims, cachedReports(queryApi.getState(), args));
   const dims = missing.length > 0 ? missing.join(",") : args.dims;
-  const { workspaceId, days, start, end, refresh } = args;
+  const { workspaceId, days, start, end, filter, refresh } = args;
   const result = await baseQuery(
     {
       url: `/api/workspaces/${workspaceId}/google-analytics/reports`,
-      params: { days, start, end, dims, refresh: refresh ? 1 : undefined },
+      params: { days, start, end, dims, filter: filter || undefined, refresh: refresh ? 1 : undefined },
     },
     queryApi,
     extra,

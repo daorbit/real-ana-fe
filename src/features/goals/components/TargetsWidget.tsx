@@ -55,7 +55,7 @@ export function TargetsWidget({ workspaceId }: { workspaceId: string }) {
             <Text size="xs" c="dimmed" ta="center" maw={240}>
               Set a monthly or quarterly target and watch it fill up here.
             </Text>
-            <Button component={Link} to="/app/goals" size="xs" variant="light" radius="xl" leftSection={<Plus size={13} />}>
+            <Button component={Link} to="/app/goals" size="xs" variant="outline" leftSection={<Plus size={13} />}>
               Set a goal
             </Button>
           </Stack>

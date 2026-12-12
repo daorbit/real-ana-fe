@@ -37,7 +37,7 @@
   color-scheme: inherit;
   --dv-group-view-background-color: var(--surface);
   --dv-tabs-and-actions-container-background-color: var(--surface);
-  --dv-tabs-and-actions-container-height: 58px;
+  --dv-tabs-and-actions-container-height: 60px;
   --dv-tabs-and-actions-container-font-size: 13px;
   --dv-activegroup-visiblepanel-tab-background-color: transparent;
   --dv-activegroup-hiddenpanel-tab-background-color: transparent;
@@ -72,7 +72,7 @@
   --dv-tab-margin: 0;
   --dv-tab-border-radius: 8px;
   --dv-tab-close-icon-size: 10px;
-  --dv-border-radius: 10px;
+  --dv-border-radius: 8px;
   --dv-sash-border-radius: 4px;
   --dv-dropdown-border-radius: 8px;
   --dv-spacing-padding: 0px;
@@ -93,7 +93,7 @@
 :global(.dockview-theme-quantalog .dv-groupview:focus-within) {
   box-sizing: border-box;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
   outline: none;
   background: var(--surface);
   overflow: hidden;
@@ -136,8 +136,8 @@
 
 :global(.dockview-theme-quantalog .dv-tabs-and-actions-container) {
   align-items: center;
-  padding: 0 10px 0 2px;
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  padding: 0 12px 0 2px;
+  border-bottom: 1px solid var(--border);
   border-radius: 0;
 }
 
@@ -179,7 +179,11 @@
 }
 
 :global(.dockview-theme-quantalog .dv-tab.dv-inactive-tab) {
-  opacity: 0.7;
+  opacity: 0.55;
+}
+
+:global(.dockview-theme-quantalog .dv-tab.dv-inactive-tab:hover) {
+  opacity: 0.85;
 }
 
 :global(.dockview-theme-quantalog .dv-default-tab-action) {
@@ -188,7 +192,7 @@
 
 :global(.dockview-theme-quantalog .dv-drop-target-anchor),
 :global(.dockview-theme-quantalog .dv-drop-target-selection) {
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 :global(.dockview-theme-quantalog .dv-drop-target-anchor::after),

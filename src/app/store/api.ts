@@ -51,6 +51,7 @@ import type {
   GoogleReviewsList, GoogleSyncResult, GooglePlaceResult,
   SearchConsoleStatus, SearchConsoleProperties, SearchPerformance,
   GoogleAnalyticsStatus, GoogleAnalyticsBoard, GoogleAnalyticsOverview, GoogleAnalyticsRealtime, GoogleAnalyticsReports,
+  GoogleAnalyticsFields,
   SearchBreakdown, SearchBreakdownDimension, SearchSitemaps, SearchInspection,
   SearchType, SearchBreakdownSort, SearchInsights, SearchDrilldown, SearchHourly,
   SearchTrackedKeywords, SearchCompetingPages,
@@ -3040,11 +3041,11 @@ export const api = createApi({
 
     getGoogleAnalyticsOverview: build.query<
       GoogleAnalyticsOverview,
-      { workspaceId: string; days: number; start?: string; end?: string; refresh?: boolean }
+      { workspaceId: string; days: number; start?: string; end?: string; filter?: string; refresh?: boolean }
     >({
-      query: ({ workspaceId, days, start, end, refresh }) => ({
+      query: ({ workspaceId, days, start, end, filter, refresh }) => ({
         url: `/api/workspaces/${workspaceId}/google-analytics/overview`,
-        params: { days, start, end, refresh: refresh ? 1 : undefined },
+        params: { days, start, end, filter: filter || undefined, refresh: refresh ? 1 : undefined },
       }),
       serializeQueryArgs: ({ queryArgs }) => ({ ...queryArgs, refresh: undefined }),
       keepUnusedDataFor: 1800,
@@ -3065,6 +3066,12 @@ export const api = createApi({
     getGoogleAnalyticsRealtime: build.query<GoogleAnalyticsRealtime, string>({
       query: (workspaceId) => `/api/workspaces/${workspaceId}/google-analytics/realtime`,
       providesTags: ["GoogleAnalyticsReport"],
+    }),
+
+    getGoogleAnalyticsFields: build.query<GoogleAnalyticsFields, string>({
+      query: (workspaceId) => `/api/workspaces/${workspaceId}/google-analytics/fields`,
+      keepUnusedDataFor: 3600,
+      providesTags: ["GoogleAnalytics"],
     }),
 
     getSearchConsoleStatus: build.query<SearchConsoleStatus, string>({
@@ -3457,6 +3464,7 @@ export const {
   useSaveGoogleAnalyticsBoardMutation,
   useGetGoogleAnalyticsRealtimeQuery,
   useGetGoogleAnalyticsReportsQuery,
+  useGetGoogleAnalyticsFieldsQuery,
   useGetSearchConsoleStatusQuery,
   useGetSearchConsolePropertiesQuery,
   useLinkSearchConsolePropertyMutation,

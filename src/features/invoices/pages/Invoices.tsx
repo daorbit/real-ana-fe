@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { FolderOpen, ReceiptText } from "lucide-react";
 import { AppShell } from "@/app/AppShell";
 import { EmptyState } from "@/shared/ui/EmptyState";
+import { EmbeddedAppFrame } from "@/shared/ui/EmbeddedAppFrame";
 import { useWorkspace } from "@/features/workspace/context";
 import { useWorkspaceApps } from "@/features/workspace/useWorkspaceApps";
 import { useAuth } from "@/features/auth/context";
@@ -81,13 +82,10 @@ function InvoicesFrame({ src }: { src: string }) {
   const sendUnreadCount = useFrameUnreadCount(frameRef, INVOICES_APP_BASE);
   const sendTheme = useFrameTheme(frameRef, INVOICES_APP_BASE);
   return (
-    <iframe
-      ref={frameRef}
-      key={src}
+    <EmbeddedAppFrame
       src={src}
       title="Invoices"
-      className={classes.frame}
-      allow="clipboard-write"
+      frameRef={frameRef}
       onLoad={() => {
         sendUnreadCount();
         sendTheme();

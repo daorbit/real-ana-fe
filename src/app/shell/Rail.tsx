@@ -96,7 +96,7 @@ export function Rail({
   }
 
   return (
-    <MantineShell.Navbar p={collapsed ? 8 : "md"} pr={collapsed ? 0 : undefined} className={classes.rail}>
+    <MantineShell.Navbar p={collapsed ? 8 : "md"} className={classes.rail}>
       <MantineShell.Section visibleFrom="sm" mb="md">
         <Group gap={4} wrap="nowrap" align="center" justify={collapsed ? "center" : undefined}>
           {!collapsed && (

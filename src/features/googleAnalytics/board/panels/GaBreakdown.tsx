@@ -14,12 +14,14 @@ export function GaBreakdown({
   metricLabel,
   format,
   additive,
+  onPick,
 }: {
   rows: GaBreakdownRow[];
   view: GaView;
   metricLabel: string;
   format: (value: number) => string;
   additive: boolean;
+  onPick?: (key: string) => void;
 }) {
   const total = rows.reduce((sum, r) => sum + r.value, 0);
 
@@ -42,6 +44,7 @@ export function GaBreakdown({
     <div className={classes.scroll}>
       <RankList
         limit={rows.length}
+        onSelect={onPick}
         items={rows.map((r, i) => ({
           id: r.key,
           tone: rankTone(i),

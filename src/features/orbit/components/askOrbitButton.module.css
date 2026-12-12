@@ -1,0 +1,27 @@
+.button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.button:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.button:disabled,
+.button[data-disabled] {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.icon {
+  color: var(--accent-text);
+}
+
+.icon:hover {
+  background: var(--accent-soft);
+}

@@ -1,0 +1,146 @@
+.filterRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "field field remove"
+    "op value .";
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text) 2%, var(--surface));
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.starters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.starter {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.starter:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent-text);
+}
+
+.starter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.filterField {
+  grid-area: field;
+}
+
+.filterOp {
+  grid-area: op;
+}
+
+.filterValue {
+  grid-area: value;
+}
+
+.filterRemove {
+  grid-area: remove;
+}
+
+.input {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.input:focus,
+.input:focus-within {
+  border-color: var(--accent);
+}
+
+.pill {
+  height: 24px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.pill button {
+  color: var(--accent-text);
+}
+
+.dropdown {
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.groupLabel {
+  padding: 8px 10px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.groupLabel::after {
+  display: none;
+}
+
+.option {
+  min-height: 32px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.option:hover,
+.option[data-combobox-selected] {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text);
+}
+
+.option[data-checked] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.empty {
+  padding: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.filterRow .remove {
+  color: var(--muted);
+}
+
+.filterRow .remove:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text);
+}
+
+.inlineButton {
+  align-self: flex-start;
+}

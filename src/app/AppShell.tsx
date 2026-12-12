@@ -123,7 +123,7 @@ export function ShellFrame({ children }: { children: ReactNode }) {
       <MantineShell
         header={{ height: { base: "calc(3rem + env(safe-area-inset-top))", sm: 0 } }}
         navbar={{
-          width: collapsed ? 48 : 232,
+          width: collapsed ? 56 : 232,
           breakpoint: "sm",
           collapsed: { mobile: !navOpen },
         }}

@@ -32,6 +32,8 @@
 
 .dropdown {
   padding: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -60,7 +62,7 @@
 }
 
 .preset:hover {
-  background: var(--surface-hover);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
 }
 
 .preset[data-static] {
@@ -71,13 +73,59 @@
   background: transparent;
 }
 
-.preset[data-active] {
-  background: var(--surface-hover);
+.preset[data-active],
+.preset[data-active]:hover {
+  background: var(--accent-soft);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
-.preset[data-active] svg {
-  color: var(--accent);
+.day {
+  color: var(--text);
+}
+
+.day[data-weekend] {
+  color: var(--text);
+}
+
+.day[data-outside] {
+  color: var(--muted);
+}
+
+.day[data-disabled] {
+  color: var(--muted);
+  opacity: 0.5;
+}
+
+.day:not([data-disabled]):not([data-selected]):not([data-in-range]):hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.day[data-in-range] {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.day[data-in-range]:hover {
+  background: var(--accent-soft-hover);
+}
+
+.day[data-selected],
+.day[data-selected]:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.calendarHeader {
+  color: var(--text);
+}
+
+.calendarHeader:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.weekday {
+  color: var(--muted);
 }
 
 .calendar {
