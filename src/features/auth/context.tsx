@@ -12,6 +12,7 @@ import { setReportingUser } from "@/shared/lib/errorReporting";
 import { rememberUser, type LoginMethod } from "@/features/auth/lastUser";
 import { hideLock, showLock } from "@/shared/lib/lockState";
 import { retryLockedQueries } from "@/features/auth/retryLockedQueries";
+import { provePasskey } from "@/features/auth/passkeys/passkeyClient";
 import type { ProfileUpdate, User } from "@/shared/types";
 import type { IdentityProof } from "@/features/auth/components/settings/identityProof";
 
@@ -54,6 +55,8 @@ type AuthState = {
   lockScreenNow: () => Promise<void>;
   /** Prove the PIN or a TOTP code and clear the lock. */
   unlockScreen: (proof: { pin: string } | { totpCode: string }) => Promise<void>;
+  passkeySignIn: (autofill?: boolean) => Promise<void>;
+  unlockWithPasskey: () => Promise<void>;
   startDemo: () => Promise<void>;
   logout: () => void;
   deleteAccount: (confirmEmail: string, proof?: IdentityProof) => Promise<void>;
@@ -276,6 +279,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     retryLockedQueries(dispatch, store.getState);
   };
 
+  const passkeySignIn = async (autofill = false) => {
+    const r = await provePasskey<AuthResp>("login", autofill);
+    rememberSession(r.session);
+    dispatch(rtkApi.util.resetApiState());
+    setUser(r.user);
+    rememberUser(r.user, "passkey");
+  };
+
+  const unlockWithPasskey = async () => {
+    await provePasskey<{ ok: boolean }>("unlock");
+    hideLock();
+    retryLockedQueries(dispatch, store.getState);
+  };
+
   const updateProfile = async (patch: ProfileUpdate) => {
     const updated = await api.patch<User>("/api/auth/me", patch);
     // /api/auth/me does not echo `impersonating` on PATCH, and losing it would
@@ -356,7 +373,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, isDemo: Boolean(user?.demo), login, verifyTotp, googleSignIn, adoptSession, signup, verifySignup, resendSignupCode, forgotPassword, resetPassword, resendResetCode, changePassword, setPin, enableScreenLock, disableScreenLock, lockScreenNow, unlockScreen, startDemo, logout, deleteAccount, updateProfile, uploadAvatar, removeAvatar, impersonate, exitImpersonation, refreshUser }}
+      value={{ user, loading, isDemo: Boolean(user?.demo), login, verifyTotp, googleSignIn, adoptSession, signup, verifySignup, resendSignupCode, forgotPassword, resetPassword, resendResetCode, changePassword, setPin, enableScreenLock, disableScreenLock, lockScreenNow, unlockScreen, passkeySignIn, unlockWithPasskey, startDemo, logout, deleteAccount, updateProfile, uploadAvatar, removeAvatar, impersonate, exitImpersonation, refreshUser }}
     >
       {children}
     </AuthContext.Provider>

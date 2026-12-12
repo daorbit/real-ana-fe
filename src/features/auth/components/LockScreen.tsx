@@ -7,11 +7,12 @@ import { SupportRequestModal } from "@/app/shell/SupportRequestModal";
 import { CodeInput } from "./CodeInput";
 import { SecureDialog, SecureDialogButton, SecureDialogLink, SecureDialogLinks } from "./SecureDialog";
 import { useTrapSafeFocus } from "./useTrapSafeFocus";
+import { passkeyCancelled, passkeysSupported } from "@/features/auth/passkeys/passkeyClient";
 
 const CODE_LENGTH = { pin: 4, totp: 6 } as const;
 
 export function LockScreen() {
-  const { user, unlockScreen } = useAuth();
+  const { user, unlockScreen, unlockWithPasskey } = useAuth();
   const [visible, setVisible] = useState(isLocked());
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -46,6 +47,21 @@ export function LockScreen() {
     }
   };
 
+  const unlockWithFace = async () => {
+    setBusy(true);
+    try {
+      await unlockWithPasskey();
+      setCode("");
+    } catch (err) {
+      if (!passkeyCancelled(err)) notify.error(errMessage(err, "Face ID or fingerprint didn't work. Use your PIN."), "Screen lock");
+      focusCode();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const canUseFace = Boolean(user.passkeyCount) && passkeysSupported();
+
   const switchMode = () => {
     setMode((m) => (m === "pin" ? "totp" : "pin"));
     setCode("");
@@ -79,6 +95,11 @@ export function LockScreen() {
         </SecureDialogButton>
 
         <SecureDialogLinks>
+          {canUseFace && (
+            <SecureDialogLink onClick={() => void unlockWithFace()} disabled={busy}>
+              Unlock with Face ID or fingerprint
+            </SecureDialogLink>
+          )}
           {user.totpEnabled && user.hasPin && (
             <SecureDialogLink onClick={switchMode}>
               {mode === "pin" ? "Use an authenticator code instead" : "Use your PIN instead"}

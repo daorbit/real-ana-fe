@@ -38,6 +38,7 @@ export type User = {
   screenLockEnabled?: boolean;
   /** Whether a quick-unlock PIN is set. */
   hasPin?: boolean;
+  passkeyCount?: number;
   /** True the instant `/me` is read while the account is locked — normally
    * false, since a locked session gets a 423 before it would see this. */
   locked?: boolean;

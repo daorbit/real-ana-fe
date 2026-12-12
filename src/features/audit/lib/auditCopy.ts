@@ -21,6 +21,7 @@ const LOGIN_METHODS: Record<string, string> = {
   google: "with Google",
   "2fa": "with two-factor authentication",
   backup_code: "with a backup code",
+  passkey: "with Face ID or fingerprint",
 };
 
 const APP_NAMES: Record<string, string> = {
@@ -204,6 +205,8 @@ const SELF_COPY: Record<string, Describe> = {
   "account.sessions_revoked": (e) => `Signed out ${plural(e.meta.count, "other session")}`,
   "account.screen_lock_enabled": () => "Turned on the screen lock",
   "account.screen_lock_disabled": () => "Turned off the screen lock",
+  "account.passkey_added": () => "Set up Face ID and fingerprint on a device",
+  "account.passkey_removed": () => "Removed Face ID and fingerprint from a device",
   "account.impersonated": () => "Quantalog support opened your account",
   "account.role_changed": (e) => `Quantalog changed your account role to ${String(e.meta.to ?? "").replace("_", " ")}`,
 };

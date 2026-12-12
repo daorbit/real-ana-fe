@@ -3,7 +3,7 @@ import type { User } from "@/shared/types";
  
 const KEY = "quantalog_last_user";
 
-export type LoginMethod = "password" | "google" | "linkedin" | "github";
+export type LoginMethod = "password" | "google" | "linkedin" | "github" | "passkey";
 
 export type LastUser = {
   name: string;
