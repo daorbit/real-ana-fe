@@ -3,7 +3,7 @@ import {
   Button, TextInput, Stack, Avatar, Loader, UnstyledButton,
 } from "@mantine/core";
 import { ArrowRight, Camera, Smile, Trash2, Upload, UserRound } from "lucide-react";
-import AvatarCropper from "@/shared/ui/AvatarCropper";
+import { LazyAvatarCropper } from "@/shared/ui/LazyAvatarCropper";
 import { AvatarPresetPicker } from "@/shared/ui/AvatarPresetPicker";
 import { PhoneInput, joinNumber, localNumberError } from "@/shared/ui/PhoneInput";
 import { useAuth } from "@/features/auth/context";
@@ -247,7 +247,7 @@ export function ProfileStep({ onDone }: { onDone: () => void }) {
         </div>
       </div>
 
-      <AvatarCropper
+      <LazyAvatarCropper
         file={pending}
         busy={avatarBusy}
         onCancel={() => setPending(null)}

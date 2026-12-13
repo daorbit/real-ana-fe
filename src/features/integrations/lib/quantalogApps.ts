@@ -63,22 +63,6 @@ export const WORKSPACE_APP_INFO: Record<WorkspaceAppId, WorkspaceAppInfo> = {
       { title: "Find them fast", body: "Pin the important ones, and search every note from the command palette with Ctrl K." },
     ],
   },
-  reviews: {
-    id: "reviews",
-    tileId: "quantalog-reviews",
-    name: "Quantalog Reviews",
-    navLabel: "Reviews",
-    route: "/app/reviews",
-    location: "in the sidebar",
-    offNote: "Your Google connection and synced reviews are kept, so turning it back on picks up where you left off.",
-    tagline: "Your Google reviews, synced into Quantalog.",
-    description: "Connect your Google Business Profile to see every review and your rating breakdown in one place, and serve them on your website through the Quantalog API.",
-    features: [
-      { title: "Every review in one place", body: "Ratings, comments and your replies for each business location, kept in sync automatically." },
-      { title: "Rating breakdown", body: "See how your stars split from five to one, and spot a dip before it shows on Google." },
-      { title: "On your website", body: "Show your best reviews on your own site through the Quantalog API." },
-    ],
-  },
   links: {
     id: "links",
     tileId: "quantalog-links",
@@ -306,7 +290,6 @@ export const WORKSPACE_APP_IDS: WorkspaceAppId[] = [
   "compare",
   "goals",
   "notes",
-  "reviews",
   "links",
   "media",
   "alerts",
@@ -327,9 +310,7 @@ const APP_AVAILABLE: Partial<Record<WorkspaceAppId, boolean>> = {
   invoicing: Boolean(import.meta.env.VITE_INVOICES_URL),
 };
 
-const APP_COMING_SOON: Partial<Record<WorkspaceAppId, boolean>> = {
-  reviews: true,
-};
+const APP_COMING_SOON: Partial<Record<WorkspaceAppId, boolean>> = {};
 
 function appAvailable(id: WorkspaceAppId): boolean {
   return APP_AVAILABLE[id] ?? true;

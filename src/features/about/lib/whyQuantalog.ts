@@ -36,7 +36,7 @@ export const WHY_SECTIONS: DocSection[] = [
     blocks: [
       {
         kind: "p",
-        text: "Quantalog is a growth workspace. It brings website analytics, lead capture, SEO, social posting, Google reviews, email campaigns and invoicing into one place, so the whole path from a first visit to a paid invoice lives in one workspace instead of five or six separate tools.",
+        text: "Quantalog is a growth workspace. It brings website analytics, lead capture, SEO, social posting, email campaigns and invoicing into one place, so the whole path from a first visit to a paid invoice lives in one workspace instead of five or six separate tools.",
       },
       {
         kind: "p",
@@ -61,7 +61,7 @@ export const WHY_SECTIONS: DocSection[] = [
           "Small and growing businesses that sell services, products or bookings online.",
           "Agencies and freelancers who run websites, forms and reports for several clients.",
           "Founders and SaaS teams who want honest numbers without a cookie banner.",
-          "Local businesses that live on enquiries, bookings and Google reviews.",
+          "Local businesses that live on enquiries and bookings.",
           "Creators and marketers who publish on LinkedIn and Instagram and need to know what works.",
         ],
       },
@@ -97,7 +97,7 @@ export const WHY_SECTIONS: DocSection[] = [
         items: [
           "Audit any page for SEO, performance and accessibility, with a list of fixes.",
           "Read your Google Search Console data next to your traffic.",
-          "Check how you appear in AI search answers, track backlinks and compare against competitors.",
+          "Check how you appear in AI search answers, and compare against competitors.",
         ],
       },
       { kind: "h3", text: "Stay in front of people" },
@@ -106,7 +106,7 @@ export const WHY_SECTIONS: DocSection[] = [
         items: [
           "Plan and schedule LinkedIn and Instagram posts on a calendar.",
           "Send email campaigns to the leads you captured.",
-          "Reply to Google reviews and publish a link-in-bio page.",
+          "Publish a link-in-bio page.",
         ],
       },
       { kind: "h3", text: "Close and get paid" },
@@ -164,7 +164,7 @@ export const WHY_SECTIONS: DocSection[] = [
           { title: "Add your website", text: "Create a workspace, add your site and paste one small script before </head>. Your first visit shows up live." },
           { title: "Turn on the apps you need", text: "Open Apps and switch on only what you use, such as Tasks, Invoicing, Alerts or Campaigns." },
           { title: "Publish a form", text: "Start from a template, a sentence for Orbit or a blank form, then share the link or embed it on your site." },
-          { title: "Connect your channels", text: "Connect Search Console, Google reviews, LinkedIn, Instagram, Telegram or WhatsApp in a few clicks." },
+          { title: "Connect your channels", text: "Connect Search Console, LinkedIn, Instagram, Telegram or WhatsApp in a few clicks." },
           { title: "Read and act", text: "Schedule an email report, check Insights each week and ask Orbit what changed and why." },
         ],
       },

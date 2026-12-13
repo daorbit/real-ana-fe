@@ -42,7 +42,8 @@ const STEPS = [
     label: "Use cases",
     hint: "What it's for",
     title: "What do you want Quantalog for?",
-    lede: "We'll put those pages first and give you a short checklist to get going.",
+    lede: "We'll put those pages first.",
+    wide: true,
   },
   {
     label: "Your site",
@@ -209,7 +210,6 @@ export default function Onboarding() {
   const [domain, setDomain] = useState("");
   const [framework, setFramework] = useState<FrameworkId>("html");
   const [purpose, setPurpose] = useState("");
-  const [logoUrl, setLogoUrl] = useState("");
   const [siteError, setSiteError] = useState<string | null>(null);
   const [domainError, setDomainError] = useState<string | null>(null);
 
@@ -323,7 +323,6 @@ export default function Onboarding() {
         domain: v.normalizeDomain(domain),
         framework,
         purpose: purpose.trim(),
-        logoUrl: logoUrl || undefined,
       }).unwrap();
       setSite(created);
       setStep(INSTALL_STEP);
@@ -373,26 +372,12 @@ export default function Onboarding() {
     : step;
 
   if (step === BILLING_STEP) {
-    const wide = STEPS[step];
     return (
       <div className={`${s.shell} onb-form`}>
         <div className={s.wash} aria-hidden="true" />
         <SetupRail step={displayStep} steps={displaySteps} onSkip={skip} brand={<Wordmark />} />
         <div className={s.main}>
         <SetupBar step={displayStep} steps={displaySteps} onBack={goBack} onSkip={skip} />
-
-        {/* These two steps are full-bleed — a theme picker beside a preview, a
-            three-across pricing grid — so they cannot use the centred column
-            the other steps put their heading in, and until now they simply had
-            no heading at all. Every other screen in the flow says what it is
-            asking; landing on a wall of plan cards with nothing above it was
-            the one place that did not. */}
-        {wide && (
-          <div className={s.wideHead}>
-            <h1 className={s.wideTitle}>{wide.title}</h1>
-            <p className={s.wideLede}>{wide.lede}</p>
-          </div>
-        )}
 
         <BillingStep onBack={() => setStep(beforeBilling)} onDone={done} />
         </div>
@@ -503,8 +488,6 @@ export default function Onboarding() {
                 }}
                 purpose={purpose}
                 onPurposeChange={setPurpose}
-                logoUrl={logoUrl}
-                onLogoChange={setLogoUrl}
               />
             )}
 

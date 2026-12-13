@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Center, Select, Stack, Text, ThemeIcon } from "@mantine/core";
+import { Select, Text } from "@mantine/core";
 import { PanelSkeleton } from "@/shared/ui/Skeletons";
-import { Globe } from "lucide-react";
+import { StartHero, StartScreen } from "@/shared/ui/start/StartScreen";
+import { Globe, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useGetSeoShareLinksQuery, useGetSitesQuery } from "@/app/store";
 import { SectionHead } from "../SectionHead";
@@ -41,15 +42,15 @@ export function SeoShareTab({ workspaceId }: { workspaceId: string }) {
 
   if (!sites.length) {
     return (
-      <Center py={48}>
-        <Stack align="center" gap={8} maw={400}>
-          <ThemeIcon variant="light" color="gray" size={48} radius="md">
-            <Globe size={22} />
-          </ThemeIcon>
-          <Text fw={650} mt={4}>{t("share.seoNoSitesTitle")}</Text>
-          <Text c="dimmed" size="sm" ta="center">{t("share.seoNoSitesBody")}</Text>
-        </Stack>
-      </Center>
+      <StartScreen>
+        <StartHero
+          id="seo-share-start-title"
+          icon={TrendingUp}
+          hue="teal"
+          title={t("share.seoNoSitesTitle")}
+          text={t("share.seoNoSitesBody")}
+        />
+      </StartScreen>
     );
   }
 

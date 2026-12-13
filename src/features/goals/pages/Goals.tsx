@@ -28,14 +28,15 @@ export default function Goals() {
   const { targets, loading, refresh, refreshing, lastUpdated } = useTargets(goalsOn ? workspaceId : undefined);
   const editor = useTargetEditor(workspaceId);
   const hasTargets = goalsOn && targets.length > 0;
+  const showStart = goalsOn && !loading && !hasTargets;
   const allowance = useFeatureAllowance("goalTargets", targets.length);
   const openNew = (preset: Parameters<typeof editor.openNew>[0] = null) => allowance.guard(() => editor.openNew(preset));
 
   return (
     <AppShell>
       <PageHeader
-        title="Goals"
-        description="Monthly and quarterly targets that track themselves."
+        title={showStart ? undefined : "Goals"}
+        description={showStart ? undefined : "Monthly and quarterly targets that track themselves."}
         docsPath={DOCS_SLUGS.goals}
         actions={
           hasTargets ? (

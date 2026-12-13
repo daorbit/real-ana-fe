@@ -238,8 +238,8 @@ function MediaLibrary() {
   return (
     <AppShell>
       <PageHeader
-        title="Media"
-        description={`Files ${active.name} can use on posts, forms and payment windows.`}
+        title={libraryEmpty ? undefined : "Media"}
+        description={libraryEmpty ? undefined : `Files ${active.name} can use on posts, forms and payment windows.`}
         docsPath={DOCS_SLUGS.mediaLibrary}
         actions={
           <Group gap="xs" wrap="nowrap">

@@ -9,6 +9,7 @@ import { AppShell } from "@/app/AppShell";
 import { useGetSearchConsoleStatusQuery, useGetSearchDrilldownQuery } from "@/app/store";
 import { errMessage } from "@/shared/lib/notify";
 import { useTitle } from "@/shared/lib/useTitle";
+import { useUrlParams } from "@/shared/lib/useUrlParams";
 import { compact } from "@/shared/lib";
 import { useDemo } from "@/features/demo/context";
 import { demoSearchConsoleStatus, demoSearchDrilldown } from "@/features/demo/demoSearchConsole";
@@ -49,7 +50,9 @@ export default function SearchConsolePageDetail() {
   const days = Math.min(Number(search.get("days") ?? "28") || 28, maxDays);
   const type = (search.get("type") as SearchType | null) ?? "web";
   const [selected, setSelected] = useState<MetricKey[]>(["clicks", "impressions"]);
-  const [query, setQuery] = useState<string | null>(null);
+  const { patch } = useUrlParams();
+  const query = search.get("q");
+  const setQuery = (next: string | null) => patch({ q: next });
   const [orbitOpen, setOrbitOpen] = useState(false);
   const orbitAvailable = Boolean(useOrbitOptional()?.chat.available);
   const explain = useSearchOrbitExplain({ workspaceId, siteId, days, type, pageUrl });

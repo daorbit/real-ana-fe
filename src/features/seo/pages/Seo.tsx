@@ -11,11 +11,9 @@ import {
   TrendingUp, TrendingDown, Minus,
 } from "lucide-react";
 import { SeoReportActions } from "@/features/seo/components/layout/SeoReportActions";
-import { useTranslation } from "react-i18next";
 import { AppShell } from "@/app/AppShell";
 import { AuditCrawlView } from "@/features/seo/components/audit/AuditCrawlView";
-import { HelpDrawer } from "@/shared/ui/HelpDrawer";
-import { getSeoHelp } from "@/features/seo/components/help";
+import { DocsDrawer } from "@/shared/ui/DocsDrawer";
 import { PageHeader } from "@/shared/ui/Page";
 import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
 import { useWorkspace, usePermissions } from "@/features/workspace/context";
@@ -269,7 +267,6 @@ function Block({ id, children }: { id: SeoSubId; children: ReactNode }) {
 
 export default function Seo() {
   useTitle("SEO");
-  const { t } = useTranslation();
   const phone = useMediaQuery("(max-width: 48em)") ?? false;
   const { active } = useWorkspace();
   const { canEdit } = usePermissions();
@@ -537,6 +534,7 @@ export default function Seo() {
     <>
       Audit each page of a tracked site: meta tags, content, technical setup and Lighthouse scores.{" "}
       <SeoHelpLink onHelp={() => setHelpOpen(true)} />
+      <DocsDrawer path={DOCS_SLUGS.seo} opened={helpOpen} onClose={() => setHelpOpen(false)} />
     </>
   );
 
@@ -562,7 +560,7 @@ export default function Seo() {
   if (!sites.length) {
     return (
       <AppShell>
-        <PageHeader title={pageTitle} description={pageDescription} docsPath={DOCS_SLUGS.seo} />
+        <PageHeader docsPath={DOCS_SLUGS.seo} />
         <SeoNoSitePanel canEdit={canEdit} />
       </AppShell>
     );
@@ -627,8 +625,8 @@ export default function Seo() {
       />
 
       <PageHeader
-        title={pageTitle}
-        description={pageDescription}
+        title={showStart ? undefined : pageTitle}
+        description={showStart ? undefined : pageDescription}
         docsPath={DOCS_SLUGS.seo}
         actions={phone ? undefined : reportActions(false)}
       />
@@ -657,14 +655,6 @@ export default function Seo() {
         {data && report && (
           <>
             <SeoTabIntro tab={tabDef} onHelp={() => setHelpOpen(true)} onJump={jumpTo} showText={false} />
-
-            <HelpDrawer
-              opened={helpOpen}
-              onClose={() => setHelpOpen(false)}
-              title={t("help.seo.title")}
-              sections={getSeoHelp(t)}
-              initialId={tabDef.helpId}
-            />
 
             <div className={`seo-report ${layout.report}`} data-stale={switchingPage || undefined} aria-busy={switchingPage}>
               {SEO_TABS.filter((x) => visited.has(x.id)).map((x) => (

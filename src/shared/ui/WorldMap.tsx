@@ -1,12 +1,18 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { Center, SegmentedControl } from "@mantine/core";
 import { CircleDot, Map as MapIcon, MapPinned, Satellite } from "lucide-react";
 import { RankCard } from "@/shared/ui/rank/RankCard";
-import { SatelliteMap } from "@/shared/ui/SatelliteMap";
+import { Bricks } from "@/shared/ui/Bricks";
 import { countryName } from "@/shared/lib";
 import type { Bucket } from "@/shared/types";
 import { FlatWorldMap } from "@/shared/ui/worldMap/FlatWorldMap";
 import { BubbleWorldMap } from "@/shared/ui/worldMap/BubbleWorldMap";
+
+const SatelliteMap = lazy(() =>
+  import("@/shared/ui/SatelliteMap").then((m) => ({ default: m.SatelliteMap })),
+);
+
+const SATELLITE_FALLBACK = [{ height: 320 }];
 
 type MapView = "bubbles" | "flat" | "basic" | "satellite";
 
@@ -104,7 +110,9 @@ export function WorldMap({
       }
     >
       {view === "satellite" ? (
-        <SatelliteMap countries={activeCountries} />
+        <Suspense fallback={<Bricks rows={SATELLITE_FALLBACK} label="Loading map" />}>
+          <SatelliteMap countries={activeCountries} />
+        </Suspense>
       ) : view === "bubbles" ? (
         <BubbleWorldMap byName={byName} onHover={setHover} onSelect={onSelect} />
       ) : (

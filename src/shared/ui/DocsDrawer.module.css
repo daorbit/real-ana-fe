@@ -1,0 +1,42 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  max-width: 100vw;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+}
+
+.bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 10px 0 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.barIcon {
+  flex-shrink: 0;
+  color: var(--text-2);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.frameArea {
+  flex: 1;
+  min-height: 0;
+}

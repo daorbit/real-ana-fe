@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Loader, Modal, Text } from "@mantine/core";
+import { Modal, Text } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { ArrowRight, CornerDownLeft, FileText, Search } from "lucide-react";
 import { useGetSearchBreakdownQuery } from "@/app/store";
@@ -8,6 +8,7 @@ import { demoSearchBreakdown } from "@/features/demo/demoSearchConsole";
 import type { SearchType } from "@/shared/types";
 import { METRIC_BY_KEY, pagePath, propertyLabel, resolvePageUrl } from "../searchMetrics";
 import { PositionChip } from "./SearchCells";
+import { FinderSkeleton } from "./SearchSkeletons";
 import classes from "./finder.module.css";
 
 type FinderItem = { url: string; direct: boolean; clicks?: number; impressions?: number; position?: number };
@@ -57,8 +58,8 @@ export function PageFinderDialog({
     const rows = demoSearchBreakdown("page", days).rows.filter((r) => r.key.toLowerCase().includes(q.toLowerCase()));
     return rows.slice(0, 8);
   }, [demo, opened, days, q]);
-  const data = demoRows ? { rows: demoRows } : real.data;
-  const isFetching = demoRows ? false : real.isFetching;
+  const data = demoRows ? { rows: demoRows } : real.currentData;
+  const loading = !demoRows && !real.currentData && !real.error;
 
   useEffect(() => {
     if (!opened) setValue("");
@@ -123,13 +124,14 @@ export function PageFinderDialog({
             }
           }}
         />
-        {isFetching && <Loader size={14} />}
       </div>
 
       <div className={classes.list} ref={listRef} role="listbox">
         <Text className={classes.section}>{slug ? "Matching pages" : "Top pages on Google"}</Text>
-        {items.length === 0 && !isFetching && (
-          <Text className={classes.empty}>No pages with Google data yet.</Text>
+        {items.length === 0 && !loading && (
+          <Text className={classes.empty}>
+            {real.error ? "Couldn't load pages from Google." : "No pages with Google data yet."}
+          </Text>
         )}
         {items.map((item, i) => (
           <button
@@ -144,7 +146,7 @@ export function PageFinderDialog({
             onClick={() => choose(item)}
           >
             <span className={classes.itemIcon}>
-              {item.direct ? <ArrowRight size={14} /> : <FileText size={14} />}
+              {item.direct ? <ArrowRight size={16} /> : <FileText size={16} />}
             </span>
             <span className={classes.itemPath}>
               {item.direct ? (
@@ -164,6 +166,11 @@ export function PageFinderDialog({
             )}
           </button>
         ))}
+        {loading && (
+          <div className={classes.loading}>
+            <FinderSkeleton />
+          </div>
+        )}
       </div>
 
       <div className={classes.footer}>

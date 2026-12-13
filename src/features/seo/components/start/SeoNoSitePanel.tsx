@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { Button, Text } from "@mantine/core";
-import { Globe, ListChecks, Plus, Search, Wrench } from "lucide-react";
+import { Button, Stack, Text } from "@mantine/core";
+import { Globe, ListChecks, Plus, TrendingUp, Wrench } from "lucide-react";
 import { StartHero, StartScreen, StartSteps } from "@/shared/ui/start/StartScreen";
 import { ADD_SITE_PATH } from "@/features/workspace/paths";
 import { SeoReportFeatures } from "./SeoReportFeatures";
@@ -10,7 +10,8 @@ export function SeoNoSitePanel({ canEdit }: { canEdit: boolean }) {
     <StartScreen>
       <StartHero
         id="seo-nosite-title"
-        icon={<Search size={28} />}
+        icon={TrendingUp}
+        hue="teal"
         title="Find what's holding your site back on Google"
         text={
           canEdit
@@ -19,27 +20,27 @@ export function SeoNoSitePanel({ canEdit }: { canEdit: boolean }) {
         }
       >
         {canEdit && (
-          <>
+          <Stack align="center" gap={8}>
             <Button component={Link} to={ADD_SITE_PATH} size="md" color="emerald" leftSection={<Plus size={16} />}>
               Add your website
             </Button>
             <Text size="xs" c="dimmed" ta="center">
               No code needed to audit. Just the address of the site.
             </Text>
-          </>
+          </Stack>
         )}
       </StartHero>
 
       <StartSteps
         label="How SEO audits work"
         steps={[
-          { icon: <Globe size={15} />, title: "Add your website", text: "Tell Quantalog the address. It works for any public site." },
-          { icon: <ListChecks size={15} />, title: "Audit a page", text: "Pick the homepage or any URL and get a full report in about 30 seconds." },
-          { icon: <Wrench size={15} />, title: "Fix what matters", text: "Issues are ranked by impact, each with a plain-English fix." },
+          { icon: Globe, title: "Add your website", text: "Tell Quantalog the address. It works for any public site." },
+          { icon: ListChecks, title: "Audit a page", text: "Pick the homepage or any URL and get a full report in about 30 seconds." },
+          { icon: Wrench, title: "Fix what matters", text: "Issues are ranked by impact, each with a plain-English fix." },
         ]}
       />
 
-      <SeoReportFeatures domain="yoursite.com" />
+      <SeoReportFeatures />
     </StartScreen>
   );
 }

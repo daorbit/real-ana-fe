@@ -12,8 +12,10 @@ export function usePublicEmbed(token: string | undefined, preview: boolean, vers
   useEffect(() => {
     if (!token) return;
     let cancelled = false;
+    let loadedAt = 0;
 
     const load = () => {
+      loadedAt = Date.now();
       const params = new URLSearchParams();
       if (!preview && !counted.current) params.set("count", "1");
       if (version) params.set("v", version);
@@ -36,11 +38,21 @@ export function usePublicEmbed(token: string | undefined, preview: boolean, vers
         });
     };
 
+    const visible = () => document.visibilityState === "visible";
+    const refreshIfVisible = () => {
+      if (visible()) load();
+    };
+    const onVisibility = () => {
+      if (visible() && Date.now() - loadedAt >= REFRESH_MS) load();
+    };
+
     load();
-    const timer = window.setInterval(load, REFRESH_MS);
+    const timer = window.setInterval(refreshIfVisible, REFRESH_MS);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       cancelled = true;
       window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [token, preview, version]);
 

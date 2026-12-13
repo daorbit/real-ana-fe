@@ -2,7 +2,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
+}
+
+@media (max-width: 48em) {
+  .bar {
+    justify-content: flex-start;
+  }
 }
 
 .form {

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Menu, Tooltip, UnstyledButton } from "@mantine/core";
+import { Menu } from "@mantine/core";
+import { ToolbarIconButton } from "@/shared/ui/ToolbarIconButton";
 import { ExternalLink, Link2Off, LogOut, MoreHorizontal, RotateCw } from "lucide-react";
 import { useRefreshSearchPerformanceMutation } from "@/app/store";
 import { errMessage, notify } from "@/shared/lib/notify";
@@ -47,20 +48,14 @@ export function SearchConsoleToolbar({
     }
   };
 
-  const meta = [
-    link.propertyUrl.startsWith("sc-domain:") ? "Domain property" : "URL-prefix property",
-    link.googleEmail || null,
-    fetchedAt ? `Updated ${timeAgo(fetchedAt)}` : null,
-  ].filter(Boolean);
+  const propertyKind = link.propertyUrl.startsWith("sc-domain:") ? "Domain property" : "URL-prefix property";
 
   return (
     <div className={classes.toolbar}>
       <div className={classes.headerText}>
-        <img src="/brands/google-search-console.svg" alt="" width={26} height={26} className={classes.brandMark} />
-        <div className={classes.propertyText}>
-          <span className={classes.propertyName}>{propertyLabel(link.propertyUrl)}</span>
-          <span className={classes.meta}>{meta.join(" · ")}</span>
-        </div>
+        <img src="/brands/google-search-console.svg" alt="" width={20} height={20} className={classes.brandMark} />
+        <span className={classes.propertyName}>{propertyLabel(link.propertyUrl)}</span>
+        {fetchedAt && <span className={classes.meta}>Updated {timeAgo(fetchedAt)}</span>}
       </div>
 
       <div className={classes.headerActions}>
@@ -69,23 +64,23 @@ export function SearchConsoleToolbar({
           <SearchRangeSelect days={days} onChange={onDaysChange} disabled={refreshing} className={classes.rangeSeg} />
         </div>
         {finder}
-        <Tooltip label="Fetch the latest from Google" withArrow>
-          <UnstyledButton
-            className={classes.iconButton}
-            aria-label="Fetch the latest from Google"
-            disabled={spinning}
-            onClick={() => void reload()}
-          >
-            <RotateCw size={15} className={spinning ? "spin" : undefined} />
-          </UnstyledButton>
-        </Tooltip>
-        <Menu position="bottom-end" width={270}>
+        <ToolbarIconButton
+          icon={RotateCw}
+          label="Fetch the latest from Google"
+          size="sm"
+          loading={spinning}
+          onClick={() => void reload()}
+        />
+        <Menu position="bottom-end" width={300}>
           <Menu.Target>
-            <UnstyledButton className={classes.iconButton} aria-label="Search visibility settings">
-              <MoreHorizontal size={16} />
-            </UnstyledButton>
+            <ToolbarIconButton icon={MoreHorizontal} label="Search visibility settings" size="sm" />
           </Menu.Target>
           <Menu.Dropdown>
+            <div className={classes.menuInfo}>
+              <span className={classes.menuInfoTitle}>{propertyKind}</span>
+              {link.googleEmail && <span className={classes.menuInfoText}>Read through {link.googleEmail}</span>}
+            </div>
+            <Menu.Divider />
             <Menu.Item
               component="a"
               href={consoleUrl}

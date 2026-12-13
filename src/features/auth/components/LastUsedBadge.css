@@ -3,7 +3,7 @@
 }
 
 .auth-form .last-used-anchor[data-highlight] .mantine-Button-root {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--auth-line-strong));
+  border-color: var(--cta);
 }
 
 .last-used-badge {
@@ -17,9 +17,9 @@
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, var(--mantine-color-body));
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  color: #fff;
+  background: var(--cta);
+  border: 0;
   pointer-events: none;
   user-select: none;
   animation: last-used-in 320ms ease-out both;

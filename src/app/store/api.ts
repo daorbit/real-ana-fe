@@ -47,8 +47,6 @@ import type {
   AuditCategory, AuditPage, WorkspaceAuditPage,
   Segment, Marker, MarkerKind, StatsFilter,
   CompareMode, BreakdownComparisonRow,
-  GoogleReviewsStatus, GoogleReviewLocation, GoogleAvailableLocations,
-  GoogleReviewsList, GoogleSyncResult, GooglePlaceResult,
   SearchConsoleStatus, SearchConsoleProperties, SearchPerformance,
   GoogleAnalyticsStatus, GoogleAnalyticsBoard, GoogleAnalyticsOverview, GoogleAnalyticsRealtime, GoogleAnalyticsReports,
   GoogleAnalyticsFields,
@@ -145,7 +143,7 @@ const baseQuery: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =
   return result;
 };
 
-export const API_TAGS = ["Workspace", "Site", "Stats", "ApiKey", "InstallStatus", "Layout", "Theme", "AdminUser", "AdminUserBilling", "Funnel", "Share", "Seo", "Competitor", "DemoUsage", "DbStats", "EmailSegment", "Plan", "AddonPack", "Billing", "Coupon", "Fx", "ReportSchedule", "Segment", "Marker", "Members", "Branding", "Media", "Usage", "LinkedIn", "Instagram", "ScheduledPost", "SentPost", "OrbitConversation", "GoogleReviews", "GoogleReviewList", "SearchConsole", "SearchPerformance", "SearchKeywords", "GoogleAnalytics", "GoogleAnalyticsReport", "Notification", "NotificationCount", "NotificationPrefs", "Referral", "AdminReferral", "Audit", "FormsApps", "FormsPayments", "FormsCalendar", "FormsSheets", "FormsWebhook", "Telegram", "WhatsApp", "AdminOpsAlerts", "InvoicingProfile", "DbConnection"] as const;
+export const API_TAGS = ["Workspace", "Site", "Stats", "ApiKey", "InstallStatus", "Layout", "Theme", "AdminUser", "AdminUserBilling", "Funnel", "Share", "Seo", "Competitor", "DemoUsage", "DbStats", "EmailSegment", "Plan", "AddonPack", "Billing", "Coupon", "Fx", "ReportSchedule", "Segment", "Marker", "Members", "Branding", "Media", "Usage", "LinkedIn", "Instagram", "ScheduledPost", "SentPost", "OrbitConversation", "SearchConsole", "SearchPerformance", "SearchKeywords", "GoogleAnalytics", "GoogleAnalyticsReport", "Notification", "NotificationCount", "NotificationPrefs", "Referral", "AdminReferral", "Audit", "FormsApps", "FormsPayments", "FormsCalendar", "FormsSheets", "FormsWebhook", "Telegram", "WhatsApp", "AdminOpsAlerts", "InvoicingProfile", "DbConnection"] as const;
 
 export const api = createApi({
   reducerPath: "api",
@@ -2903,93 +2901,6 @@ export const api = createApi({
       invalidatesTags: ["AdminReferral"],
     }),
 
-    // ---- Google Reviews ----
-
-    getGoogleReviewsStatus: build.query<GoogleReviewsStatus, string>({
-      query: (workspaceId) => `/api/auth/google-business/workspaces/${workspaceId}/status`,
-      providesTags: ["GoogleReviews"],
-    }),
-
-    /**
-     * The businesses the connected account can see.
-     *
-     * Not tagged, and so not cached against an invalidation: it is read live
-     * from Google at the moment of choosing, and a list cached from an earlier
-     * session could offer a location the user no longer manages.
-     */
-    getGoogleAvailableLocations: build.query<GoogleAvailableLocations, string>({
-      query: (workspaceId) =>
-        `/api/auth/google-business/workspaces/${workspaceId}/available-locations`,
-      keepUnusedDataFor: 0,
-    }),
-
-    connectGoogleLocation: build.mutation<
-      { location: GoogleReviewLocation; sync?: GoogleSyncResult; syncError?: string },
-      { workspaceId: string; googleAccountId: string; googleLocationId: string; title: string; address: string }
-    >({
-      query: ({ workspaceId, ...body }) => ({
-        url: `/api/auth/google-business/workspaces/${workspaceId}/locations`,
-        method: "POST",
-        body,
-      }),
-      // Also invalidates the review list: connecting runs a first sync, so the
-      // reviews it pulled must appear without a manual refresh.
-      invalidatesTags: ["GoogleReviews", "GoogleReviewList"],
-    }),
-
-    syncGoogleLocation: build.mutation<GoogleSyncResult, { workspaceId: string; locationId: string }>({
-      query: ({ workspaceId, locationId }) => ({
-        url: `/api/auth/google-business/workspaces/${workspaceId}/locations/${locationId}/sync`,
-        method: "POST",
-        body: {},
-      }),
-      invalidatesTags: ["GoogleReviews", "GoogleReviewList"],
-    }),
-
-    getGoogleReviews: build.query<GoogleReviewsList, { workspaceId: string; locationId?: string }>({
-      query: ({ workspaceId, locationId }) => ({
-        url: `/api/auth/google-business/workspaces/${workspaceId}/reviews`,
-        params: locationId ? { locationId } : undefined,
-      }),
-      providesTags: ["GoogleReviewList"],
-    }),
-
-    disconnectGoogleReviews: build.mutation<{ disconnected: boolean }, string>({
-      query: (workspaceId) => ({
-        url: `/api/auth/google-business/workspaces/${workspaceId}/connection`,
-        method: "DELETE",
-      }),
-      invalidatesTags: ["GoogleReviews", "GoogleReviewList"],
-    }),
-
-    searchGooglePlaces: build.query<{ places: GooglePlaceResult[] }, { workspaceId: string; q: string }>({
-      query: ({ workspaceId, q }) => ({
-        url: `/api/auth/google-business/workspaces/${workspaceId}/places/search`,
-        params: { q },
-      }),
-      keepUnusedDataFor: 0,
-    }),
-
-    connectGooglePlace: build.mutation<
-      { location: GoogleReviewLocation; sync?: GoogleSyncResult; syncError?: string },
-      { workspaceId: string } & GooglePlaceResult
-    >({
-      query: ({ workspaceId, ...body }) => ({
-        url: `/api/auth/google-business/workspaces/${workspaceId}/places/locations`,
-        method: "POST",
-        body,
-      }),
-      invalidatesTags: ["GoogleReviews", "GoogleReviewList"],
-    }),
-
-    removeGoogleLocation: build.mutation<{ removed: boolean }, { workspaceId: string; locationId: string }>({
-      query: ({ workspaceId, locationId }) => ({
-        url: `/api/auth/google-business/workspaces/${workspaceId}/locations/${locationId}`,
-        method: "DELETE",
-      }),
-      invalidatesTags: ["GoogleReviews", "GoogleReviewList"],
-    }),
-
     getGoogleAnalyticsStatus: build.query<GoogleAnalyticsStatus, string>({
       query: (workspaceId) => `/api/workspaces/${workspaceId}/google-analytics`,
       providesTags: ["GoogleAnalytics"],
@@ -3447,15 +3358,6 @@ export const {
   useRenameOrbitConversationMutation,
   useDeleteOrbitConversationMutation,
   useBulkDeleteOrbitConversationsMutation,
-  useGetGoogleReviewsStatusQuery,
-  useGetGoogleAvailableLocationsQuery,
-  useConnectGoogleLocationMutation,
-  useSyncGoogleLocationMutation,
-  useGetGoogleReviewsQuery,
-  useDisconnectGoogleReviewsMutation,
-  useSearchGooglePlacesQuery,
-  useConnectGooglePlaceMutation,
-  useRemoveGoogleLocationMutation,
   useGetGoogleAnalyticsStatusQuery,
   useSetGoogleAnalyticsPropertyMutation,
   useDisconnectGoogleAnalyticsMutation,

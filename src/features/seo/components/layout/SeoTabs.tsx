@@ -1,5 +1,4 @@
 import { Anchor } from "@mantine/core";
-import { useRegisterHeaderHelp } from "@/shared/lib/headerHelp";
 import type { SeoSubId, SeoTab } from "../sections";
 import classes from "./SeoLayout.module.css";
 
@@ -32,7 +31,6 @@ export function SeoTabIntro({
   onJump: (id: SeoSubId) => void;
   showText?: boolean;
 }) {
-  useRegisterHeaderHelp(onHelp);
   if (!showText && !tab.subs) return null;
 
   return (

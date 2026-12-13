@@ -14,7 +14,6 @@ export function useWorkspaceApps(): EnabledApps {
   const compare = on("compare");
   const goals = on("goals");
   const notes = on("notes");
-  const reviews = on("reviews");
   const links = on("links");
   const media = on("media");
   const alerts = on("alerts");
@@ -30,7 +29,7 @@ export function useWorkspaceApps(): EnabledApps {
   const campaigns = on("campaigns");
   const growthRadar = on("growthRadar");
   return useMemo(
-    () => ({ compare, goals, notes, reviews, links, media, alerts, popups, publicDashboard, seoReports, bio, funnels, invoicing, tasks, insights, experiments, campaigns, growthRadar }),
-    [compare, goals, notes, reviews, links, media, alerts, popups, publicDashboard, seoReports, bio, funnels, invoicing, tasks, insights, experiments, campaigns, growthRadar],
+    () => ({ compare, goals, notes, links, media, alerts, popups, publicDashboard, seoReports, bio, funnels, invoicing, tasks, insights, experiments, campaigns, growthRadar }),
+    [compare, goals, notes, links, media, alerts, popups, publicDashboard, seoReports, bio, funnels, invoicing, tasks, insights, experiments, campaigns, growthRadar],
   );
 }

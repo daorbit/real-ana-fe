@@ -4,6 +4,8 @@ import { humanizeCode } from "./searchAppearance";
 
 export type IndexFilter = "all" | "indexed" | "not_indexed" | "blocked" | "unchecked";
 
+export const INDEX_FILTERS: readonly IndexFilter[] = ["all", "indexed", "not_indexed", "blocked", "unchecked"];
+
 export const INDEX_STATES: Record<SearchIndexState, { label: string; tone: Tone }> = {
   indexed: { label: "On Google", tone: "good" },
   not_indexed: { label: "Not on Google", tone: "bad" },

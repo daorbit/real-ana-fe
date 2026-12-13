@@ -4,9 +4,9 @@ import type { SearchConsoleTabId } from "../searchConsoleTabs";
 import {
   BREAKDOWN_ROWS,
   DEVICES_ROWS,
+  FINDER_ROWS,
   INDEXING_ROWS,
   INSIGHTS_ROWS,
-  LINKS_ROWS,
   OVERVIEW_ROWS,
   PROPERTY_PICKER_ROWS,
   QUERY_SHEET_ROWS,
@@ -18,6 +18,10 @@ import {
 
 export function ConsoleSkeleton({ tab = "overview" }: { tab?: SearchConsoleTabId }) {
   return <Bricks rows={consoleRows(tab)} label="Loading Search visibility" />;
+}
+
+export function FinderSkeleton() {
+  return <Bricks rows={FINDER_ROWS} label="Loading pages" />;
 }
 
 export function OverviewSkeleton() {
@@ -42,10 +46,6 @@ export function VitalsSkeleton() {
 
 export function IndexingSkeleton() {
   return <Bricks rows={INDEXING_ROWS} label="Loading indexing" />;
-}
-
-export function LinksSkeleton() {
-  return <Bricks rows={LINKS_ROWS} label="Loading links" />;
 }
 
 export function SitemapsSkeleton() {

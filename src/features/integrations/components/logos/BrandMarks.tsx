@@ -222,7 +222,6 @@ const MARKS: Record<string, (props: MarkProps) => ReactElement> = {
   "quantalog-compare": appMark("quantalog-compare.svg", "Quantalog Compare"),
   "quantalog-goals": appMark("quantalog-goals.svg", "Quantalog Goals"),
   "quantalog-notes": appMark("quantalog-notes.svg", "Quantalog Notes"),
-  "quantalog-reviews": appMark("quantalog-reviews.svg", "Quantalog Reviews"),
   "quantalog-links": appMark("quantalog-links.svg", "Quantalog Links"),
   "quantalog-media": appMark("quantalog-media.svg", "Quantalog Media"),
   "quantalog-alerts": appMark("quantalog-alerts.svg", "Quantalog Alerts"),

@@ -5,7 +5,8 @@ import {
 import { Plus } from "lucide-react";
 import { AppShell } from "@/app/AppShell";
 import { RefreshButton } from "@/shared/ui/Refresh";
-import { PageHelpButton } from "@/shared/ui/PageHelpButton";
+import { DocsButton } from "@/shared/ui/DocsButton";
+import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
 import { ActivityBellIcon } from "@/features/activity/ActivityBell";
 import { useWorkspace } from "@/features/workspace/context";
 import { useDemo } from "@/features/demo/context";
@@ -291,6 +292,7 @@ export default function SocialPosts() {
   };
 
   const showFilters = isLoading || posts.length > 0 || onSent || onFailed;
+  const showStart = !showFilters;
   const showSidebar = filters.filter === "queue" && view === "list" && posts.length > 0;
 
   return (
@@ -299,9 +301,9 @@ export default function SocialPosts() {
       <Box className="page-header--sticky" pb={showFilters ? 0 : 1}>
       <Group justify="space-between" align="center" wrap="wrap" gap="md" mb="md" className="social-head">
         <div className={queueClasses.headMeta}>
-          <Title order={1} className={queueClasses.headTitle}>Social posts</Title>
+          {!showStart && <Title order={1} className={queueClasses.headTitle}>Social posts</Title>}
           {isLoading && !onSent && <Skeleton height={12} width={280} mt={10} radius="sm" />}
-          {(onSent || ready) && (
+          {!showStart && (onSent || ready) && (
             <Text size="sm" c="dimmed" mt={4}>
               {onSent
                 ? "Everything you've published from here"
@@ -336,7 +338,9 @@ export default function SocialPosts() {
               }}
           />
 
-          <PageHelpButton />
+          <Box visibleFrom="sm">
+            <DocsButton path={DOCS_SLUGS.scheduledPosts} />
+          </Box>
 
           <Box visibleFrom="sm">
             <ActivityBellIcon />

@@ -1,37 +1,43 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import { UnstyledButton } from "@mantine/core";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight, type LucideIcon } from "lucide-react";
 import classes from "./StartScreen.module.css";
 
+export type StartHue = "indigo" | "blue" | "teal" | "orange" | "pink" | "yellow" | "violet" | "green" | "cyan" | "grape";
+
 export function StartScreen({ children }: { children: ReactNode }) {
-  return <div className={classes.start}>{children}</div>;
+  return (
+    <div className={classes.start} data-start-screen>
+      {children}
+    </div>
+  );
 }
 
 export function StartHero({
   id,
-  icon,
+  icon: Icon,
+  mark,
+  hue,
   title,
   text,
   children,
 }: {
   id: string;
-  icon: ReactNode;
+  icon?: LucideIcon;
+  mark?: ReactNode;
+  hue?: StartHue;
   title: string;
   text: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <section className={classes.hero} aria-labelledby={id}>
-      <div className={classes.heroGrid} aria-hidden />
-      <div className={classes.heroMain}>
-        <span className={classes.heroMark} aria-hidden>
-          {icon}
-        </span>
-        <h2 id={id} className={classes.heroTitle}>{title}</h2>
-        <p className={classes.heroText}>{text}</p>
-        {children && <div className={classes.heroBody}>{children}</div>}
-      </div>
+    <section className={classes.hero} aria-labelledby={id} data-hue={hue}>
+      <span className={classes.heroMark} aria-hidden>
+        {mark ?? (Icon && <Icon size={30} strokeWidth={1.75} />)}
+      </span>
+      <h2 id={id} className={classes.heroTitle}>{title}</h2>
+      <p className={classes.heroText}>{text}</p>
+      {children && <div className={classes.heroBody}>{children}</div>}
     </section>
   );
 }
@@ -64,104 +70,76 @@ export function StartChips({
   );
 }
 
-export function StartSection({
-  id,
-  title,
-  sub,
-  columns = 4,
-  children,
-}: {
-  id: string;
-  title: string;
-  sub?: string;
-  columns?: 3 | 4;
-  children: ReactNode;
-}) {
+export type StartItem = { icon: LucideIcon; title: string; text: ReactNode; onClick?: () => void };
+
+function StartItemContent({ item, number }: { item: StartItem; number?: number }) {
+  const Icon = item.icon;
   return (
-    <section aria-labelledby={id}>
-      <div className={classes.sectionHead}>
-        <h3 id={id} className={classes.sectionTitle}>{title}</h3>
-        {sub && <p className={classes.sectionSub}>{sub}</p>}
-      </div>
-      <div className={classes.cards} data-columns={columns}>
-        {children}
-      </div>
-    </section>
+    <>
+      <span className={classes.itemIcon} aria-hidden>
+        <Icon size={18} strokeWidth={1.75} />
+      </span>
+      <span className={classes.itemText}>
+        <span className={classes.itemTitle}>
+          {number !== undefined && <span className={classes.itemNumber}>{number}</span>}
+          {item.title}
+        </span>
+        <span className={classes.itemBody}>{item.text}</span>
+      </span>
+      {item.onClick && <ChevronRight size={16} className={classes.itemArrow} aria-hidden />}
+    </>
   );
 }
 
-export function StartSteps({
-  label,
-  steps,
-}: {
-  label: string;
-  steps: { icon: ReactNode; title: string; text: ReactNode }[];
-}) {
+function StartList({ items, columns, numbered }: { items: StartItem[]; columns: 2 | 3; numbered?: boolean }) {
   return (
-    <ol className={classes.steps} aria-label={label}>
-      {steps.map((step, i) => (
-        <li key={step.title} className={classes.step}>
-          <span className={classes.stepTop}>
-            <span className={classes.stepNumber}>{i + 1}</span>
-            <span className={classes.stepIcon}>{step.icon}</span>
-          </span>
-          <span className={classes.stepTitle}>{step.title}</span>
-          <span className={classes.stepText}>{step.text}</span>
+    <ol className={classes.list} data-columns={columns}>
+      {items.map((item, i) => (
+        <li key={item.title} className={classes.item} data-interactive={item.onClick ? true : undefined}>
+          {item.onClick ? (
+            <UnstyledButton className={classes.itemAction} onClick={item.onClick}>
+              <StartItemContent item={item} number={numbered ? i + 1 : undefined} />
+            </UnstyledButton>
+          ) : (
+            <StartItemContent item={item} number={numbered ? i + 1 : undefined} />
+          )}
         </li>
       ))}
     </ol>
   );
 }
 
-export function StartCard({
-  icon,
+export function StartFeatures({
+  id,
   title,
-  text,
-  preview,
-  meta,
-  to,
-  onClick,
+  sub,
+  items,
+  columns = 2,
 }: {
-  icon: ReactNode;
+  id: string;
   title: string;
-  text: string;
-  preview: ReactNode;
-  meta?: ReactNode;
-  to?: string;
-  onClick?: () => void;
+  sub?: string;
+  items: StartItem[];
+  columns?: 2 | 3;
 }) {
-  const content = (
-    <>
-      <span className={classes.cardPreview} aria-hidden>
-        {preview}
-      </span>
-      <span className={classes.cardBody}>
-        <span className={classes.cardHead}>
-          <span className={classes.cardIcon}>{icon}</span>
-          <span className={classes.cardTitle}>{title}</span>
-          {(to || onClick) && <ArrowUpRight size={15} className={classes.cardArrow} />}
-        </span>
-        <span className={classes.cardText}>{text}</span>
-        {meta && <span className={classes.cardMeta}>{meta}</span>}
-      </span>
-    </>
+  return (
+    <section className={classes.group} aria-labelledby={id}>
+      <div className={classes.groupHead}>
+        <h3 id={id} className={classes.groupTitle}>{title}</h3>
+        {sub && <p className={classes.groupSub}>{sub}</p>}
+      </div>
+      <StartList items={items} columns={columns} />
+    </section>
   );
+}
 
-  if (to) {
-    return (
-      <UnstyledButton component={Link} to={to} className={classes.card} data-interactive>
-        {content}
-      </UnstyledButton>
-    );
-  }
-
-  if (onClick) {
-    return (
-      <UnstyledButton className={classes.card} data-interactive onClick={onClick}>
-        {content}
-      </UnstyledButton>
-    );
-  }
-
-  return <article className={classes.card}>{content}</article>;
+export function StartSteps({ label, steps }: { label: string; steps: StartItem[] }) {
+  return (
+    <section className={classes.group} aria-label={label}>
+      <div className={classes.groupHead}>
+        <h3 className={classes.groupTitle}>{label}</h3>
+      </div>
+      <StartList items={steps} columns={3} numbered />
+    </section>
+  );
 }

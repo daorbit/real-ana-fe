@@ -1,5 +1,6 @@
 import { Button, Menu } from "@mantine/core";
-import { Check, ChevronDown, Pencil, Plus, SlidersHorizontal } from "lucide-react";
+import { Check, Pencil, Plus, SlidersHorizontal } from "lucide-react";
+import { ToolbarIconButton } from "@/shared/ui/ToolbarIconButton";
 
 export function LayoutEditControls({
   editing,
@@ -24,14 +25,7 @@ export function LayoutEditControls({
     return (
       <Menu position="bottom-end" withinPortal shadow="md" width={240} disabled={disabled}>
         <Menu.Target>
-          <Button
-            variant="default"
-            disabled={disabled}
-            leftSection={<SlidersHorizontal size={15} />}
-            rightSection={<ChevronDown size={14} />}
-          >
-            Customize
-          </Button>
+          <ToolbarIconButton icon={SlidersHorizontal} label="Customize" size="sm" disabled={disabled} />
         </Menu.Target>
         <Menu.Dropdown>
           {onToggleEdit && (
@@ -63,9 +57,7 @@ export function LayoutEditControls({
           Done
         </Button>
       )}
-      <Button variant="default" leftSection={<Plus size={15} />} onClick={onAdd}>
-        Add widgets
-      </Button>
+      <ToolbarIconButton icon={Plus} label="Add widgets" size="sm" onClick={onAdd} />
     </>
   );
 }

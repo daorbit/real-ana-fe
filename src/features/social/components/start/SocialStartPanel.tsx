@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button, Text } from "@mantine/core";
-import { Link2, Plus, Send } from "lucide-react";
+import { CalendarClock, Link2, Plus } from "lucide-react";
 import { StartHero, StartScreen } from "@/shared/ui/start/StartScreen";
 import { APPS_PATH } from "@/features/integrations/lib/appsPath";
 import { useInstagramAccess } from "@/features/social/hooks/useInstagramAccess";
@@ -20,7 +20,8 @@ export function SocialStartPanel({
     <StartScreen>
       <StartHero
         id="social-start-title"
-        icon={<Send size={26} />}
+        icon={CalendarClock}
+        hue="pink"
         title={connected ? "Nothing scheduled yet" : "Post on schedule, without the reminders"}
         text={
           connected

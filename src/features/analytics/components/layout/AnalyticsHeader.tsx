@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
-import { ActionIcon, Group, Title, Tooltip } from "@mantine/core";
-import { HelpCircle } from "lucide-react";
+import { Group, Title } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { RefreshButton } from "@/shared/ui/Refresh";
-import { DocsButton } from "@/shared/ui/DocsButton";
+import { DocsButton, useRegisterDocsPath } from "@/shared/ui/DocsButton";
 import { ActivityBellIcon } from "@/features/activity/ActivityBell";
-import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
-import { useRegisterHeaderHelp } from "@/shared/lib/headerHelp";
+import type { DocsSlug } from "@/shared/lib/docsSlugs";
 import classes from "./AnalyticsLayout.module.css";
 
 export function AnalyticsHeader({
@@ -15,7 +13,7 @@ export function AnalyticsHeader({
   refreshing,
   lastUpdated,
   exportMenu,
-  onHelp,
+  docsPath,
   hidden,
 }: {
   subtitle: ReactNode;
@@ -23,11 +21,11 @@ export function AnalyticsHeader({
   refreshing: boolean;
   lastUpdated: Date | null;
   exportMenu: ReactNode;
-  onHelp: () => void;
+  docsPath: DocsSlug;
   hidden?: boolean;
 }) {
   const { t } = useTranslation();
-  useRegisterHeaderHelp(onHelp);
+  useRegisterDocsPath(docsPath);
 
   if (hidden) return null;
 
@@ -41,13 +39,8 @@ export function AnalyticsHeader({
       <div className={`${classes.actions} an-toolbar-btns`}>
         <RefreshButton onRefresh={onRefresh} refreshing={refreshing} lastUpdated={lastUpdated} />
         {exportMenu}
-        <Tooltip label={t("analytics.helpTooltip")} withArrow>
-          <ActionIcon variant="default" size="lg" onClick={onHelp} aria-label={t("analytics.help")} className="page-help-button">
-            <HelpCircle size={17} />
-          </ActionIcon>
-        </Tooltip>
         <Group gap="sm" wrap="nowrap" visibleFrom="sm">
-          <DocsButton path={DOCS_SLUGS.overview} />
+          <DocsButton path={docsPath} />
           <ActivityBellIcon />
         </Group>
       </div>

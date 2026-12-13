@@ -18,6 +18,7 @@ import { useRadarOverview } from "../hooks/useRadarData";
 import { useRadarScan } from "../hooks/useRadarScan";
 import { RadarPanel } from "../components/RadarPanel";
 import { defaultRadarTab, radarTabOf, type RadarTab } from "../lib/tabs";
+import { radarIsEmpty } from "../lib/empty";
 
 const TABS_ID = "growth-radar";
 
@@ -35,6 +36,8 @@ export default function GrowthRadar() {
   const { run, scanning } = useRadarScan(workspaceId);
   const alerts = useAlerts(tab === "alerts" && alertsOn && workspaceId ? workspaceId : undefined);
   const test = useAlertTest(workspaceId || undefined);
+
+  const showStart = tab === "overview" && radarOn && Boolean(radar.overview && radarIsEmpty(radar.overview));
 
   const select = (next: RadarTab) => setParams(next === fallback ? {} : { tab: next }, { replace: true });
 
@@ -60,8 +63,8 @@ export default function GrowthRadar() {
   return (
     <AppShell>
       <PageHeader
-        title="Growth Radar"
-        description="What deserves attention, what just changed, and whether the fix helped."
+        title={showStart ? undefined : "Growth Radar"}
+        description={showStart ? undefined : "What deserves attention, what just changed, and whether the fix helped."}
         docsPath={tab === "alerts" ? DOCS_SLUGS.quantalogAlerts : DOCS_SLUGS.quantalogGrowthRadar}
         actions={actions}
       />

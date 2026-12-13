@@ -7,7 +7,6 @@ import { useGetMembersQuery } from "@/app/store";
 import { AppShell } from "@/app/AppShell";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { PageHeader } from "@/shared/ui/Page";
-import { PageHelpButton } from "@/shared/ui/PageHelpButton";
 import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
 import { useTitle } from "@/shared/lib/useTitle";
 import { useWorkspace, usePermissions } from "@/features/workspace/context";
@@ -79,7 +78,6 @@ export default function Members() {
                 Invite someone
               </Button>
             )}
-            <PageHelpButton />
           </Group>
         }
       />

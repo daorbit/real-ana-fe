@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useUrlParam } from "@/shared/lib/useUrlParams";
 import { useGetSearchWebVitalsQuery } from "@/app/store";
 import { errMessage } from "@/shared/lib/notify";
 import { ErrorState } from "@/shared/ui/ErrorState";
@@ -7,7 +8,9 @@ import { demoSearchWebVitals } from "@/features/demo/demoSearchVitals";
 import type { SearchVitalsDevice } from "@/shared/types";
 import { SearchSegmented } from "../SearchSegmented";
 import { VitalsSkeleton } from "../SearchSkeletons";
-import { VitalsHeadline } from "./VitalsHeadline";
+import { tabIntro } from "../../searchConsoleTabs";
+import { SearchTabSubbar } from "../SearchTabSubbar";
+import { VitalsFallbackSummary, VitalsSummary } from "./VitalsSummary";
 import { VitalCards } from "./VitalCards";
 import { VitalTrendCard } from "./VitalTrendCard";
 import { VitalPagesTable } from "./VitalPagesTable";
@@ -20,6 +23,8 @@ const DEVICES: { value: SearchVitalsDevice; label: string }[] = [
   { value: "all", label: "All devices" },
 ];
 
+const DEVICE_IDS = DEVICES.map((d) => d.value);
+
 export function SearchVitalsTab({
   workspaceId,
   siteId,
@@ -29,22 +34,27 @@ export function SearchVitalsTab({
   siteId: string;
   onOpenPage: (url: string) => void;
 }) {
-  const [device, setDevice] = useState<SearchVitalsDevice>("mobile");
+  const [device, setDevice] = useUrlParam<SearchVitalsDevice>("device", "mobile", DEVICE_IDS);
   const { demo } = useDemo();
   const real = useGetSearchWebVitalsQuery({ workspaceId, siteId, device }, { skip: demo });
   const sample = useMemo(() => (demo ? demoSearchWebVitals(device) : null), [demo, device]);
   const data = sample ?? real.currentData;
 
+  const summary = !data ? undefined : data.status === "ready" ? (
+    <VitalsSummary data={data} />
+  ) : (
+    <VitalsFallbackSummary data={data} />
+  );
+
   const body = data ? (
     data.status === "ready" ? (
       <>
-        <VitalsHeadline data={data} />
         <VitalCards data={data} />
         <VitalTrendCard data={data} />
         <VitalPagesTable workspaceId={workspaceId} siteId={siteId} device={device} onOpenPage={onOpenPage} />
       </>
     ) : (
-      <VitalsFallback workspaceId={workspaceId} siteId={siteId} data={data} />
+      <VitalsFallback workspaceId={workspaceId} siteId={siteId} />
     )
   ) : real.error && !real.isFetching ? (
     <ErrorState
@@ -60,7 +70,11 @@ export function SearchVitalsTab({
 
   return (
     <div className={classes.section}>
-      <SearchSegmented items={DEVICES} value={device} onChange={setDevice} label="Device" size="sm" />
+      <SearchTabSubbar
+        intro={tabIntro("vitals")}
+        summary={summary}
+        aside={<SearchSegmented items={DEVICES} value={device} onChange={setDevice} label="Device" size="sm" />}
+      />
       {body}
     </div>
   );

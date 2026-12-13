@@ -325,14 +325,12 @@
   .m-header .rail-workspace__switch svg { flex-shrink: 0; }
   .m-header__bell { flex-shrink: 0; display: flex; align-items: center; gap: 2px; padding-right: 4px; }
   .app-panel .activity-bell,
-  .app-panel .docs-button,
-  .app-panel .page-help-button { display: none; }
+  .app-panel .docs-button { display: none; }
 
   /* -------------------------------------------------- toolbars as chips --- */
 
   /* One row that scrolls sideways, like a native filter strip. Pulled to the
      screen edges so chips slide off the side rather than stopping short. */
-  .home-toolbar,
   .an-toolbar {
     width: auto;
     /* Analytics' toolbar shares a wrapping row with the page title; this
@@ -345,7 +343,6 @@
     align-items: stretch;
     gap: 8px;
   }
-  .home-toolbar-btns,
   .an-toolbar-btns {
     width: 100%;
     max-width: 100%;
@@ -360,13 +357,10 @@
     padding: 2px var(--m-gutter);
     scroll-padding-inline: var(--m-gutter);
   }
-  .home-toolbar-btns::-webkit-scrollbar,
   .an-toolbar-btns::-webkit-scrollbar { display: none; }
 
-  .home-toolbar-btns > *,
   .an-toolbar-btns > * { flex-shrink: 0; }
 
-  .home-toolbar-btns > :first-child,
   .an-toolbar-btns > :first-child { margin-left: auto; }
 
   .an-toolbar-btns {
@@ -374,14 +368,12 @@
     scroll-padding-inline: 0;
   }
 
-  .home-toolbar-btns .mantine-Button-root,
   .an-toolbar-btns .mantine-Button-root {
     height: 34px;
     padding: 0 12px;
     border-radius: 10px;
     font-size: 13px;
   }
-  .home-toolbar-btns .mantine-ActionIcon-root,
   .an-toolbar-btns .mantine-ActionIcon-root {
     width: 34px;
     height: 34px;
@@ -431,9 +423,6 @@
     font-size: 13px;
   }
   .compare-picker > .mantine-Divider-root { display: none; }
-
-  /* "Full analytics" is a tab now; a second way in is noise on a phone. */
-  .home-toolbar-btns a[href="/app/analytics"] { display: none; }
 
   /* ------------------------------------------------------ page heads --- */
 

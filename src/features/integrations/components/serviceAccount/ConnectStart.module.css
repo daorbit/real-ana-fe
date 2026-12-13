@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 28px;
   width: 100%;
-  max-width: 640px;
+  max-width: 880px;
   margin: 48px auto 64px;
   padding: 0 16px;
 }
@@ -30,7 +30,7 @@
 }
 
 .text {
-  max-width: 500px;
+  max-width: 600px;
   margin: 10px 0 0;
   font-size: 16px;
   line-height: 1.55;

@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Wordmark } from "@/shared/ui/Brand";
 import { SITE_URL } from "@/shared/lib/docsSlugs";
+import { QuantalogLockup } from "@/shared/ui/QuantalogLockup";
 
 // const PROOF = ["No credit card", "GDPR-friendly", "Cancel anytime"];
 
@@ -14,7 +15,7 @@ export function AuthBrand({ onDemo, demoBusy = false }: Props) {
     <>
       <header className="auth-top">
         <a href={SITE_URL} className="auth-home-link" aria-label="Quantalog home">
-          <Wordmark />
+          <QuantalogLockup />
         </a>
         {onDemo && (
           <button type="button" className="auth-top-link" onClick={onDemo} disabled={demoBusy}>

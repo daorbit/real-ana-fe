@@ -11,7 +11,7 @@ import { SearchConsoleBody } from "../components/SearchConsoleBody";
 import { SearchPageHeader } from "../components/SearchPageHeader";
 import { ConsoleSkeleton } from "../components/SearchSkeletons";
 import { SearchNoSiteStart } from "../components/start/SearchNoSiteStart";
-import { resolveTab, type SearchConsoleTabId } from "../searchConsoleTabs";
+import { resolveTab } from "../searchConsoleTabs";
 
 export default function SearchConsole() {
   useTitle("Search visibility");
@@ -29,18 +29,8 @@ export default function SearchConsole() {
 
   const site = webSites[0] ?? null;
 
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const tab = resolveTab(params.get("tab"));
-  const setTab = (next: SearchConsoleTabId) =>
-    setParams(
-      (prev) => {
-        const out = new URLSearchParams(prev);
-        if (next === "overview") out.delete("tab");
-        else out.set("tab", next);
-        return out;
-      },
-      { replace: true },
-    );
 
   if (!loading && !active) {
     return (
@@ -58,7 +48,7 @@ export default function SearchConsole() {
   if (loading || sitesLoading || (sitesFailed && !sites.length) || !site) {
     return (
       <AppShell>
-        <SearchPageHeader />
+        <SearchPageHeader bare={!loading && !sitesLoading && !site && !(sitesFailed && !sites.length)} />
         {loading || sitesLoading ? (
           <ConsoleSkeleton tab={tab} />
         ) : !site && !(sitesFailed && !sites.length) ? (
@@ -72,15 +62,19 @@ export default function SearchConsole() {
 
   return (
     <AppShell>
-      <SearchConsoleGate workspaceId={workspaceId} siteId={site.siteId} header={<SearchPageHeader />} tab={tab}>
+      <SearchConsoleGate
+        workspaceId={workspaceId}
+        siteId={site.siteId}
+        header={<SearchPageHeader />}
+        setupHeader={<SearchPageHeader bare />}
+        tab={tab}
+      >
         {(link) => (
           <SearchConsoleBody
             key={site.siteId}
             workspaceId={workspaceId}
             siteId={site.siteId}
             link={link}
-            tab={tab}
-            onTabChange={setTab}
           />
         )}
       </SearchConsoleGate>

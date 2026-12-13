@@ -41,14 +41,12 @@ import { ExportMenu } from "@/shared/ui/ExportMenu";
 import { RefreshButton } from "@/shared/ui/Refresh";
 import { useMediaQuery } from "@mantine/hooks";
 import { AnalyticsPanelSkeleton, AnalyticsSkeleton } from "@/features/analytics/components/layout/AnalyticsSkeleton";
-import { HelpDrawer } from "@/shared/ui/HelpDrawer";
 import { AnalyticsHeader } from "@/features/analytics/components/layout/AnalyticsHeader";
 import { setupStateFor } from "@/features/workspace/setupState";
 import { SetupScreen } from "@/features/workspace/components/setup/SetupScreen";
 import { AnalyticsControlDeck } from "@/features/analytics/components/layout/AnalyticsControlDeck";
 import { AnalyticsSubTabs } from "@/features/analytics/components/layout/AnalyticsSubTabs";
-import { getAnalyticsSections } from "@/features/analytics/components/layout/analyticsSections";
-import { getAnalyticsHelp } from "@/features/analytics/components/analyticsHelp";
+import { analyticsDocsSlug, getAnalyticsSections } from "@/features/analytics/components/layout/analyticsSections";
 import { useStats, useLive, ALL_SITES } from "@/features/analytics";
 import { useAnalyticsUrlState } from "@/features/analytics/hooks/useAnalyticsUrlState";
 import { LiveNowCard } from "@/features/analytics/components/liveAudience/LiveNowCard";
@@ -98,7 +96,6 @@ export default function Analytics() {
   // Demo sessions never hit the network, so the per-panel comparison — which
   // has no fixture behind it — stays off there.
   const { demo } = useDemo();
-  const [helpOpen, setHelpOpen] = useState(false);
   const [chartFocus, setChartFocus] = useState<TrendMetric>("visitors");
 
   const { sites, lastUpdated: sitesLoadedAt, refresh: refreshSites } = useSites(active?._id);
@@ -336,19 +333,12 @@ export default function Analytics() {
 
   const chrome = (
     <>
-      <HelpDrawer
-        opened={helpOpen}
-        onClose={() => setHelpOpen(false)}
-        title={t("analytics.help")}
-        sections={getAnalyticsHelp(t)}
-      />
-
       <AnalyticsHeader
         subtitle={subtitle}
         onRefresh={refresh}
         refreshing={refreshing}
         lastUpdated={lastUpdated}
-        onHelp={() => setHelpOpen(true)}
+        docsPath={analyticsDocsSlug(tab)}
         exportMenu={exportMenu}
         hidden={phone}
       />

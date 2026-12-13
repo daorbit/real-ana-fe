@@ -1,4 +1,17 @@
 import type { TFunction } from "i18next";
+import { DOCS_SLUGS, type DocsSlug } from "@/shared/lib/docsSlugs";
+
+const TAB_DOCS: Partial<Record<string, DocsSlug>> = {
+  sources: DOCS_SLUGS.channels,
+  clicks: DOCS_SLUGS.outbound,
+  events: DOCS_SLUGS.customEvents,
+  retention: DOCS_SLUGS.retention,
+  errors: DOCS_SLUGS.errorTracking,
+};
+
+export function analyticsDocsSlug(tab: string): DocsSlug {
+  return TAB_DOCS[tab] ?? DOCS_SLUGS.overview;
+}
 
 export type AnalyticsTab = { value: string; label: string; intro: string };
 

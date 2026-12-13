@@ -1,6 +1,7 @@
 import { DockedContext } from "@/shared/ui/widgetChrome/docked";
 import type { WidgetId } from "@/features/analytics/widgetCatalog";
 import { useHomeBoard } from "@/features/analytics/components/homeBoard/HomeBoardContext";
+import { widgetLook } from "@/features/analytics/components/homeBoard/homeWidgetLook";
 import { HomeWidgetHead } from "@/features/analytics/components/homeBoard/HomeWidgetHead";
 import { HomeWidgetRefresh } from "@/features/analytics/components/homeBoard/HomeWidgetRefresh";
 import classes from "@/features/analytics/components/homeBoard/homeBoard.module.css";
@@ -9,7 +10,7 @@ export function HomeCard({ id }: { id: WidgetId }) {
   const { render, actions, fresh } = useHomeBoard();
 
   return (
-    <section className={classes.card} data-fresh={fresh?.(id) || undefined}>
+    <section className={classes.card} data-hue={widgetLook(id).tone} data-fresh={fresh?.(id) || undefined}>
       <header className={classes.cardHead}>
         <HomeWidgetHead id={id} />
         <div className={classes.actions}>

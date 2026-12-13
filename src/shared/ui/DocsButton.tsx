@@ -1,8 +1,9 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ActionIcon, Tooltip } from "@mantine/core";
 import { BookOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { docsUrl, type DocsSlug } from "@/shared/lib/docsSlugs";
+import type { DocsSlug } from "@/shared/lib/docsSlugs";
+import { DocsDrawer } from "@/shared/ui/DocsDrawer";
 
 let current: { id: number; path: DocsSlug } | null = null;
 let nextId = 0;
@@ -22,15 +23,7 @@ function useCurrentDocsPath(): DocsSlug | null {
   return useSyncExternalStore(subscribe, () => current?.path ?? null);
 }
 
-/**
- * Link out to the hosted docs site, for pages whose header has room for a
- * second affordance next to `PageHelpButton` — that one explains the page
- * you're on, this one hands off to the full documentation.
- */
-export function DocsButton({ path }: { path?: DocsSlug }) {
-  const { t } = useTranslation();
-  const label = t("nav.documentation");
-
+export function useRegisterDocsPath(path?: DocsSlug) {
   useEffect(() => {
     if (!path) return;
     const id = ++nextId;
@@ -39,47 +32,48 @@ export function DocsButton({ path }: { path?: DocsSlug }) {
       if (current?.id === id) setCurrent(null);
     };
   }, [path]);
+}
+
+export function DocsButton({ path }: { path?: DocsSlug }) {
+  const { t } = useTranslation();
+  const [opened, setOpened] = useState(false);
+  const label = t("nav.documentation");
+  useRegisterDocsPath(path);
 
   if (!path) return null;
 
   return (
-    <Tooltip label={label} withArrow>
-      <ActionIcon
-        component="a"
-        href={docsUrl(path)}
-        target="_blank"
-        rel="noreferrer"
-        variant="default"
-        size="lg"
-        radius="md"
-        aria-label={label}
-        className="docs-button"
-      >
-        <BookOpen size={17} />
-      </ActionIcon>
-    </Tooltip>
+    <>
+      <Tooltip label={label} withArrow>
+        <ActionIcon
+          variant="default"
+          size="lg"
+          radius="md"
+          aria-label={label}
+          className="docs-button"
+          onClick={() => setOpened(true)}
+        >
+          <BookOpen size={17} />
+        </ActionIcon>
+      </Tooltip>
+      <DocsDrawer path={path} opened={opened} onClose={() => setOpened(false)} />
+    </>
   );
 }
 
 export function HeaderDocsButton() {
   const { t } = useTranslation();
   const path = useCurrentDocsPath();
+  const [opened, setOpened] = useState(false);
   if (path === null) return null;
   const label = t("nav.documentation");
 
   return (
-    <ActionIcon
-      component="a"
-      href={docsUrl(path)}
-      target="_blank"
-      rel="noreferrer"
-      variant="subtle"
-      color="gray"
-      size="lg"
-      radius="md"
-      aria-label={label}
-    >
-      <BookOpen size={18} />
-    </ActionIcon>
+    <>
+      <ActionIcon variant="subtle" color="gray" size="lg" radius="md" aria-label={label} onClick={() => setOpened(true)}>
+        <BookOpen size={18} />
+      </ActionIcon>
+      <DocsDrawer path={path} opened={opened} onClose={() => setOpened(false)} />
+    </>
   );
 }

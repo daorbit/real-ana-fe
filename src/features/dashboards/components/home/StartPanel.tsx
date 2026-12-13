@@ -40,6 +40,7 @@ export function StartPanel({
             icon={<Plus size={18} />}
             title="Blank canvas"
             text="An empty dashboard. Pick every widget and arrange it your way."
+            meta="Start from scratch"
             onClick={() => onTemplate(BLANK_TEMPLATE)}
           />
           {FEATURED.map((t) => (

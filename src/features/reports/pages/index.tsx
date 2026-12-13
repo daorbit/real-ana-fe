@@ -5,7 +5,6 @@ import { AppShell } from "@/app/AppShell";
 import { useAuth } from "@/features/auth/context";
 import { PageHeader, PageStack } from "@/shared/ui/Page";
 import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
-import { PageHelpButton } from "@/shared/ui/PageHelpButton";
 import { ReportsStartPanel } from "@/features/reports/components/start/ReportsStartPanel";
 import { ReportsSkeleton } from "@/shared/ui/Skeletons";
 import { ReportDialog } from "@/features/reports/pages/ReportDialog";
@@ -36,23 +35,21 @@ export default function Reports() {
   });
 
   const paused = page.schedules.length - page.enabled.length;
+  const showStart = !page.isLoading && !page.schedules.length;
 
   return (
     <AppShell>
       <PageStack maxWidth="100%">
         <PageHeader
-          title={t("reports.title")}
-          description={t("reports.description")}
+          title={showStart ? undefined : t("reports.title")}
+          description={showStart ? undefined : t("reports.description")}
           docsPath={DOCS_SLUGS.emailReports}
           actions={
-            <>
-              {page.canEdit && page.schedules.length > 0 && (
-                <Button leftSection={<Plus size={15} />} onClick={() => dialog.openNew()} disabled={!page.workspaceId}>
-                  {t("reports.newReport")}
-                </Button>
-              )}
-              <PageHelpButton />
-            </>
+            page.canEdit && page.schedules.length > 0 ? (
+              <Button leftSection={<Plus size={15} />} onClick={() => dialog.openNew()} disabled={!page.workspaceId}>
+                {t("reports.newReport")}
+              </Button>
+            ) : undefined
           }
         />
 

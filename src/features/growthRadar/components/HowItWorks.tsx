@@ -2,7 +2,7 @@ import { Database, Radar, TrendingUp } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import classes from "./GrowthRadar.module.css";
 
-const STEPS = [
+export const RADAR_STEPS = [
   {
     icon: Database,
     title: "Reads your data",
@@ -25,7 +25,7 @@ export function HowItWorks() {
     <section className={classes.section}>
       <SectionHeader title="How Growth Radar works" />
       <div className={classes.steps}>
-        {STEPS.map(({ icon: Icon, title, text }) => (
+        {RADAR_STEPS.map(({ icon: Icon, title, text }) => (
           <div key={title} className={classes.step}>
             <Icon size={20} className={classes.stepIcon} aria-hidden />
             <span className={classes.stepTitle}>{title}</span>

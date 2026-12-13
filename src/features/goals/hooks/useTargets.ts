@@ -3,7 +3,7 @@ import { useGetTargetsQuery } from "@/features/goals/api";
 import { useCelebrateTargets } from "@/features/goals/hooks/useCelebrateTargets";
 import { useDemo } from "@/features/demo/context";
 import { demoTargets } from "@/features/demo/demoDashboards";
-import { POLL_MS } from "@/shared/hooks/usePolling";
+import { POLL_MS } from "@/shared/lib/polling";
 import { useRefetchOnFocus } from "@/shared/hooks/useRefetchOnFocus";
 
 const TARGETS_FOCUS_STALE_MS = 60_000;

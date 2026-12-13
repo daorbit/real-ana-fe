@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { AppShell } from "@/app/AppShell";
 import { PageHeader } from "@/shared/ui/Page";
-import AvatarCropper from "@/shared/ui/AvatarCropper";
+import { LazyAvatarCropper } from "@/shared/ui/LazyAvatarCropper";
 import { useProfileForm } from "@/features/auth/components/settings/useProfileForm";
 import { SaveBar } from "@/features/auth/components/settings/SaveBar";
 import { SettingsSectionBody } from "@/features/auth/components/settings/SettingsSectionBody";
@@ -91,7 +91,7 @@ function SettingsPage({ id }: { id: SettingsSectionId }) {
         {dirty && <SaveBar saving={saving} onDiscard={seedFromUser} />}
       </form>
 
-      <AvatarCropper
+      <LazyAvatarCropper
         file={cropFile}
         busy={avatarBusy}
         onCancel={() => setCropFile(null)}

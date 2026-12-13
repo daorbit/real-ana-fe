@@ -9,6 +9,8 @@ import { OverviewTab } from "./OverviewTab";
 import { OpportunitiesTab } from "./OpportunitiesTab";
 import { HistoryTab } from "./HistoryTab";
 import { SettingsTab } from "./SettingsTab";
+import { RadarStartPanel } from "./RadarStartPanel";
+import { radarIsEmpty } from "../lib/empty";
 
 export function RadarPanel({
   tab,
@@ -50,5 +52,6 @@ export function RadarPanel({
       </SaveBarProvider>
     );
   }
+  if (radarIsEmpty(overview)) return <RadarStartPanel overview={overview} onSettings={() => onSelect("settings")} />;
   return <OverviewTab overview={overview} onSeeAll={() => onSelect("opportunities")} onSettings={() => onSelect("settings")} />;
 }

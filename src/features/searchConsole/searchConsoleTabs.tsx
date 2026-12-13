@@ -1,4 +1,4 @@
-import { FileCheck2, FileSearch, Gauge, Globe2, LayoutDashboard, Lightbulb, Link2, ListTree, MonitorSmartphone, Search, Target, type LucideIcon, LayoutList } from "lucide-react";
+import { FileCheck2, FileSearch, Gauge, Globe2, LayoutDashboard, Lightbulb, ListTree, MonitorSmartphone, Search, Target, type LucideIcon, LayoutList } from "lucide-react";
 import { countryLabel } from "@/shared/lib";
 import { CountryFlag } from "@/shared/ui/CountryFlag";
 import { alpha3ToAlpha2 } from "@/shared/lib/countryCodes";
@@ -17,7 +17,6 @@ export type SearchConsoleTabId =
   | "appearance"
   | "vitals"
   | "indexing"
-  | "links"
   | "sitemaps";
 
 export const SEARCH_CONSOLE_TABS: { id: SearchConsoleTabId; label: string; icon: LucideIcon; intro: string }[] = [
@@ -72,12 +71,6 @@ export const SEARCH_CONSOLE_TABS: { id: SearchConsoleTabId; label: string; icon:
     intro: "Which of your pages are on Google, and the reason for each one that isn't.",
   },
   {
-    id: "links",
-    label: "Links",
-    icon: Link2,
-    intro: "The sites linking to you, the pages they link to and the words they use.",
-  },
-  {
     id: "sitemaps",
     label: "Sitemaps",
     icon: ListTree,
@@ -85,10 +78,20 @@ export const SEARCH_CONSOLE_TABS: { id: SearchConsoleTabId; label: string; icon:
   },
 ];
 
-const UNFILTERED_TABS: SearchConsoleTabId[] = ["keywords", "vitals", "indexing", "links", "sitemaps"];
+const UNFILTERED_TABS: SearchConsoleTabId[] = ["keywords", "vitals", "indexing", "sitemaps"];
 
 export function tabHasFilters(tab: SearchConsoleTabId): boolean {
   return !UNFILTERED_TABS.includes(tab);
+}
+
+const OWN_SUBBAR_TABS: SearchConsoleTabId[] = ["insights", "vitals", "indexing"];
+
+export function tabHasOwnSubbar(tab: SearchConsoleTabId): boolean {
+  return OWN_SUBBAR_TABS.includes(tab);
+}
+
+export function tabIntro(tab: SearchConsoleTabId): string {
+  return SEARCH_CONSOLE_TABS.find((t) => t.id === tab)?.intro ?? "";
 }
 
 export function resolveTab(value: string | null): SearchConsoleTabId {

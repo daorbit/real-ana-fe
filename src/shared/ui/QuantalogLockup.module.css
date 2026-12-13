@@ -1,0 +1,25 @@
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--auth-ink, var(--text));
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.dot {
+  align-self: flex-end;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  margin-bottom: 3px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}

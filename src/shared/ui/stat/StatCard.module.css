@@ -15,7 +15,7 @@
 
 .icon {
   flex-shrink: 0;
-  color: var(--text-2);
+  color: var(--hue, var(--text-2));
 }
 
 .label {

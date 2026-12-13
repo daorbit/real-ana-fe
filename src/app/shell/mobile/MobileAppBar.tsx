@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { ChevronLeft } from "lucide-react";
 import { ActivityBellIcon } from "@/features/activity/ActivityBell";
 import { HeaderDocsButton } from "@/shared/ui/DocsButton";
-import { HeaderHelpButton } from "@/shared/ui/PageHelpButton";
 import { usePageName } from "@/shared/lib/useTitle";
 import { RailWorkspaceHeader } from "../RailWorkspaceHeader";
 import { useMobileBack } from "./useMobileBack";
@@ -35,7 +34,6 @@ export function MobileAppBar({ pathname, scrolled }: { pathname: string; scrolle
           </div>
         )}
         <div className="m-header__bell">
-          <HeaderHelpButton />
           <HeaderDocsButton />
           <ActivityBellIcon variant="subtle" size="lg" iconSize={20} withTooltip={false} />
         </div>

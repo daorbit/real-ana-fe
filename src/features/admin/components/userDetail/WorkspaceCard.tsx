@@ -7,7 +7,6 @@ const APP_LABEL: Record<string, string> = {
   compare: "Compare",
   goals: "Goals",
   notes: "Notes",
-  reviews: "Reviews",
   links: "Links",
   media: "Media",
 };

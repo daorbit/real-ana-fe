@@ -20,6 +20,8 @@ import { SearchUpgradeNote } from "./SearchUpgradeNote";
 import { SearchPager } from "./SearchPager";
 import { SearchSectionHead } from "./SearchSectionHead";
 import { useSearchEntitlements } from "../useSearchEntitlements";
+import { readSort, writeSort, type BreakdownSortState } from "../breakdownSort";
+import { useUrlParams } from "@/shared/lib/useUrlParams";
 import classes from "./searchConsole.module.css";
 
 const PAGE_SIZE = 25;
@@ -53,9 +55,13 @@ export function SearchBreakdownTab({
   onOpenRow?: (row: SearchBreakdownRow) => void;
   filters?: SearchFilter[];
 }) {
-  const [filter, setFilter] = useState("");
+  const { params, patch } = useUrlParams();
+  const filter = params.get("search") ?? "";
+  const setFilter = (next: string) => patch({ search: next });
   const [q] = useDebouncedValue(filter.trim(), 300);
-  const [sort, setSort] = useState<{ key: SearchBreakdownSort; desc: boolean }>({ key: "clicks", desc: true });
+  const rawSort = params.get("sort");
+  const sort = useMemo(() => readSort(rawSort), [rawSort]);
+  const setSort = (next: (s: BreakdownSortState) => BreakdownSortState) => patch({ sort: writeSort(next(sort)) });
   const [page, setPage] = useState(1);
   const pageSize = PAGE_SIZE;
   const hasSearchLabel = typeof searchLabel === "function";

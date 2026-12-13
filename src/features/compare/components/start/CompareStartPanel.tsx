@@ -40,7 +40,7 @@ export function CompareStartPanel({
     <StartScreen>
       <StartHero
         id="compare-start-title"
-        icon={<Swords size={28} />}
+        icon={Swords}
         title={viewerReady ? "Nothing to compare yet" : copy.title}
         text={
           viewerReady

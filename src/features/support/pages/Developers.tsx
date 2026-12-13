@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { AppShell } from "@/app/AppShell";
 import { PageHeader } from "@/shared/ui/Page";
-import { PageHelpButton } from "@/shared/ui/PageHelpButton";
 import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
 import { RoleGate } from "@/features/billing/components/RoleGate";
 import { useWorkspace } from "@/features/workspace/context";
@@ -59,7 +58,6 @@ export default function Developers() {
         title={t("developers.title")}
         description={t("developers.description")}
         docsPath={DOCS_SLUGS.platformApi}
-        actions={<PageHelpButton />}
       />
 
       <RoleGate minimum="admin" what="Only admins can manage API keys.">

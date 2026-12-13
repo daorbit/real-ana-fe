@@ -19,7 +19,7 @@ export function MediaStartPanel({
     <StartScreen>
       <StartHero
         id="media-start-title"
-        icon={<Images size={28} />}
+        icon={Images}
         title={canEdit ? "Your media library" : "No files yet"}
         text={
           canEdit
@@ -49,12 +49,12 @@ export function MediaStartPanel({
         label="How the media library works"
         steps={[
           {
-            icon: <Upload size={18} />,
+            icon: Upload,
             title: "Upload once",
             text: "Drop in images, video and documents. Several at a time is fine.",
           },
           {
-            icon: <MousePointerClick size={18} />,
+            icon: MousePointerClick,
             title: "Pick it anywhere",
             text: (
               <>
@@ -65,7 +65,7 @@ export function MediaStartPanel({
             ),
           },
           {
-            icon: <FolderSearch size={18} />,
+            icon: FolderSearch,
             title: "Find it again",
             text: "Search by name, filter by images, video or files, and rename anything as it grows.",
           },

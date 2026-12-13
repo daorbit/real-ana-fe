@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Camera, Crop, ImagePlus, Trash2 } from "lucide-react";
-import AvatarCropper from "@/shared/ui/AvatarCropper";
+import { LazyAvatarCropper } from "@/shared/ui/LazyAvatarCropper";
 import { MediaPickerModal } from "@/features/media/components/MediaPickerModal";
 import { useWorkspace } from "@/features/workspace/context";
 import { useImageCrop } from "@/features/bio/hooks/useImageCrop";
@@ -88,7 +88,7 @@ export function ImageTile({
       <MediaPickerModal opened={crop.picking} onClose={crop.closePicker} kind="image" title={pickerTitle} onPick={crop.pick}
         onUploadFile={crop.cropUpload}
       />
-      <AvatarCropper
+      <LazyAvatarCropper
         file={crop.cropFile}
         busy={crop.busy}
         title={shape === "circle" ? "Crop your photo" : "Crop your artwork"}

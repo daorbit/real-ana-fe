@@ -15,7 +15,7 @@ export function ShareStartPanel({
     <StartScreen>
       <StartHero
         id="share-start-title"
-        icon={<Share2 size={28} />}
+        icon={Share2}
         title="Share a live dashboard with anyone"
         text={`Give clients or your team a read-only view of ${workspace || "this workspace"}'s traffic at a private link. No account needed, and the numbers stay live.`}
       >

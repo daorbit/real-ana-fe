@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
-import { ActionIcon, Box, Button, Group, Select, Tooltip } from "@mantine/core";
-import { HelpCircle, Swords } from "lucide-react";
+import { Box, Button, Group, Select, Tooltip } from "@mantine/core";
+import { Swords } from "lucide-react";
 import { AppShell } from "@/app/AppShell";
 import { PageHeader } from "@/shared/ui/Page";
 import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
-import { HelpDrawer } from "@/shared/ui/HelpDrawer";
-import { useRegisterHeaderHelp } from "@/shared/lib/headerHelp";
 import { useTitle } from "@/shared/lib/useTitle";
 import { useWorkspace, usePermissions } from "@/features/workspace/context";
 import { SitesLoadError } from "@/features/workspace";
@@ -20,7 +18,6 @@ import {
 } from "@/features/demo/demoCompare";
 import { demoSites } from "@/features/demo/demoData";
 import { AskOrbitButton } from "@/features/orbit/components/AskOrbitButton";
-import { COMPARE_HELP } from "../components/help";
 import { useCompetitorActions } from "../hooks/useCompetitorActions";
 import { CompetitorRail } from "../components/CompetitorRail";
 import { CompetitorDetail } from "../components/CompetitorDetail";
@@ -52,8 +49,6 @@ export default function Compare() {
   const sitesFailed = !demo && realSitesFailed;
 
   const [picked, setPicked] = useState("");
-  const [helpOpen, setHelpOpen] = useState(false);
-  useRegisterHeaderHelp(() => setHelpOpen(true));
   const [pickedCompetitor, setPickedCompetitor] = useState<string | null>(null);
 
   const site = sites.find((s) => s.siteId === picked) ?? sites[0] ?? null;
@@ -108,26 +103,18 @@ export default function Compare() {
       />
     ) : null;
 
+  const loadingView = sitesLoading || Boolean(site && (listLoading || analysisLoading));
+  const showStart =
+    compareOn && !loadingView && !(!site && sitesFailed) && (!site || !hasComparison || !analysis || !selected);
+
   return (
     <AppShell>
       <PageHeader
-        title="Compare"
-        description="How your pages stack up against your competitors', and what would close the gap."
+        title={showStart ? undefined : "Compare"}
+        description={showStart ? undefined : "How your pages stack up against your competitors', and what would close the gap."}
         docsPath={DOCS_SLUGS.quantalogCompare}
         actions={
           <Group gap="sm" wrap="nowrap">
-            <Tooltip label="How comparison scoring works" withArrow>
-              <ActionIcon
-                variant="subtle"
-                color="gray"
-                size="lg"
-                onClick={() => setHelpOpen(true)}
-                aria-label="How comparison scoring works"
-                className="page-help-button"
-              >
-                <HelpCircle size={18} />
-              </ActionIcon>
-            </Tooltip>
             {sites.length > 1 && (
               <Select
                 size="sm"
@@ -163,11 +150,9 @@ export default function Compare() {
         }
       />
 
-      <HelpDrawer opened={helpOpen} onClose={() => setHelpOpen(false)} title="Compare" sections={COMPARE_HELP} />
-
       {!compareOn ? (
         <QuantalogAppGate app="compare" />
-      ) : sitesLoading || (site && (listLoading || analysisLoading)) ? (
+      ) : loadingView ? (
         <CompareSkeleton />
       ) : !site && sitesFailed ? (
         <SitesLoadError onRetry={() => void refetchSites()} retrying={sitesFetching} />

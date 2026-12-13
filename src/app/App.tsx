@@ -46,7 +46,6 @@ const SearchConsole = lazy(() => import("@/features/searchConsole/pages/SearchCo
 const SearchConsolePageDetail = lazy(() => import("@/features/searchConsole/pages/SearchConsolePageDetail"));
 const GoogleAnalytics = lazy(() => import("@/features/googleAnalytics/pages/GoogleAnalytics"));
 const Compare = lazy(() => import("@/features/compare/pages/Compare"));
-const Backlinks = lazy(() => import("@/features/backlinks/pages/Backlinks"));
 const Tasks = lazy(() => import("@/features/tasks/pages/Tasks"));
 const Campaigns = lazy(() => import("@/features/campaigns/pages/Campaigns"));
 const CampaignEditor = lazy(() => import("@/features/campaigns/pages/CampaignEditor"));
@@ -70,7 +69,6 @@ const AcceptInvite = lazy(() => import("@/features/workspace/pages/AcceptInvite"
 const ConnectAuthorize = lazy(() => import("@/features/connectors/pages/ConnectAuthorize"));
 const Reports = lazy(() => import("@/features/reports/pages"));
 const SocialPosts = lazy(() => import("@/features/social/pages/SocialPosts"));
-// const Reviews = lazy(() => import("@/features/reviews/pages/Reviews"));
 const LeadCapture = lazy(() => import("@/features/leadCapture/pages/LeadCapture"));
 const FormAnalytics = lazy(() => import("@/features/leadCapture/pages/FormAnalytics"));
 const LeadSources = lazy(() => import("@/features/leadCapture/pages/LeadSources"));
@@ -307,7 +305,6 @@ export default function App() {
                 <Route path="/app/search-console/page/:pageKey" element={<SearchConsolePageDetail />} />
                 <Route path="/app/google-analytics" element={<GoogleAnalytics />} />
                 <Route path="/app/compare" element={<Compare />} />
-                <Route path="/app/backlinks" element={<Backlinks />} />
                 <Route path="/app/tasks" element={<Tasks />} />
                 <Route path="/app/campaigns" element={<Campaigns />} />
                 <Route path="/app/campaigns/templates" element={<CampaignTemplates />} />
@@ -331,7 +328,6 @@ export default function App() {
                 <Route path="/app/share" element={<Navigate to="/app/apps?app=quantalog-public-dashboard" replace />} />
                 <Route path="/app/reports" element={<Reports />} />
                 <Route path="/app/social" element={<SocialPosts />} />
-                {/* <Route path="/app/reviews" element={<Reviews />} /> */}
                 <Route path="/app/lead-capture" element={<LeadCapture />} />
                 <Route path="/app/lead-insights" element={<FormAnalytics />} />
                 <Route path="/app/lead-sources" element={<LeadSources />} />

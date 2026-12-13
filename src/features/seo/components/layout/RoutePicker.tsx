@@ -24,7 +24,7 @@ export function RoutePicker({
     return (
       <span className={layout.routeOption}>
         <Icon size={14} className={layout.addressIcon} />
-        <span className={layout.routePath} translate="no">{option.label}</span>
+        <span className={layout.routePath} translate="no" title={option.label}>{option.label}</span>
         {page?.audit ? (
           <Pill tone={scoreTone(page.audit.score)}>{page.audit.score}</Pill>
         ) : (
@@ -50,7 +50,8 @@ export function RoutePicker({
       maxDropdownHeight={320}
       renderOption={renderOption}
       leftSection={<Route size={15} />}
-      comboboxProps={{ withinPortal: true, width: 380, position: "bottom-start" }}
+      classNames={{ dropdown: layout.routeDropdown, option: layout.routeItem }}
+      comboboxProps={{ withinPortal: true, width: 520, position: "bottom-start" }}
     />
   );
 }

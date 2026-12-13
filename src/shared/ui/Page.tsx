@@ -8,12 +8,14 @@ import classes from "@/shared/ui/Page.module.css";
 
 export function PageHeader({
   title,
+  titleAside,
   description,
   actions,
   children,
   docsPath,
 }: {
   title?: ReactNode;
+  titleAside?: ReactNode;
   description?: ReactNode;
   /** Buttons and controls, right-aligned on wide screens. */
   actions?: ReactNode;
@@ -27,9 +29,12 @@ export function PageHeader({
       <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
         {title ? (
           <div className={classes.titleCol}>
-            <Title order={1} className={classes.title}>
-              {title}
-            </Title>
+            <div className={classes.titleRow}>
+              <Title order={1} className={classes.title}>
+                {title}
+              </Title>
+              {titleAside && <div className={classes.titleAside}>{titleAside}</div>}
+            </div>
             {description && (
               <Text c="dimmed" size="sm" mt={6} className={classes.description}>
                 {description}

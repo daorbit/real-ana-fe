@@ -1,4 +1,6 @@
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
+import { tabIntro } from "../searchConsoleTabs";
+import { SearchTabSubbar } from "./SearchTabSubbar";
 import { useGetSearchInsightsQuery } from "@/app/store";
 import { errMessage } from "@/shared/lib/notify";
 import { ErrorState } from "@/shared/ui/ErrorState";
@@ -24,7 +26,9 @@ export function SearchInsightsTab({
   filters,
   onOpenQuery,
   onOpenPage,
+  filterBar,
 }: {
+  filterBar?: ReactNode;
   workspaceId: string;
   siteId: string;
   days: number;
@@ -46,29 +50,39 @@ export function SearchInsightsTab({
   const isLoading = !data && real.isFetching;
   const error = sample ? undefined : real.error;
 
+  const intro = tabIntro("insights");
+
   if (locked) {
     return (
-      <SearchLockedFeature
-        title="See what to fix first"
-        description="Search insights turn your Google data into a ranked to-do list: quick wins close to page 1, pages losing clicks, and queries with weak click-through. Included from the Starter plan."
-        preview={<InsightsSkeleton />}
-      />
+      <div className={classes.root}>
+        <SearchTabSubbar intro={intro} />
+        <SearchLockedFeature
+          title="See what to fix first"
+          description="Search insights turn your Google data into a ranked to-do list: quick wins close to page 1, pages losing clicks, and queries with weak click-through. Included from the Starter plan."
+          preview={<InsightsSkeleton />}
+        />
+      </div>
     );
   }
 
-  if (isLoading) return <InsightsSkeleton />;
-  if (error && !data) {
+  if (!data) {
     return (
-      <ErrorState
-        compact
-        title="Couldn't load from Google"
-        description={errMessage(error, "Insights could not be loaded.")}
-        onRetry={real.refetch}
-        retrying={real.isFetching}
-      />
+      <div className={classes.root}>
+        <SearchTabSubbar intro={intro} aside={filterBar} />
+        {isLoading ? (
+          <InsightsSkeleton />
+        ) : error ? (
+          <ErrorState
+            compact
+            title="Couldn't load from Google"
+            description={errMessage(error, "Insights could not be loaded.")}
+            onRetry={real.refetch}
+            retrying={real.isFetching}
+          />
+        ) : null}
+      </div>
     );
   }
-  if (!data) return null;
 
   const actions = buildActions(data);
   const open = (dimension: "query" | "page", key: string) =>
@@ -76,7 +90,13 @@ export function SearchInsightsTab({
 
   return (
     <div className={classes.root}>
-      <InsightsSummary actions={actions} days={days} queries={data.counts.queries} pages={data.counts.pages} />
+      <SearchTabSubbar
+        intro={intro}
+        summary={
+          <InsightsSummary actions={actions} days={days} queries={data.counts.queries} pages={data.counts.pages} />
+        }
+        aside={filterBar}
+      />
       {data.limited && (
         <SearchUpgradeNote>
           The {ent.planName} plan shows the top 5 items in each insight. Upgrade to Pro to see every action and mover.

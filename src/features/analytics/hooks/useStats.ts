@@ -4,7 +4,7 @@ import { notifyError } from "@/shared/lib/notify";
 import { useDemo } from "@/features/demo/context";
 import { demoStats } from "@/features/demo/demoStats";
 import { useDemoTick } from "@/features/demo/useDemoTick";
-import { POLL_MS } from "@/shared/hooks/usePolling";
+import { POLL_MS } from "@/shared/lib/polling";
 import { useRefetchOnFocus } from "@/shared/hooks/useRefetchOnFocus";
 import type { CompareMode } from "@/shared/types";
 

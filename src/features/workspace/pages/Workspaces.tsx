@@ -23,7 +23,7 @@ import { notify } from "@/shared/lib/notify";
 import { WorkspacesSkeleton } from "@/shared/ui/Skeletons";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { PageHeader } from "@/shared/ui/Page";
-import { PageHelpButton } from "@/shared/ui/PageHelpButton";
+import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
 import { useTitle } from "@/shared/lib/useTitle";
 
 const NEW_WORKSPACE_PATH = "/app/onboarding?mode=workspace";
@@ -66,19 +66,17 @@ export default function Workspaces() {
         <PageHeader
           title={t("workspaces.title")}
           description={t("workspaces.description")}
+          docsPath={DOCS_SLUGS.tracking}
           actions={
-            <>
-              <Button
-                variant="default"
-                radius="xl"
-                leftSection={<Plus size={16} />}
-                onClick={createWorkspace}
-                disabled={demo}
-              >
-                {t("workspaces.newWorkspace")}
-              </Button>
-              <PageHelpButton />
-            </>
+            <Button
+              variant="default"
+              radius="xl"
+              leftSection={<Plus size={16} />}
+              onClick={createWorkspace}
+              disabled={demo}
+            >
+              {t("workspaces.newWorkspace")}
+            </Button>
           }
         />
         <EmptyState
@@ -104,19 +102,17 @@ export default function Workspaces() {
           />
         }
         description={<WorkspaceMeta workspace={active} />}
+        docsPath={DOCS_SLUGS.tracking}
         actions={
-          <>
-            <WorkspaceActions
-              workspace={active}
-              canAdmin={canAdmin}
-              canDelete={canDelete}
-              validateName={actions.validateName}
-              onRename={actions.rename}
-              renaming={actions.renaming}
-              onDelete={() => actions.removeWorkspace(active)}
-            />
-            <PageHelpButton />
-          </>
+          <WorkspaceActions
+            workspace={active}
+            canAdmin={canAdmin}
+            canDelete={canDelete}
+            validateName={actions.validateName}
+            onRename={actions.rename}
+            renaming={actions.renaming}
+            onDelete={() => actions.removeWorkspace(active)}
+          />
         }
       />
 

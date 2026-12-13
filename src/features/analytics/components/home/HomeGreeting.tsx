@@ -10,6 +10,11 @@ function greetingFor(hour: number): string {
   return "Good evening";
 }
 
+export function homeGreeting(firstName: string): string {
+  const name = firstName.trim();
+  return `${greetingFor(new Date().getHours())}${name ? `, ${name}` : ""}`;
+}
+
 function Change({ label, value }: { label: string; value: number | null }) {
   if (value === null) return null;
   const tone = value > 0 ? "up" : value < 0 ? "down" : "flat";
@@ -23,22 +28,12 @@ function Change({ label, value }: { label: string; value: number | null }) {
   );
 }
 
-export function HomeGreeting({ firstName, last }: { firstName: string; last: LastVisit | null }) {
-  const name = firstName.trim();
-
+export function HomeSince({ last }: { last: LastVisit }) {
   return (
-    <div className={classes.root}>
-      <p className={classes.title}>
-        {greetingFor(new Date().getHours())}
-        {name ? `, ${name}` : ""}
-      </p>
-      {last && (
-        <span className={classes.since}>
-          Since your last visit {timeAgo(last.at)}
-          <Change label="visitors" value={last.visitors} />
-          <Change label="pageviews" value={last.pageviews} />
-        </span>
-      )}
-    </div>
+    <span className={classes.since}>
+      Since your last visit {timeAgo(last.at)}
+      <Change label="visitors" value={last.visitors} />
+      <Change label="pageviews" value={last.pageviews} />
+    </span>
   );
 }

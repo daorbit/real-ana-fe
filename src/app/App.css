@@ -449,7 +449,7 @@ body { overflow-wrap: break-word; }
 [data-mantine-color-scheme="light"] .onb-form .mantine-InputWrapper-root .mantine-Input-input {
   border-color: #d2d2d7;
   background: #ffffff;
-  color: #1d1d1f;
+  color: #1f2937;
 }
 
 [data-mantine-color-scheme="light"] .auth-form .mantine-Input-input:focus,
@@ -696,16 +696,10 @@ body { overflow-wrap: break-word; }
   font-weight: 600;
 }
 
-
-@supports not selector(::-webkit-scrollbar) {
-  * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
-*::-webkit-scrollbar { width: 6px; height: 6px; }
-*::-webkit-scrollbar-button { display: none; }
-*::-webkit-scrollbar-track { background: transparent; }
-*::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
-*::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-
 
 .mantine-ScrollArea-scrollbar {
   background: transparent !important;
@@ -1302,7 +1296,18 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   max-width: 680px;
   margin-inline: auto;
 }
-.sect-ic { color: var(--violet-2); }
+.sect-ic { color: var(--hue, var(--violet-2)); }
+
+[data-hue="indigo"] { --hue: var(--mantine-color-indigo-6); }
+[data-hue="blue"] { --hue: var(--mantine-color-blue-6); }
+[data-hue="teal"] { --hue: var(--mantine-color-teal-6); }
+[data-hue="orange"] { --hue: var(--mantine-color-orange-6); }
+[data-hue="pink"] { --hue: var(--mantine-color-pink-6); }
+[data-hue="yellow"] { --hue: var(--mantine-color-yellow-7); }
+[data-hue="violet"] { --hue: var(--mantine-color-violet-6); }
+[data-hue="green"] { --hue: var(--mantine-color-green-7); }
+[data-hue="cyan"] { --hue: var(--mantine-color-cyan-7); }
+[data-hue="grape"] { --hue: var(--mantine-color-grape-6); }
 
 
 .site-filter-row:hover { background: var(--surface-2); }
@@ -1481,8 +1486,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 
 
 @media (max-width: 48em) {
-  .an-toolbar,
-  .home-toolbar {
+  .an-toolbar {
     width: 100%;
     flex-direction: column;
     align-items: stretch;
@@ -1501,16 +1505,6 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   .an-range { width: 100%; }
   .an-range .mantine-SegmentedControl-root { flex: 1; }
   .an-range .mantine-Button-root { height: 32px; padding: 0 10px; font-size: 12px; }
-
-
-  .home-toolbar { width: 100%; }
-  .home-toolbar-btns { width: 100%; justify-content: flex-start; gap: 6px; }
-  .home-toolbar-btns .mantine-Button-root {
-    height: 32px;
-    padding: 0 10px;
-    font-size: 12px;
-  }
-  .home-toolbar-btns .mantine-Button-label { font-weight: 600; }
 }
 
 
@@ -1775,15 +1769,15 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 
 [data-mantine-color-scheme="light"] .auth-split,
 [data-mantine-color-scheme="light"] .onb-form {
-  --auth-ink: rgba(29, 29, 31, 0.95);
-  --auth-ink-dim: rgba(29, 29, 31, 0.72);
-  --auth-ink-faint: rgba(29, 29, 31, 0.58);
-  --auth-ink-ghost: rgba(29, 29, 31, 0.48);
+  --auth-ink: rgba(31, 41, 55, 0.95);
+  --auth-ink-dim: rgba(31, 41, 55, 0.72);
+  --auth-ink-faint: rgba(31, 41, 55, 0.58);
+  --auth-ink-ghost: rgba(31, 41, 55, 0.48);
   --auth-line: #d2d2d7;
   --auth-line-strong: #86868b;
   --auth-surface: #ffffff;
   --auth-surface-hover: #ffffff;
-  --auth-solid: #1d1d1f;
+  --auth-solid: #1f2937;
   --auth-solid-ink: #ffffff;
   --auth-solid-hover: #333336;
 }
@@ -2107,15 +2101,15 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 }
 
 [data-mantine-color-scheme="light"] .auth-split {
-  --auth-ink: #1d1d1f;
-  --auth-ink-dim: #424245;
-  --auth-ink-faint: #6e6e73;
+  --auth-ink: #1f2937;
+  --auth-ink-dim: #4b5563;
+  --auth-ink-faint: #6b7280;
   --auth-ink-ghost: #86868b;
   --auth-line: rgba(0, 0, 0, 0.1);
   --auth-line-strong: rgba(0, 0, 0, 0.3);
   --auth-surface: #f5f5f7;
   --auth-surface-hover: #ececef;
-  --auth-solid: #1d1d1f;
+  --auth-solid: #1f2937;
   --auth-solid-ink: #ffffff;
   --auth-solid-hover: #000000;
   background: #fbfbfd;
@@ -2133,7 +2127,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 }
 
 .auth-top .wordmark-text {
-  font-size: 1rem;
+  font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--auth-ink);
@@ -2164,18 +2158,18 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   padding: 0.4rem 0.85rem;
   border: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
+  background: var(--cta);
+  color: #fff;
   font: inherit;
   font-size: 0.7813rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .auth-top-link:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent) 20%, transparent);
-  color: var(--accent);
+  background: var(--cta-hover);
+  color: #fff;
 }
 
 .auth-top-link:disabled { opacity: 0.55; cursor: default; }
@@ -2248,17 +2242,26 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   --anchor-color: var(--accent);
 }
 
-.auth-submit {
+.auth-submit,
+.auth-submit:disabled {
   height: 52px;
   border-radius: 999px;
+  background: var(--cta);
+  color: #fff;
   font-size: 0.9375rem;
   font-weight: 500;
   box-shadow: none;
 }
 
 .auth-submit:hover:not(:disabled) {
+  background: var(--cta-hover);
   transform: none;
   box-shadow: none;
+}
+
+.auth-submit .auth-submit-spinner {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
 }
 
 .auth-form .mantine-Button-root[data-variant="default"] {
@@ -2343,15 +2346,15 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 }
 
 [data-mantine-color-scheme="light"] .onb-form {
-  --auth-ink: #1d1d1f;
-  --auth-ink-dim: #424245;
-  --auth-ink-faint: #6e6e73;
+  --auth-ink: #1f2937;
+  --auth-ink-dim: #4b5563;
+  --auth-ink-faint: #6b7280;
   --auth-ink-ghost: #86868b;
   --auth-line: rgba(0, 0, 0, 0.1);
   --auth-line-strong: rgba(0, 0, 0, 0.3);
   --auth-surface: #f5f5f7;
   --auth-surface-hover: #ececef;
-  --auth-solid: #1d1d1f;
+  --auth-solid: #1f2937;
   --auth-solid-ink: #ffffff;
   --auth-solid-hover: #000000;
 }
@@ -3395,19 +3398,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
    click blocker straight back. */
 
 
-.app-panel__scroll::-webkit-scrollbar { width: 10px; }
-.app-panel__scroll::-webkit-scrollbar-track { background: transparent; margin-block: 12px; }
 
-.app-panel__scroll::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 8px;
-  border: 3px solid transparent;
-  background-clip: content-box;
-}
-.app-panel__scroll::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-@supports not selector(::-webkit-scrollbar) {
-  .app-panel__scroll { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
-}
 
 
 @media (max-width: 48em) {

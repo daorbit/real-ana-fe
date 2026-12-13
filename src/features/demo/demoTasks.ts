@@ -88,10 +88,10 @@ export const demoTasks: Task[] = [
       { id: "c6", text: "Lazy-load below the fold", done: false },
     ],
   }),
-  task("demo-task-5", "Reply to new Google reviews", "doing", 1, {
+  task("demo-task-5", "Reply to new form leads", "doing", 1, {
     bucketId: bucket(3),
     assigneeIds: ["demo-user-priya"],
-    labels: [{ text: "Reviews", color: "blue" }],
+    labels: [{ text: "Leads", color: "blue" }],
   }),
   task("demo-task-6", "Set up the weekly traffic report", "done", 0, { assigneeIds: ["demo-user-marcus"], bucketId: bucket(5) }),
   task("demo-task-7", "Connect Search Console", "done", 1, { labels: [{ text: "SEO", color: "teal" }], bucketId: bucket(5) }),

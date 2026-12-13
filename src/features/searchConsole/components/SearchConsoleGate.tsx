@@ -24,18 +24,26 @@ export function SearchConsoleGate({
   workspaceId,
   siteId,
   header,
+  setupHeader = header,
   tab,
   children,
 }: {
   workspaceId: string;
   siteId: string;
   header?: ReactNode;
+  setupHeader?: ReactNode;
   tab?: SearchConsoleTabId;
   children: (link: SearchConsoleLink) => ReactNode;
 }) {
   const framed = (node: ReactNode) => (
     <>
       {header}
+      {node}
+    </>
+  );
+  const framedSetup = (node: ReactNode) => (
+    <>
+      {setupHeader}
       {node}
     </>
   );
@@ -57,7 +65,7 @@ export function SearchConsoleGate({
   if (isLoading) return framed(<ConsoleSkeleton tab={tab} />);
   if (!status) return framed(null);
 
-  if (!status.configured) return framed(<SearchConsoleConnectCard variant="not-configured" />);
+  if (!status.configured) return framedSetup(<SearchConsoleConnectCard variant="not-configured" />);
 
   const setup = (variant: "connect" | "reconnect", message?: string) => (
     <SearchConsoleConnectCard
@@ -72,7 +80,7 @@ export function SearchConsoleGate({
   );
 
   if (!status.connected || !status.connection) {
-    return framed(
+    return framedSetup(
       canAdmin ? (
         setup("connect")
       ) : (
@@ -82,7 +90,7 @@ export function SearchConsoleGate({
   }
 
   if (status.connection.status !== "active") {
-    return framed(
+    return framedSetup(
       canAdmin ? (
         setup("reconnect", status.connection.statusMessage)
       ) : (
@@ -94,7 +102,7 @@ export function SearchConsoleGate({
   const link = status.links.find((l) => l.siteId === siteId);
 
   if (!link) {
-    return framed(
+    return framedSetup(
       canAdmin ? (
         setup("connect")
       ) : (

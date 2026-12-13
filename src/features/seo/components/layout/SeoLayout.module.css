@@ -217,6 +217,21 @@
   pointer-events: none;
 }
 
+.routeDropdown {
+  max-width: calc(100vw - 32px);
+}
+
+.routeDropdown [data-autosize] :global(.mantine-ScrollArea-viewport) > :global(.mantine-ScrollArea-content) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.routeItem {
+  min-width: 0;
+  overflow: hidden;
+}
+
 .routeOption {
   display: flex;
   align-items: center;

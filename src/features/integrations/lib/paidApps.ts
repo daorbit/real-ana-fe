@@ -2,7 +2,6 @@ import type { PaidAppId, WorkspaceAppId, WorkspaceApps } from "@/shared/types";
 
 export const PAID_APP_IDS: PaidAppId[] = [
   "notes",
-  "reviews",
   "alerts",
   "links",
   "bio",

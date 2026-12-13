@@ -11,7 +11,7 @@ function headline(active: number, high: number): string {
   return high ? `${things}, ${high} of them high priority` : things;
 }
 
-function scanText(overview: RadarOverview): string {
+export function scanText(overview: RadarOverview): string {
   const scan = overview.lastScan;
   const next = overview.nextScanAt ? `next check ${dateTime(overview.nextScanAt)}` : "";
   if (!scan) return next ? `The first check is running, then ${next}.` : "";

@@ -23,13 +23,14 @@ const DROPDOWN_CLASSES = {
 export const theme = createTheme({
   primaryColor: "emerald",
   primaryShade: { light: 6, dark: 6 },
-  fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  black: "#1f2937",
+  fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   fontFamilyMonospace: "ui-monospace, 'SF Mono', Menlo, monospace",
   headings: {
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
     fontWeight: "600",
     sizes: {
-      h1: { fontSize: rem(33), lineHeight: "1.21" },
+      h1: { fontSize: rem(28), lineHeight: "1.25" },
       h2: { fontSize: rem(24), lineHeight: "1.25" },
       h3: { fontSize: rem(17), lineHeight: "1.4" },
     },
@@ -42,7 +43,7 @@ export const theme = createTheme({
   colors: {
     gray: [
       "#f8f8fa", "#f2f2f4", "#e9e9ed", "#dedee3", "#d2d2d7",
-      "#aeaeb2", "#86868b", "#48484a", "#333336", "#1d1d1f",
+      "#9ca3af", "#6b7280", "#4b5563", "#374151", "#1f2937",
     ],
     emerald: [
       "#eef2ff", "#e0e7ff", "#c7d2fe", "#a5b4fc", "#818cf8",

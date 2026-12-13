@@ -162,8 +162,8 @@
   --duration-fast: 120ms;
   --duration: 180ms;
 
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-auth-display: var(--font);
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -192,10 +192,10 @@
   --gray-6: #dadadf;
   --gray-7: #d2d2d7;
   --gray-8: #c7c7cc;
-  --gray-9: #8e8e93;
-  --gray-10: #6e6e73;
-  --gray-11: #515154;
-  --gray-12: #1d1d1f;
+  --gray-9: #9ca3af;
+  --gray-10: #6b7280;
+  --gray-11: #4b5563;
+  --gray-12: #1f2937;
 
   --blue-1: #fafaff;
   --blue-2: #f5f5ff;

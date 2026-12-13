@@ -1,5 +1,5 @@
 import { Button, Group, Text } from "@mantine/core";
-import { CalendarClock, Plus } from "lucide-react";
+import { FileChartColumn, Plus } from "lucide-react";
 import { StartHero, StartScreen } from "@/shared/ui/start/StartScreen";
 import type { Draft } from "@/features/reports/pages/types";
 // import { ReportTemplatePicker } from "./ReportTemplatePicker";
@@ -19,7 +19,8 @@ export function ReportsStartPanel({
     <StartScreen>
       <StartHero
         id="reports-start-title"
-        icon={<CalendarClock size={28} />}
+        icon={FileChartColumn}
+        hue="indigo"
         title={canEdit ? "Your numbers, in your inbox" : "No reports scheduled yet"}
         text={
           canEdit

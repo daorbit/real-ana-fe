@@ -47,9 +47,9 @@
   background: #fbfbfd;
   --onb-ground: #fbfbfd;
 
-  --onb-ink: #1d1d1f;
-  --onb-ink-dim: #6e6e73;
-  --onb-ink-faint: #86868b;
+  --onb-ink: #1f2937;
+  --onb-ink-dim: #6b7280;
+  --onb-ink-faint: #9ca3af;
   --onb-line: rgba(0, 0, 0, 0.1);
   --onb-edge: rgba(0, 0, 0, 0.18);
   --onb-raise: transparent;
@@ -344,7 +344,7 @@
 .bodyCentred {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   padding-bottom: 4.5rem;
 }
 
@@ -404,49 +404,6 @@
    wrapper div; it belongs here with the rest of the rhythm. */
 .controls {
   margin-top: 2.25rem;
-}
-
-/* ------------------------------------------------------- wide step head --- */
-
-/* The heading for the two full-bleed steps, Appearance and Plan.
- *
- * Those lay out edge to edge — a picker beside a live preview, a three-across
- * pricing grid — so they cannot sit in the 480px column the other steps put
- * their heading in, and they were rendering with no heading at all.
- *
- * Smaller than `.title` and flush left with the content below it rather than
- * centred: this is a label on a working screen, not the opening line of a
- * short one, and at full size it would push the plan cards below the fold. */
-.wideHead {
-  position: relative;
-  z-index: 1;
-  flex-shrink: 0;
-  padding: 1.75rem 2.5rem 0;
-}
-
-.wideTitle {
-  font-size: 1.4063rem;
-  font-weight: 640;
-  line-height: 1.15;
-  letter-spacing: -0.022em;
-  color: var(--onb-ink);
-  margin: 0;
-}
-
-.wideLede {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--onb-ink-dim);
-  margin: 0.4rem 0 0;
-  max-width: 62ch;
-}
-
-/* Matched to `.page`'s own gutter in AppearanceStep.module.css, which both
-   wide steps share — the heading has to line up with the content under it. */
-@media (max-width: 48em) {
-  .wideHead { padding: 1.25rem 1.1rem 0; }
-  .wideTitle { font-size: 1.1875rem; }
-  .wideLede { font-size: 0.8125rem; }
 }
 
 /* ----------------------------------------------------------------- foot --- */

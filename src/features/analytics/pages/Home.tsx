@@ -1,17 +1,16 @@
-import { lazy, Suspense, useMemo } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Group, Button } from "@mantine/core";
+import { Box, Button } from "@mantine/core";
 import { BarChart3, FolderKanban, Plus } from "lucide-react";
 import { AppShell } from "@/app/AppShell";
 import { useAuth } from "@/features/auth/context";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { ErrorState } from "@/shared/ui/ErrorState";
-import { HomeGreeting } from "@/features/analytics/components/home/HomeGreeting";
+import { HomeSince, homeGreeting } from "@/features/analytics/components/home/HomeGreeting";
+import { PageHeader } from "@/shared/ui/Page";
 import { useLastVisit } from "@/features/analytics/hooks/useLastVisit";
 import { useHomeRefresh } from "@/features/analytics/hooks/useHomeRefresh";
 import { RefreshButton } from "@/shared/ui/Refresh";
-import { DocsButton } from "@/shared/ui/DocsButton";
-import { ActivityBellIcon } from "@/features/activity/ActivityBell";
 import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
 import dimClasses from "@/features/analytics/components/layout/ScopeDim.module.css";
 import { WidgetRenderer } from "@/features/analytics/components/widgets/WidgetRenderer";
@@ -26,8 +25,6 @@ import { SetupScreen } from "@/features/workspace/components/setup/SetupScreen";
 import { useWorkspace } from "@/features/workspace/context";
 import { DashboardSkeleton } from "@/shared/ui/DashboardSkeleton";
 import { useTitle } from "@/shared/lib/useTitle";
-
-const SetupChecklist = lazy(() => import("@/features/useCases/components/SetupChecklist"));
 
 export default function Home() {
   useTitle("Home");
@@ -48,7 +45,6 @@ export default function Home() {
   const lastVisit = useLastVisit(workspaceId, JSON.stringify(siteScope ?? null), stats && !switching ? stats : null);
   const { sites, lastUpdated: sitesLoadedAt, refresh: refreshSites } = useSites(workspaceId);
   const setup = setupStateFor(sites, Boolean(sitesLoadedAt));
-  const showChecklist = Boolean(active?.setup?.useCases?.length) && !active?.setup?.dismissedAt;
 
   const { refresh: refreshWidget, busy } = useHomeRefresh({
     refreshStats: refresh,
@@ -74,19 +70,21 @@ export default function Home() {
   const booting = loading || Boolean(active && !stats);
 
   const toolbar = (
-    <Group justify="flex-end" align="center" mb="md" gap="md" wrap="wrap" className="home-toolbar" visibleFrom="sm">
-      {!booting && <HomeGreeting firstName={user?.firstName ?? ""} last={lastVisit} />}
-      <Group gap="sm" wrap="wrap" justify="flex-end" className="home-toolbar-btns">
-        <RefreshButton onRefresh={refresh} refreshing={refreshing} lastUpdated={lastUpdated} />
-        <Button component={Link} to="/app/analytics" visibleFrom="sm" leftSection={<BarChart3 size={16} />}>
-          Full analytics
-        </Button>
-        <Group gap="sm" wrap="nowrap" visibleFrom="sm">
-          <DocsButton path={DOCS_SLUGS.overview} />
-          <ActivityBellIcon />
-        </Group>
-      </Group>
-    </Group>
+    <Box visibleFrom="sm">
+      <PageHeader
+        title={homeGreeting(user?.firstName ?? "")}
+        titleAside={!booting && lastVisit ? <HomeSince last={lastVisit} /> : undefined}
+        docsPath={DOCS_SLUGS.overview}
+        actions={
+          <>
+            <RefreshButton onRefresh={refresh} refreshing={refreshing} lastUpdated={lastUpdated} />
+            <Button component={Link} to="/app/analytics" leftSection={<BarChart3 size={16} />}>
+              Full analytics
+            </Button>
+          </>
+        }
+      />
+    </Box>
   );
 
   if (active && !stats && failed) {
@@ -136,12 +134,6 @@ export default function Home() {
   return (
     <AppShell>
       {toolbar}
-
-      {showChecklist && (
-        <Suspense fallback={null}>
-          <SetupChecklist />
-        </Suspense>
-      )}
 
       <div className={`${dimClasses.dim} an-report`} data-switching={switching || undefined}>
         <SearchWidgetsProvider>

@@ -1,4 +1,6 @@
 import { WIDGET_MAP, type WidgetId } from "@/features/analytics/widgetCatalog";
+import { useCaseTone, type UseCaseTone } from "@/features/useCases/lib/useCases";
+import type { UseCaseId } from "@/shared/types";
 
 export type RefreshSource = "stats" | "live" | "search" | "ga" | "seo";
 export type WidgetSource = "quantalog" | "search" | "ga" | "seo";
@@ -8,6 +10,7 @@ export type WidgetLook = {
   subtitle: string;
   refresh: RefreshSource | null;
   source: WidgetSource;
+  tone: UseCaseTone;
 };
 
 export const SOURCE_LABELS: Record<WidgetSource, string> = {
@@ -34,6 +37,20 @@ function refreshOf(id: WidgetId): RefreshSource | null {
   return "stats";
 }
 
+const WIDGET_USE_CASE: Partial<Record<WidgetId, UseCaseId>> = {
+  leads: "leads",
+  invoices: "invoices",
+  myTasks: "team",
+  seoScore: "seo",
+  clicks: "conversion",
+  scrollDepth: "conversion",
+  landingPages: "conversion",
+};
+
+function useCaseOf(id: WidgetId): UseCaseId {
+  return WIDGET_USE_CASE[id] ?? (WIDGET_MAP[id]?.group === "Search" ? "seo" : "traffic");
+}
+
 export function widgetLook(id: WidgetId): WidgetLook {
   const meta = WIDGET_MAP[id];
   const refresh = refreshOf(id);
@@ -42,5 +59,6 @@ export function widgetLook(id: WidgetId): WidgetLook {
     subtitle: meta?.description ?? "",
     refresh,
     source: sourceOf(refresh),
+    tone: useCaseTone(useCaseOf(id)),
   };
 }

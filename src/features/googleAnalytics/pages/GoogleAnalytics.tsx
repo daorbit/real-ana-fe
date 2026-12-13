@@ -1,10 +1,11 @@
 import { useCallback, useMemo, useState } from "react";
 import { Button, Group } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { FileSpreadsheet, Plus, Trash2 } from "lucide-react";
+import { Download, Plus, Trash2 } from "lucide-react";
 import type { DockviewApi } from "dockview-react";
 import { AppShell } from "@/app/AppShell";
 import { PageHeader } from "@/shared/ui/Page";
+import { ToolbarIconButton } from "@/shared/ui/ToolbarIconButton";
 import { Bricks } from "@/shared/ui/Bricks";
 import type { BrickRow } from "@/shared/lib/brickRows";
 import { useTitle } from "@/shared/lib/useTitle";
@@ -109,34 +110,32 @@ export default function GoogleAnalytics() {
     });
 
   const ready = source.kind === "ready";
+  const setupShown = source.kind !== "loading" && !ready;
   const editable = ready && !compact && Boolean(api) && canEdit;
   const report = useGaReportDownload(source.kind === "ready" && !demo ? source : null, api);
 
   return (
     <AppShell>
       <PageHeader
-        title="Google Analytics"
-        description={ready ? propertyLine(source.propertyName, source.propertyId) : "Your GA4 numbers, inside Quantalog."}
+        title={setupShown ? undefined : "Google Analytics"}
+        description={
+          setupShown ? undefined : ready ? propertyLine(source.propertyName, source.propertyId) : "Your GA4 numbers, inside Quantalog."
+        }
         docsPath={DOCS_SLUGS.googleAnalytics}
         actions={
           ready && !compact ? (
             <Group gap="xs" wrap="nowrap">
               <GaDateRangePicker value={dates} onChange={setDates} />
               {!demo && count > 0 && (
-                <Button
-                  size="xs"
-                  variant="default"
-                  leftSection={<FileSpreadsheet size={14} />}
+                <ToolbarIconButton
+                  icon={Download}
+                  label="Download report"
                   loading={report.busy}
                   onClick={() => void report.download()}
-                >
-                  Download report
-                </Button>
+                />
               )}
               {editable && count > 0 && !locked && (
-                <Button size="xs" variant="default" leftSection={<Trash2 size={14} />} onClick={clearBoard}>
-                  Clear board
-                </Button>
+                <ToolbarIconButton icon={Trash2} label="Clear board" onClick={clearBoard} />
               )}
               {editable && count > 0 && <GaLockButton locked={locked} onToggle={() => setLocked((v) => !v)} />}
               {editable && (

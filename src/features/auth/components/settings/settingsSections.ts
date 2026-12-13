@@ -34,7 +34,7 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
     labelKey: "settings.tabUseCases",
     label: "Use cases",
     descriptionKey: "settings.useCasesPageDesc",
-    description: "What this workspace is for. It decides which pages come first and what your checklist suggests.",
+    description: "What this workspace is for. It decides which pages come first.",
     icon: ListChecks,
   },
   {

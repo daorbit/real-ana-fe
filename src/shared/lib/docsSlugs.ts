@@ -66,7 +66,6 @@ export const DOCS_SLUGS = {
   privacy: "/privacy",
   branding: "/branding",
   mediaLibrary: "/media-library",
-  reviews: "/reviews",
   workspaceMembers: "/workspace-members",
 } as const;
 
@@ -74,4 +73,8 @@ export type DocsSlug = (typeof DOCS_SLUGS)[keyof typeof DOCS_SLUGS];
 
 export function docsUrl(slug?: DocsSlug): string {
   return `${DOCS_BASE_URL}${slug ?? ""}`;
+}
+
+export function embeddedDocsUrl(slug: DocsSlug, theme: "light" | "dark"): string {
+  return `${docsUrl(slug)}?embed=1&theme=${theme}`;
 }
