@@ -29,7 +29,7 @@ export function SidebarPanel() {
       <div className={classes.layout}>
         <PagesTable editor={editor} />
         <aside className={classes.aside}>
-          <PinnedSection editor={editor} workspaceName={workspaceName} />
+          <PinnedSection editor={editor} />
           {linksOn ? <LinksSection editor={editor} /> : <LinksAppOff />}
         </aside>
       </div>

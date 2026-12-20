@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { Button } from "@mantine/core";
-import { KeyRound } from "lucide-react";
 import { useAuth } from "@/features/auth/context";
 import { SecurityRow } from "./SecurityGroup";
 import { StatusBadge } from "./StatusBadge";
 import { PasswordModal } from "./PasswordModal";
-import { SECURITY_ROW_IDS } from "./securityRows";
 
 export function PasswordPanel() {
   const { user } = useAuth();
@@ -16,9 +14,6 @@ export function PasswordPanel() {
   return (
     <>
       <SecurityRow
-        id={SECURITY_ROW_IDS.password}
-        icon={KeyRound}
-        hue="slate"
         title={user.hasPassword ? "Password" : "Set a password"}
         status={<StatusBadge on={Boolean(user.hasPassword)} onLabel="Set" offLabel="Not set" />}
         description={
@@ -27,7 +22,7 @@ export function PasswordPanel() {
             : "You sign in with Google or LinkedIn only. Add a password to log in with email too."
         }
         action={
-          <Button variant="default" radius="xl" onClick={() => setOpen(true)}>
+          <Button variant="default" size="xs" radius="md" onClick={() => setOpen(true)}>
             {user.hasPassword ? "Change" : "Set password"}
           </Button>
         }

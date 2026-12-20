@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
 import { Box } from "@mantine/core";
-import type { LucideIcon } from "lucide-react";
 import classes from "./SettingsCard.module.css";
 
 interface Props {
   title: ReactNode;
   description?: ReactNode;
-  icon?: LucideIcon;
   badge?: ReactNode;
   action?: ReactNode;
   flush?: boolean;

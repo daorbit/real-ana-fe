@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/features/auth/context";
-import { useUnsavedGuard, useEscapeDiscard } from "@/shared/hooks";
+import { useUnsavedGuard } from "@/shared/hooks";
 import { notify, errMessage } from "@/shared/lib/notify";
 import { formatLocalNumber, guessCountry, splitNumber, type DialCode } from "@/shared/lib/dialCodes";
 import { joinNumber, localNumberError } from "@/shared/ui/PhoneInput";
@@ -88,7 +88,6 @@ export function useProfileForm() {
       timezone !== (user.timezone ?? ""));
 
   useUnsavedGuard(dirty, t("settings.unsavedGuard"));
-  useEscapeDiscard(dirty && !saving, seedFromUser);
 
   const preview = (() => {
     try {

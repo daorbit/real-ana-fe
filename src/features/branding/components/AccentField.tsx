@@ -23,15 +23,14 @@ export function AccentField({ form, id }: { form: BrandingForm; id: string }) {
               disabled={locked}
               onClick={() => setAccentColor(swatch.hex)}
             >
-              {selected && <Check size={15} strokeWidth={3} />}
+              {selected && <Check size={13} strokeWidth={3} />}
             </UnstyledButton>
           );
         })}
       </div>
       <ColorInput
         id={id}
-        size="md"
-        radius={12}
+        className={classes.accentField}
         classNames={{ input: classes.accentInput }}
         placeholder={DEFAULT_ACCENT}
         value={accentColor}

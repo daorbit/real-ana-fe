@@ -19,7 +19,6 @@ export function LinksSection({ editor }: { editor: NavPrefsEditor }) {
     <>
       <SidebarCard
         title="Custom links"
-        description="Shortcuts to the tools your team uses alongside Quantalog."
         action={
           editable &&
           !full && (

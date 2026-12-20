@@ -1,30 +1,24 @@
 import { Eye, Pencil, Shield, Star } from "lucide-react";
 import { ROLE_RANK, type WorkspaceRole } from "@/shared/types";
 
-export const ROLE_META: Record<WorkspaceRole, { icon: typeof Eye; short: string; blurb: string }> = {
+export const ROLE_META: Record<WorkspaceRole, { icon: typeof Eye; blurb: string }> = {
   owner: {
     icon: Star,
-    short: "Full control",
     blurb: "Created the workspace. Full control, including deleting it.",
   },
   admin: {
     icon: Shield,
-    short: "Manages people and settings",
     blurb: "Can do everything an editor can, plus invite people, manage sharing and API keys.",
   },
   editor: {
     icon: Pencil,
-    short: "Adds sites and runs audits",
     blurb: "Can add sites, run audits and crawls, and manage goals and reports.",
   },
   viewer: {
     icon: Eye,
-    short: "Read-only",
     blurb: "Sees all the analytics and reports. Cannot change anything.",
   },
 };
-
-export const ROLE_ORDER: WorkspaceRole[] = ["owner", "admin", "editor", "viewer"];
 
 const GRANTABLE: WorkspaceRole[] = ["admin", "editor", "viewer"];
 

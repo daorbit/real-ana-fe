@@ -14,5 +14,3 @@ export const ACCENT_SWATCHES = [
   { label: "Violet", hex: "#7c3aed" },
   { label: "Black", hex: "#1d1d1f" },
 ];
-
-export type PreviewSurface = "form" | "payment";

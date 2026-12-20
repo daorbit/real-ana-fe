@@ -2,15 +2,6 @@ import { colorIcon } from "./icons";
 
 const WHITE = "#fff";
 
-export {
-  Languages as LanguageColorIcon,
-  ShieldCheck as AdminToolsColorIcon,
-  Lightbulb as RequestFeatureColorIcon,
-  LifeBuoy as ContactSupportColorIcon,
-  Scale as LegalColorIcon,
-  LogOut as LogOutColorIcon,
-} from "lucide-react";
-
 export const AllAppsColorIcon = colorIcon("AllAppsColorIcon", ["red", "yellow", "blue", "green"], (paint) => (
   <>
     <rect x="40" y="40" width="196" height="196" rx="56" fill={paint("red")} />

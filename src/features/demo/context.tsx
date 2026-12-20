@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { useLocation } from "react-router-dom";
 import { useAuth, useIsPlatformAdmin } from "@/features/auth/context";
 
 const KEY = "quantalog_demo_data";
@@ -37,7 +36,7 @@ const Ctx = createContext<DemoValue>({ demo: false, available: false, toggle: ()
  * Admin-only. A customer seeing fabricated numbers on their own dashboard would
  * have no way to tell them from real ones.
  */
-export function DemoProvider({ children }: { children: ReactNode }) {
+export function DemoProvider({ pathname, children }: { pathname: string; children: ReactNode }) {
   // Same gate as the admin console: the demo toggle fabricates data over a
   // real session, which is not something to hand to every platform admin.
   const available = useIsPlatformAdmin();
@@ -55,11 +54,6 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     if (next) sessionStorage.setItem(KEY, "1");
     else sessionStorage.removeItem(KEY);
   }, []);
-
-  // Re-derived on every route change: a route-based gate that only checked on
-  // mount would keep showing demo data after navigating into Billing from a
-  // page where the toggle was already on.
-  const { pathname } = useLocation();
 
   // Gate the value, not just the control: losing admin mid-session, or
   // landing on an excluded route, must drop back to real data rather than

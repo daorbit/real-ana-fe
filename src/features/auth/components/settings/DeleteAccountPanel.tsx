@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Button } from "@mantine/core";
-import { UserX } from "lucide-react";
 import { SecurityGroup, SecurityRow } from "./SecurityGroup";
 import { DeleteAccountModal } from "./DeleteAccountModal";
 import { useAuth } from "@/features/auth/context";
@@ -15,13 +14,10 @@ export function DeleteAccountPanel() {
     <>
       <SecurityGroup>
         <SecurityRow
-          icon={UserX}
-          hue="rose"
-          danger
           title="Delete account"
-          description="Permanently deletes your account, every workspace you own and all of their data."
+          description="Removes your account, every workspace you own and all of their data."
           action={
-            <Button variant="default" color="red" radius="xl" onClick={() => setOpen(true)}>
+            <Button variant="light" color="red" size="xs" radius="md" onClick={() => setOpen(true)}>
               Delete…
             </Button>
           }

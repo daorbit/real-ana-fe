@@ -2,11 +2,9 @@ import { useState } from "react";
 import {
   Button, Modal, PasswordInput, Stack, Text,
 } from "@mantine/core";
-import { KeyRound, Lock, LockKeyhole, LockKeyholeOpen } from "lucide-react";
 import { CodeInput } from "../CodeInput";
 import { SecurityRow } from "./SecurityGroup";
 import { StatusBadge } from "./StatusBadge";
-import { SECURITY_ROW_IDS } from "./securityRows";
 import { ConfirmIdentityField } from "./ConfirmIdentityField";
 import { identityProof, identityPrompt } from "./identityProof";
 import { useAuth } from "@/features/auth/context";
@@ -97,10 +95,7 @@ export function ScreenLockPanel() {
   return (
     <>
       <SecurityRow
-        id={SECURITY_ROW_IDS.screenLock}
-        icon={LockKeyhole}
-        hue="indigo"
-        title="Lock on inactivity"
+        title="Screen lock"
         status={<StatusBadge on={Boolean(user.screenLockEnabled)} />}
         description={`Locks the screen after 5 minutes without activity. Unlock with ${
           user.hasPin && user.totpEnabled
@@ -114,28 +109,28 @@ export function ScreenLockPanel() {
             <>
               <Button
                 variant="default"
-                radius="xl"
-                leftSection={<Lock size={15} />}
+                size="xs"
+                radius="md"
                 loading={locking}
                 onClick={() => void lockNow()}
               >
                 Lock now
               </Button>
-              <Button variant="default" radius="xl" leftSection={<KeyRound size={15} />} onClick={() => setPinOpen(true)}>
+              <Button variant="default" size="xs" radius="md" onClick={() => setPinOpen(true)}>
                 {user.hasPin ? "Change PIN" : "Set a PIN"}
               </Button>
               <Button
                 variant="default"
                 color="red"
-                radius="xl"
-                leftSection={<LockKeyholeOpen size={15} />}
+                size="xs"
+                radius="md"
                 onClick={() => setDisableOpen(true)}
               >
                 Turn off
               </Button>
             </>
           ) : (
-            <Button radius="xl" leftSection={<LockKeyhole size={15} />} onClick={openEnable}>
+            <Button size="xs" radius="md" onClick={openEnable}>
               Turn on
             </Button>
           )
@@ -145,7 +140,7 @@ export function ScreenLockPanel() {
       <Modal
         opened={enableOpen}
         onClose={() => setEnableOpen(false)}
-        title="Turn on lock on inactivity"
+        title="Turn on screen lock"
         radius="lg"
         size={400}
         centered
@@ -185,7 +180,7 @@ export function ScreenLockPanel() {
       <Modal
         opened={disableOpen}
         onClose={() => setDisableOpen(false)}
-        title="Turn off lock on inactivity"
+        title="Turn off screen lock"
         radius="lg"
         size={400}
         centered

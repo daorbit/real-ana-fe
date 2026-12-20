@@ -36,8 +36,7 @@ export function PagesTable({ editor }: { editor: NavPrefsEditor }) {
 
   return (
     <SidebarCard
-      title="Pages"
-      description={`${shownCount} of ${rows.length} shown in the sidebar. Hidden pages stay reachable from search (Ctrl K).`}
+      title={`Pages (${shownCount} of ${rows.length} shown)`}
       action={
         <TextInput
           className={classes.search}

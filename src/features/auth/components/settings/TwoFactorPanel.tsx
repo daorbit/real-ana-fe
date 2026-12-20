@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { Button, Modal, Stack, Text } from "@mantine/core";
-import { ShieldCheck, ShieldOff, Smartphone } from "lucide-react";
 import { SecurityRow } from "./SecurityGroup";
 import { StatusBadge } from "./StatusBadge";
-import { SECURITY_ROW_IDS } from "./securityRows";
 import { ConfirmIdentityField } from "./ConfirmIdentityField";
 import { identityProof, identityPrompt } from "./identityProof";
 import { TwoFactorSetupModal } from "./TwoFactorSetupModal";
@@ -53,9 +51,6 @@ export function TwoFactorPanel() {
   return (
     <>
       <SecurityRow
-        id={SECURITY_ROW_IDS.twoFactor}
-        icon={Smartphone}
-        hue="blue"
         title="Two-factor authentication"
         status={<StatusBadge on={Boolean(user.totpEnabled)} />}
         description="A code from your authenticator app, like Google Authenticator or 1Password, every time you log in."
@@ -64,14 +59,14 @@ export function TwoFactorPanel() {
             <Button
               variant="default"
               color="red"
-              radius="xl"
-              leftSection={<ShieldOff size={15} />}
+              size="xs"
+              radius="md"
               onClick={() => setDisableOpen(true)}
             >
               Turn off
             </Button>
           ) : (
-            <Button radius="xl" leftSection={<ShieldCheck size={15} />} loading={starting} onClick={startSetup}>
+            <Button size="xs" radius="md" loading={starting} onClick={startSetup}>
               Turn on
             </Button>
           )

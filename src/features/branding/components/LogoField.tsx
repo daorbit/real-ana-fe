@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Box, Button } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { ImageIcon } from "lucide-react";
+import { SettingsRow } from "@/features/auth/components/settings/SettingsRow";
 import { MediaPickerModal } from "@/features/media/components/MediaPickerModal";
 import type { BrandingForm } from "../hooks/useBrandingForm";
 import classes from "./Branding.module.css";
@@ -11,38 +12,27 @@ export function LogoField({ form }: { form: BrandingForm }) {
   const showImage = Boolean(logoUrl) && !logoBroken;
 
   return (
-    <div className={classes.logoRow}>
-      <Box className={classes.logoThumb}>
-        {showImage ? (
-          <img
-            src={logoUrl}
-            alt=""
-            className={classes.logoImg}
-            onError={() => setLogoBroken(true)}
-          />
-        ) : (
-          <ImageIcon size={28} strokeWidth={1.6} />
-        )}
-      </Box>
-
-      <div className={classes.logoText}>
-        <div className={classes.rowLabel}>Logo</div>
-        <div className={classes.rowHint}>
-          {logoBroken
-            ? "That image couldn't be loaded. Pick another one."
-            : "A square image works best. Used on forms and payments, and as your workspace logo."}
-        </div>
-      </div>
-
-      <div className={classes.logoActions}>
-        <Button variant="default" radius="xl" onClick={() => setPicking(true)} disabled={locked}>
-          {logoUrl ? "Change" : "Upload logo"}
-        </Button>
+    <SettingsRow
+      label="Logo"
+      hint={logoBroken ? "That image couldn't be loaded. Pick another one." : "A square image works best."}
+      compact
+    >
+      <div className={classes.logo}>
         {logoUrl && (
-          <Button variant="subtle" color="red" radius="xl" onClick={() => setLogoUrl("")} disabled={locked}>
+          <Button variant="subtle" color="red" size="xs" radius="md" onClick={() => setLogoUrl("")} disabled={locked}>
             Remove
           </Button>
         )}
+        <Button variant="default" size="xs" radius="md" onClick={() => setPicking(true)} disabled={locked}>
+          {logoUrl ? "Change" : "Upload"}
+        </Button>
+        <span className={classes.logoThumb}>
+          {showImage ? (
+            <img src={logoUrl} alt="" className={classes.logoImg} onError={() => setLogoBroken(true)} />
+          ) : (
+            <ImageIcon size={19} strokeWidth={1.6} />
+          )}
+        </span>
       </div>
 
       <MediaPickerModal
@@ -52,6 +42,6 @@ export function LogoField({ form }: { form: BrandingForm }) {
         kind="image"
         title="Choose a logo"
       />
-    </div>
+    </SettingsRow>
   );
 }

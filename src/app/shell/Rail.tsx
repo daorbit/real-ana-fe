@@ -1,8 +1,5 @@
 import { AppShell as MantineShell, Box, Group, ScrollArea } from "@mantine/core";
-import { useTranslation } from "react-i18next";
-import { useAuth, useAdminToolsAccess } from "@/features/auth/context";
-import { notify } from "@/shared/lib/notify";
-import { useState } from "react";
+import { useAuth } from "@/features/auth/context";
 import { useThemeMode } from "./useThemeMode";
 import { ThemeToggleButton } from "./ThemeSwitch";
 import classes from "./Rail.module.css";
@@ -10,12 +7,11 @@ import { RailBrand } from "./RailBrand";
 import { SearchButton } from "./SearchButton";
 import { NavGroups } from "./NavGroups";
 import { RailWorkspaceHeader } from "./RailWorkspaceHeader";
-import { AccountMenu } from "./AccountMenu";
+import { AccountButton } from "./AccountButton";
 import { DemoCard } from "./RailCards";
 import { OrbitButton } from "./OrbitButton";
 import { AiToolsCard } from "./AiToolsCard";
 import { useNavGroups } from "./useNavGroups";
-import { LogoutDialog } from "./LogoutDialog";
 import { MobileMoreSheet } from "./mobile/MobileMoreSheet";
 
  
@@ -36,43 +32,10 @@ export function Rail({
   onToggleAdmin: () => void;
   onCloseNav: () => void;
 }) {
-  const { t } = useTranslation();
-  const { user, logout, isDemo } = useAuth();
-  const { mode, setMode } = useThemeMode();
+  const { logout, isDemo } = useAuth();
+  const { setMode } = useThemeMode();
 
-  const [logoutOpen, setLogoutOpen] = useState(false);
-
-  const isAdmin = useAdminToolsAccess() !== null;
-
-  const initials = (user?.firstName || user?.name || "?").slice(0, 2).toUpperCase();
   const groups = useNavGroups();
-
-  const accountMenu = (
-    <AccountMenu
-      collapsed={false}
-      mobile={mobile}
-      name={user?.name ?? ""}
-      email={user?.email ?? ""}
-      avatarUrl={user?.avatarUrl}
-      initials={initials}
-      isAdmin={isAdmin}
-      mode={mode}
-      onMode={setMode}
-      onLogout={() => setLogoutOpen(true)}
-    />
-  );
-
-  const logoutDialog = (
-    <LogoutDialog
-      opened={logoutOpen}
-      onStay={() => setLogoutOpen(false)}
-      onLogout={() => {
-        setLogoutOpen(false);
-        logout();
-        notify.info(t("nav.loggedOut"));
-      }}
-    />
-  );
 
   if (mobile) {
     const cards = isDemo ? <DemoCard collapsed={false} onExit={logout} /> : <AiToolsCard collapsed={false} />;
@@ -85,12 +48,11 @@ export function Rail({
           cards={cards}
           account={
             <>
-              {accountMenu}
+              <AccountButton />
               <ThemeToggleButton onChange={setMode} />
             </>
           }
         />
-        {logoutDialog}
       </MantineShell.Navbar>
     );
   }
@@ -133,24 +95,11 @@ export function Rail({
         <div className={classes.foot} data-collapsed={collapsed || undefined}>
           {!isDemo && <AiToolsCard collapsed={collapsed} />}
           <div className={classes.accountRow}>
-            <AccountMenu
-              collapsed={collapsed}
-              mobile={mobile}
-              name={user?.name ?? ""}
-              email={user?.email ?? ""}
-              avatarUrl={user?.avatarUrl}
-              initials={initials}
-              isAdmin={isAdmin}
-              mode={mode}
-              onMode={setMode}
-              onLogout={() => setLogoutOpen(true)}
-            />
+            <AccountButton collapsed={collapsed} />
             {!collapsed && <ThemeToggleButton onChange={setMode} />}
           </div>
         </div>
       </MantineShell.Section>
-
-      {logoutDialog}
     </MantineShell.Navbar>
   );
 }

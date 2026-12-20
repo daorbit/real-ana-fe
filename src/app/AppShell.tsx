@@ -32,6 +32,7 @@ import { useMobileGestures } from "./shell/mobile/useMobileGestures";
 import { useStuck } from "@/shared/lib/useStuck";
 import { RailAutoCollapseContext, ShellMountedContext } from "./shell/ShellContext";
 import { routeKey } from "./routeKey";
+import { subscribeSettings } from "./settingsDialog";
 
 function useStarfieldPreset(): boolean {
   const [on, setOn] = useState(
@@ -99,6 +100,7 @@ export function ShellFrame({ children }: { children: ReactNode }) {
   useEffect(() => {
     closeNav();
   }, [loc.pathname, closeNav]);
+  useEffect(() => subscribeSettings(closeNav), [closeNav]);
   useEffect(() => {
     scroller.current?.scrollTo({ top: 0 });
   }, [pageKey]);

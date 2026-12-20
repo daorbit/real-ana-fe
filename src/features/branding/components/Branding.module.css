@@ -1,124 +1,25 @@
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
-  align-items: start;
-}
-
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-}
-
-.aside {
-  min-width: 0;
-}
-
-.saveSpacer {
-  grid-column: 1 / -1;
-  height: 64px;
-}
-
-@media (min-width: 62em) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
-  }
-
-  .aside {
-    position: sticky;
-    top: var(--mantine-spacing-xl);
-  }
-}
-
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
-.groupHead {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.groupTitle {
+.note {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--text);
-}
-
-.groupText {
-  margin: 2px 0 0;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-2);
 }
 
-.groupCard {
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.groupCard > * + * {
-  border-top: 1px solid var(--border);
-}
-
-.row {
+.logo {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 24px;
-  padding: 20px 28px;
-}
-
-.rowText {
-  flex: 1 1 260px;
-  min-width: 0;
-}
-
-.rowControl {
-  flex: 1 1 280px;
-  min-width: 0;
-}
-
-.rowLabel {
-  display: block;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  color: var(--text);
-}
-
-.rowHint {
-  margin-top: 2px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--text-2);
-}
-
-.logoRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 20px;
-  padding: 24px 28px;
+  gap: 8px;
 }
 
 .logoThumb {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 80px;
-  height: 80px;
+  width: 44px;
+  height: 44px;
+  margin-left: 4px;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: #fff;
   color: var(--muted);
@@ -126,27 +27,16 @@
 
 .logoImg {
   display: block;
-  width: 56px;
-  height: 56px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
-}
-
-.logoText {
-  flex: 1 1 220px;
-  min-width: 0;
-}
-
-.logoActions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 .accent {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
 }
 
 .swatches {
@@ -158,8 +48,8 @@
 .swatch {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: var(--swatch);
   color: #fff;
@@ -180,34 +70,18 @@
   opacity: 0.45;
 }
 
+.accentField {
+  width: 124px;
+}
+
 .accentInput {
   font-family: var(--font-mono);
   font-size: 13px;
 }
 
 .accentDot {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--swatch);
-}
-
-.creditRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 20px 28px;
-}
-
-.creditText {
-  min-width: 0;
-}
-
-@media (max-width: 48em) {
-  .row,
-  .logoRow,
-  .creditRow {
-    padding: 18px 16px;
-  }
 }

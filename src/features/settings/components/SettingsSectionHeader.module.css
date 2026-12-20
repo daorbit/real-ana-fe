@@ -1,0 +1,36 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  min-height: 80px;
+  margin: 0 -32px;
+  padding: 28px 64px 16px 32px;
+  background: var(--surface);
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 48em) {
+  .header {
+    min-height: 56px;
+    margin: 0 -16px;
+    padding: 10px 16px;
+  }
+}

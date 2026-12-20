@@ -21,9 +21,7 @@ export function NotificationMatrix({ group, items, pushOn, onChange }: Props) {
 
   return (
     <SettingsCard
-      icon={group.icon}
       title={t(group.titleKey, group.title)}
-      description={t(group.descriptionKey, group.description)}
       flush
     >
       <Box className={classes.matrix} role="table">

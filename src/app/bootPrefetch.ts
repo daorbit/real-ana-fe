@@ -3,6 +3,7 @@ import type { AppDispatch } from "@/app/store";
 import { hasSession, isDemoSession } from "@/shared/lib/sessionHint";
 import { ACTIVE_WORKSPACE_KEY } from "@/features/workspace/context";
 import { ALL_SITES } from "@/features/analytics/lib/siteScope";
+import { isSettingsPath } from "@/features/auth/components/settings/settingsSections";
 
 const HOME_PATHS = new Set(["/", "/app", "/app/"]);
 
@@ -30,7 +31,7 @@ export function prefetchBootData({ dispatch }: { dispatch: AppDispatch }): void 
 
 export function prefetchWorkspaceData(dispatch: AppDispatch, workspaceId: string, pathname: string): void {
   dispatch(api.util.prefetch("getWorkspaceTheme", workspaceId, {}));
-  if (!HOME_PATHS.has(pathname)) return;
+  if (!HOME_PATHS.has(pathname) && !isSettingsPath(pathname)) return;
 
   const sites = ALL_SITES;
   dispatch(api.util.prefetch("getStats", { workspaceId, range: "24h", sites }, {}));

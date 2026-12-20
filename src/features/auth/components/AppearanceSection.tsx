@@ -10,15 +10,16 @@ import {
   applyTheme, readThemePrefs, saveThemePrefs, sharedThemePrefs, withThemeTransition, buildBgValue,
 } from "@/shared/lib/theme";
 import type { ThemePrefs } from "@/shared/lib/theme";
+import { LanguageSelect } from "@/lib/i18n/LanguagePicker";
 import { ModePicker } from "./appearance/ModePicker";
+import { SettingsRow, SettingsRows } from "./settings/SettingsRow";
 import classes from "./AppearanceSection.module.css";
 
-function Group({ title, description, children }: { title: ReactNode; description?: ReactNode; children: ReactNode }) {
+function Group({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
     <section className={classes.group}>
-      <header className={classes.head}>
+      <header>
         <h3 className={classes.title}>{title}</h3>
-        {description && <p className={classes.description}>{description}</p>}
       </header>
       {children}
     </section>
@@ -73,19 +74,13 @@ export function AppearanceSection({
   const body = (
     <Box className={`${classes.body} ${split ? "appearance-split" : ""}`} data-bare={bare || undefined}>
       <div>
-        <Group
-          title={t("settings.interfaceTheme", "Interface theme")}
-          description={t("settings.interfaceThemeDesc", "Select or customize your UI theme")}
-        >
+        <Group title={t("settings.interfaceTheme", "Interface theme")}>
           <ModePicker value={prefs.mode} onChange={(mode) => update({ mode })} />
         </Group>
       </div>
 
       <div>
-        <Group
-          title={t("settings.background", "Background")}
-          description={t("settings.backgroundDesc", "The surface behind every page. Changes apply right away.")}
-        >
+        <Group title={t("settings.background", "Background")}>
           <Box className={classes.bgGrid}>
             {BG_STYLES.map((bg) => {
               const on = prefs.bg === bg.id;
@@ -114,6 +109,12 @@ export function AppearanceSection({
           </Box>
         </Group>
       </div>
+
+      <SettingsRows>
+        <SettingsRow label={t("nav.language", "Language")} htmlFor="settings-language">
+          <LanguageSelect id="settings-language" />
+        </SettingsRow>
+      </SettingsRows>
     </Box>
   );
 

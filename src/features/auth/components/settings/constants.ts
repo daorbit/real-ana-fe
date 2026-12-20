@@ -23,18 +23,3 @@ export const TIMEZONES = [
   { value: "Australia/Sydney", label: "Australia/Sydney" },
 ];
 
-export const BROWSER_LOCALE = (() => {
-  try {
-    return new Intl.DateTimeFormat().resolvedOptions().locale || null;
-  } catch {
-    return null;
-  }
-})();
-
-export const BROWSER_TZ = (() => {
-  try {
-    return new Intl.DateTimeFormat().resolvedOptions().timeZone || null;
-  } catch {
-    return null;
-  }
-})();

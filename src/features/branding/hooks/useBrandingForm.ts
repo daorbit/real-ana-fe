@@ -4,7 +4,7 @@ import { useGetBrandingQuery, useUpdateBrandingMutation } from "@/app/store";
 import { usePermissions } from "@/features/workspace/context";
 import { useDemo } from "@/features/demo/context";
 import { demoBranding } from "@/features/demo/demoBranding";
-import { useUnsavedGuard, useEscapeDiscard } from "@/shared/hooks";
+import { useUnsavedGuard } from "@/shared/hooks";
 import { notify, errMessage } from "@/shared/lib/notify";
 import { FALLBACK_BRAND_NAME, FALLBACK_POWERED_BY } from "../constants";
 
@@ -58,7 +58,6 @@ export function useBrandingForm(workspaceId: string) {
       watermarkAiImages !== data.stored.watermarkAiImages);
 
   useUnsavedGuard(dirty, "Your branding changes haven't been saved.");
-  useEscapeDiscard(dirty && !saving, reset);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -106,7 +105,6 @@ export function useBrandingForm(workspaceId: string) {
     setWatermarkAiImages,
     poweredByLabel: data?.poweredByLabel ?? FALLBACK_POWERED_BY,
     defaultName: data?.defaults.name ?? FALLBACK_BRAND_NAME,
-    defaultLogo: data?.defaults.logoUrl,
   };
 }
 

@@ -3423,19 +3423,6 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 }
 
 
-.account-menu .mantine-Menu-item {
-  min-height: 32px;
-  padding-top: 6px;
-  padding-bottom: 6px;
-  gap: 10px;
-}
-.account-menu .mantine-Menu-itemLabel {
-  font-size: var(--mantine-font-size-sm);
-}
-.account-menu .mantine-Menu-divider {
-  margin: 4px 0;
-}
-
 
 .page-header--sticky {
   position: sticky;

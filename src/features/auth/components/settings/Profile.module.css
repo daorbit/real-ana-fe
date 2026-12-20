@@ -1,16 +1,8 @@
 .identity {
-  overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.identityBody {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 16px 18px;
-  padding: 20px;
+  align-items: center;
+  gap: 14px 18px;
 }
 
 .avatar {
@@ -18,85 +10,66 @@
   border: 1px solid var(--border);
   background: var(--segment-track);
   color: var(--text);
-  font-weight: 650;
+  font-weight: 600;
 }
 
-.who {
-  flex: 1 1 220px;
+.identityText {
+  flex: 1 1 200px;
   min-width: 0;
 }
 
 .name {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 600;
   letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
   color: var(--text);
 }
 
-.role {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: capitalize;
+.email {
+  margin-top: 2px;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
   color: var(--text-2);
-  background: var(--segment-track);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.grid {
+.fields {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--mantine-spacing-md) var(--mantine-spacing-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px 20px;
 }
 
-@media (min-width: 48em) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.preview {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 20px -20px -20px;
-  padding: 14px 20px;
+.dates {
+  padding-top: 24px;
   border-top: 1px solid var(--border);
-  background: color-mix(in srgb, var(--text) 2%, transparent);
 }
 
-.previewLabel {
-  font-size: 13px;
-  color: var(--text-2);
+.datesHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 14px;
 }
 
-.previewValue {
-  font-family: var(--mantine-font-family-monospace);
-  font-size: 12.5px;
+.datesTitle {
+  margin: 0;
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
-@media (max-width: 48em) {
-  .identityBody {
-    padding: 16px;
-  }
+.example {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
 
-  .preview {
-    margin: 16px -16px -16px;
-    padding: 12px 16px;
+@container settings (max-width: 34em) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

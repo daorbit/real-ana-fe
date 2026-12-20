@@ -1,4 +1,4 @@
-import { Box, Text } from "@mantine/core";
+import { Box } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import {
   useGetNotificationPreferencesQuery,
@@ -31,19 +31,8 @@ export function NotificationsPanel() {
     }
   };
 
-  const note = (
-    <Text className={classes.note} mb="md">
-      {t("activity.pref.description", "Turning something off here stops it appearing in your activity panel.")}
-    </Text>
-  );
-
   if (isLoading) {
-    return (
-      <Box>
-        {note}
-        <NotificationsSkeleton />
-      </Box>
-    );
+    return <NotificationsSkeleton />;
   }
 
   if (isError || !data) {
@@ -85,24 +74,17 @@ export function NotificationsPanel() {
   };
 
   return (
-    <Box>
-      {note}
-      <Box className={classes.layout}>
-        <Box className={classes.column}>
-          {renderGroup("account")}
-          {renderGroup("billing")}
-        </Box>
-        <Box className={classes.column}>
-          <PushCard
-            state={pushState}
-            onEnable={() => void enable()}
-            onDisable={() => void disable()}
-            onTest={() => void test()}
-            testing={testing}
-          />
-          {renderGroup("activity")}
-        </Box>
-      </Box>
+    <Box className={classes.layout}>
+      <PushCard
+        state={pushState}
+        onEnable={() => void enable()}
+        onDisable={() => void disable()}
+        onTest={() => void test()}
+        testing={testing}
+      />
+      {renderGroup("activity")}
+      {renderGroup("account")}
+      {renderGroup("billing")}
     </Box>
   );
 }

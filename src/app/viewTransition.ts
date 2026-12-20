@@ -1,5 +1,6 @@
 import { flushSync } from "react-dom";
 import { prefetchRoute } from "@/app/routePrefetch";
+import { openSettingsPath } from "@/app/settingsDialog";
 
 export type TransitionKind = "page" | "orbit";
 
@@ -26,6 +27,7 @@ let inFlight = false;
 let active: ActiveTransition | null = null;
 
 export function transitionTo(navigate: (to: string) => void, to: string, kind: TransitionKind = "page") {
+  if (openSettingsPath(to)) return;
   const doc = document as ViewTransitionDocument;
   const samePage = window.location.pathname === to.split(/[?#]/)[0];
 

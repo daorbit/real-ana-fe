@@ -12,12 +12,6 @@
   gap: 20px;
 }
 
-@media (min-width: 75em) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
-  }
-}
-
 .aside {
   display: flex;
   flex-direction: column;
@@ -30,26 +24,26 @@
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--surface-2);
   color: var(--text-2);
 }
 
 .panel {
   min-width: 0;
-  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 8px;
   background: var(--surface);
 }
 
 .panelHead {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 16px;
-  padding: 18px 20px 16px;
+  gap: 10px 16px;
+  min-height: 52px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -60,29 +54,26 @@
 
 .panelTitle {
   margin: 0;
-  font-size: 15px;
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text);
-}
-
-.panelDesc {
-  margin: 3px 0 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-2);
 }
 
 .panelBody > * {
   position: relative;
 }
 
+.panelBody > :last-child {
+  border-radius: 0 0 7px 7px;
+}
+
 .panelBody > * + *::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 20px;
-  right: 20px;
+  left: 0;
+  right: 0;
   height: 1px;
   background: var(--border);
   pointer-events: none;
@@ -91,9 +82,10 @@
 .panelFoot {
   display: flex;
   justify-content: flex-end;
-  padding: 12px 20px;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  color: var(--text-2);
   border-top: 1px solid var(--border);
-  background: color-mix(in srgb, var(--text) 2%, transparent);
 }
 
 .search {
@@ -106,7 +98,7 @@
   grid-template-columns: minmax(0, 1fr) 160px 56px 64px;
   align-items: center;
   gap: 12px;
-  padding: 0 20px;
+  padding: 0 16px;
 }
 
 .tableHead {
@@ -114,17 +106,11 @@
   font-size: 11.5px;
   font-weight: 600;
   color: var(--text-2);
-  background: color-mix(in srgb, var(--text) 2%, transparent);
   border-bottom: 1px solid var(--border);
 }
 
 .pageRow {
   min-height: 52px;
-  transition: background-color 140ms ease;
-}
-
-.pageRow:hover {
-  background: color-mix(in srgb, var(--text) 2.5%, transparent);
 }
 
 .pageName {
@@ -186,7 +172,7 @@
   align-items: center;
   gap: 12px;
   min-height: 52px;
-  padding: 0 12px 0 20px;
+  padding: 0 16px;
 }
 
 .tile,
@@ -269,7 +255,6 @@
   width: 18px;
   height: 30px;
   flex-shrink: 0;
-  margin-left: -10px;
   margin-right: -4px;
   border-radius: 6px;
   color: var(--muted);
@@ -293,7 +278,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
+  padding: 16px;
   font-size: 13px;
   line-height: 1.45;
   color: var(--muted);
@@ -428,7 +413,6 @@
   .tableHead,
   .pageRow {
     grid-template-columns: minmax(0, 1fr) 44px 52px;
-    padding: 0 14px;
   }
 
   .pageSection {

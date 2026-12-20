@@ -12,7 +12,7 @@ const PLANS_GRID: BrickRow[] = [{ height: 48 }, { height: 560, cols: 3 }];
 
 const BILLING: BrickRow[] = [{ height: 120 }, { height: 44 }, ...PLANS_GRID];
 
-const BRANDING: BrickRow[] = [{ height: 72 }, { height: 320, split: "lead" }, { height: 220, split: "lead" }];
+const BRANDING: BrickRow[] = [{ height: 210 }, { height: 130 }];
 
 const FLOW_GRAPH: BrickRow[] = [
   { height: 92, cols: 3 },

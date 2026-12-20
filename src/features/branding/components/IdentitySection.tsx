@@ -1,41 +1,37 @@
-import { Badge, TextInput } from "@mantine/core";
+import { TextInput } from "@mantine/core";
 import type { BrandingForm } from "../hooks/useBrandingForm";
 import { AccentField } from "./AccentField";
-import { BrandingGroup, BrandingRow } from "./BrandingGroup";
+import { SettingsRow, SettingsRows } from "@/features/auth/components/settings/SettingsRow";
 import { LogoField } from "./LogoField";
 
 export function IdentitySection({ form }: { form: BrandingForm }) {
-  const { name, setName, locked, editable, defaultName } = form;
+  const { name, setName, locked, defaultName } = form;
 
   return (
-    <BrandingGroup
-      title="Your brand"
-      actions={!editable && <Badge variant="light" color="violet" size="sm">Pro</Badge>}
-    >
+    <SettingsRows>
       <LogoField form={form} />
-      <BrandingRow
+      <SettingsRow
         label="Business name"
         htmlFor="brand-name"
-        hint="Shown at the top of your forms and on the payment window."
+        hint="Shown on your forms and payment window."
       >
         <TextInput
           id="brand-name"
-          size="md"
-          radius={12}
           placeholder={defaultName}
           value={name}
           onChange={(e) => setName(e.currentTarget.value)}
           disabled={locked}
           maxLength={60}
         />
-      </BrandingRow>
-      <BrandingRow
+      </SettingsRow>
+      <SettingsRow
         label="Brand colour"
         htmlFor="brand-colour"
-        hint="Colours the payment window. Each form keeps its own theme colours."
+        hint="Used on the payment window."
+        compact
       >
         <AccentField form={form} id="brand-colour" />
-      </BrandingRow>
-    </BrandingGroup>
+      </SettingsRow>
+    </SettingsRows>
   );
 }

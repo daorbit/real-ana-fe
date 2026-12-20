@@ -3,8 +3,8 @@ import type { WorkspaceAppId } from "@/shared/types";
 import { ADMIN_SECTIONS, adminSectionPath, type AdminSectionId } from "@/features/admin/lib/adminSections";
 import { AllAppsColorIcon } from "./colorIcons";
 import {
-  AnalyticsNavIcon, AuditLogNavIcon, BillingNavIcon, BrandingNavIcon, DashboardsNavIcon,
-  BookingsNavIcon, DevelopersNavIcon, FormAnalyticsNavIcon, LeadSourcesNavIcon, HomeNavIcon, LeadCaptureNavIcon, MembersNavIcon, RankLabNavIcon, ReportsNavIcon,
+  AnalyticsNavIcon, AuditLogNavIcon, BillingNavIcon, DashboardsNavIcon,
+  BookingsNavIcon, DevelopersNavIcon, FormAnalyticsNavIcon, LeadSourcesNavIcon, HomeNavIcon, LeadCaptureNavIcon, RankLabNavIcon, ReportsNavIcon,
   GoogleAnalyticsNavIcon, ScheduledPostsNavIcon, SearchVisibilityNavIcon, SettingsNavIcon, WorkspacesNavIcon,
 } from "./navIcons";
 
@@ -111,13 +111,11 @@ export const NAV_GROUPS: NavGroup[] = [
     heading: "Workspace",
     startClosed: true,
     items: [
-      { to: "/app/members", labelKey: "nav.members", label: "Members", icon: MembersNavIcon, tone: "cyan" },
-      { to: "/app/branding", labelKey: "nav.branding", label: "Branding", icon: BrandingNavIcon, tone: "violet" },
       { to: "/app/billing", labelKey: "nav.billing", label: "Billing", icon: BillingNavIcon, tone: "mint" },
       { to: "/app/developers", labelKey: "nav.developers", label: "Developers", icon: DevelopersNavIcon, tone: "red" },
       { to: "/app/audit-log", labelKey: "nav.auditLog", label: "Audit log", icon: AuditLogNavIcon, tone: "brown" },
       { to: "/app/workspaces", labelKey: "nav.workspaces", label: "Workspaces", icon: WorkspacesNavIcon, tone: "amber" },
-      { to: "/app/settings", labelKey: "nav.settings", label: "Settings", icon: SettingsNavIcon, tone: "slate" },
+      { to: "/app/settings", labelKey: "nav.settings", label: "Settings", keywords: "members team invite branding logo profile security language help support log out", icon: SettingsNavIcon, tone: "slate" },
     ],
   },
 ];

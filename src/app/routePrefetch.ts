@@ -1,5 +1,8 @@
 import { isConstrainedNetwork, onIdle } from "@/shared/lib/idle";
 
+const importSettings = () => import("@/features/settings/SettingsDialog");
+const withSettings = (load: () => Promise<unknown>) => () => Promise.all([importSettings(), load()]);
+
 /**
  * Warms a route's lazy chunk before the user clicks it.
  *
@@ -48,9 +51,9 @@ const importers: Record<string, () => Promise<unknown>> = {
   // "/app/experiments/view": () => import("@/features/experiments/pages/ExperimentDetail"),
   "/app/workspaces": () => import("@/features/workspace/pages/Workspaces"),
   "/app/install": () => import("@/features/workspace/pages/InstallSite"),
-  "/app/members": () => import("@/features/workspace/pages/Members"),
+  "/app/members": withSettings(() => import("@/features/workspace/components/members/MembersSection")),
   "/app/audit-log": () => import("@/features/audit/pages/AuditLog"),
-  "/app/branding": () => import("@/features/branding/pages/Branding"),
+  "/app/branding": withSettings(() => import("@/features/branding/components/BrandingSection")),
   "/app/media": () => import("@/features/media/pages/MediaLibrary"),
   "/connect/authorize": () => import("@/features/connectors/pages/ConnectAuthorize"),
   "/app/reports": () => import("@/features/reports/pages"),
@@ -64,12 +67,8 @@ const importers: Record<string, () => Promise<unknown>> = {
   "/app/link": () => import("@/features/customLinks/pages/LinkFrame"),
   "/app/why-quantalog": () => import("@/features/about/pages/WhyQuantalog"),
   "/app/developers": () => import("@/features/support/pages/Developers"),
-  "/app/settings": () => import("@/features/auth/pages/Settings"),
-  "/app/settings/profile": () => import("@/features/auth/pages/Settings"),
-  "/app/settings/appearance": () => import("@/features/auth/pages/Settings"),
+  "/app/settings": importSettings,
   "/app/apps": () => import("@/features/integrations/pages/Apps"),
-  "/app/settings/notifications": () => import("@/features/auth/pages/Settings"),
-  "/app/settings/security": () => import("@/features/auth/pages/Settings"),
   "/app/billing": () => import("@/features/billing/pages/Billing"),
   "/app/billing/plans": () => import("@/features/billing/pages/ComparePlans"),
   "/app/admin-tools": () => import("@/features/admin/pages/AdminTools"),
@@ -84,6 +83,10 @@ export function prefetchRoute(to: string): Promise<void> {
     ? "/app/link"
     : /^\/app\/seo\/[a-z]+$/.test(exact)
       ? "/app/seo"
+    : exact === "/app/settings/members" || exact === "/app/settings/branding"
+      ? exact.replace("/settings", "")
+    : exact.startsWith("/app/settings/")
+      ? "/app/settings"
     : exact.startsWith("/app/popups/")
       ? "/app/popups/new"
     : exact.startsWith("/app/bio/") && exact.endsWith("/stats")

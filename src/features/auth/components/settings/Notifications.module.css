@@ -1,27 +1,8 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--mantine-spacing-xl);
+  gap: 28px;
   align-items: start;
-}
-
-@media (min-width: 75em) {
-  .layout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mantine-spacing-xl);
-  min-width: 0;
-}
-
-.note {
-  max-width: 72ch;
-  color: var(--text-2);
-  font-size: 12.5px;
 }
 
 .matrix {
@@ -34,24 +15,18 @@
   grid-template-columns: minmax(0, 1fr) 72px 72px;
   align-items: center;
   gap: var(--mantine-spacing-md);
-  padding: 12px var(--mantine-spacing-lg);
+  padding: 12px 16px;
   border-top: 1px solid var(--border);
-  transition: background-color 120ms ease;
 }
 
 .row:first-child {
   border-top: 0;
 }
 
-.row:not(.headRow):hover {
-  background: color-mix(in srgb, var(--text) 2.5%, transparent);
-}
-
 .headRow {
   min-height: 38px;
   padding-top: 8px;
   padding-bottom: 8px;
-  background: color-mix(in srgb, var(--text) 2%, transparent);
 }
 
 .colHead {
@@ -96,32 +71,6 @@
   object-fit: cover;
 }
 
-.testRow {
-  padding-top: var(--mantine-spacing-md);
-  border-top: 1px solid var(--border);
-}
-
-.help {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: var(--mantine-spacing-md);
-  padding-top: var(--mantine-spacing-md);
-  border-top: 1px solid var(--border);
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-2);
-}
-
-.help > svg {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.help[data-tone="warn"] > svg {
-  color: var(--amber);
-}
-
 .status {
   display: inline-flex;
   align-items: center;
@@ -156,27 +105,12 @@
   background: var(--amber);
 }
 
-.testHint {
-  flex: 1 1 240px;
+.help {
+  display: block;
+  margin-top: 4px;
 }
 
 .dash {
   color: var(--text-2);
 }
 
-.device {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.deviceIcon {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--segment-track);
-  color: var(--text-2);
-}

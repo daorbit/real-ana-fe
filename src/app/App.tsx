@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from
 import { useEffect, useRef, useState, lazy, Suspense, type ReactNode } from "react";
 import { setNavigate } from "@/app/navigation";
 import { routeKey } from "@/app/routeKey";
+import { useSettingsLocation } from "@/app/useSettingsLocation";
 import { AuthProvider, useAuth } from "@/features/auth/context";
 import { useIdleLock } from "@/features/auth/useIdleLock";
 import { LockScreen } from "@/features/auth/components/LockScreen";
@@ -61,9 +62,7 @@ const SeoReportPrint = lazy(() => import("@/features/seo/pages/SeoReportPrint"))
 const Workspaces = lazy(() => import("@/features/workspace/pages/Workspaces"));
 const InstallSite = lazy(() => import("@/features/workspace/pages/InstallSite"));
 const Developers = lazy(() => import("@/features/support/pages/Developers"));
-const Members = lazy(() => import("@/features/workspace/pages/Members"));
 const AuditLog = lazy(() => import("@/features/audit/pages/AuditLog"));
-const Branding = lazy(() => import("@/features/branding/pages/Branding"));
 const MediaLibrary = lazy(() => import("@/features/media/pages/MediaLibrary"));
 const AcceptInvite = lazy(() => import("@/features/workspace/pages/AcceptInvite"));
 const ConnectAuthorize = lazy(() => import("@/features/connectors/pages/ConnectAuthorize"));
@@ -76,7 +75,6 @@ const Revenue = lazy(() => import("@/features/revenue/pages/Revenue"));
 const Bookings = lazy(() => import("@/features/leadCapture/pages/Bookings"));
 const Invoices = lazy(() => import("@/features/invoices/pages/Invoices"));
 const LinkFrame = lazy(() => import("@/features/customLinks/pages/LinkFrame"));
-const Settings = lazy(() => import("@/features/auth/pages/Settings"));
 const Apps = lazy(() => import("@/features/integrations/pages/Apps"));
 const DataDeletion = lazy(() => import("@/features/auth/pages/DataDeletion"));
 const WhyQuantalog = lazy(() => import("@/features/about/pages/WhyQuantalog"));
@@ -192,8 +190,8 @@ function NavigationCapture() {
 }
 
  
-function FocusOnRouteChange() {
-  const pathname = routeKey(useLocation().pathname);
+function FocusOnRouteChange({ path }: { path: string }) {
+  const pathname = routeKey(path);
   const first = useRef(true);
 
   useEffect(() => {
@@ -250,107 +248,111 @@ function Root() {
   return <Navigate to={user ? "/app" : "/login"} replace />;
 }
 
+function AppRoutes() {
+  const { page, settings } = useSettingsLocation();
+  return (
+    <DemoProvider pathname={page.pathname}>
+      <SelfTracking />
+      <NavigationCapture />
+      <FocusOnRouteChange path={page.pathname} />
+      <Routes location={page}>
+        <Route path="/" element={<Root />} />
+        <Route path="/login" element={<PublicOnly><Login /></PublicOnly>} />
+        <Route path="/signup" element={<PublicOnly><Signup /></PublicOnly>} />
+        <Route path="/forgot-password" element={<PublicOnly><ForgotPassword /></PublicOnly>} />
+        <Route path="/share/:token" element={<RouteFrame><PublicDashboard /></RouteFrame>} />
+        <Route path="/embed/:token" element={<RouteFrame><EmbedWidget /></RouteFrame>} />
+        <Route path="/l/:slug" element={<RouteFrame fallback={<BioPageLoader />}><PublicBio /></RouteFrame>} />
+        <Route path="/bio/:slug" element={<RouteFrame><LegacyBioRedirect /></RouteFrame>} />
+        <Route path="/invite/:token" element={<RouteFrame><AcceptInvite /></RouteFrame>} />
+        <Route path="/connect/authorize" element={<RouteFrame><ConnectAuthorize /></RouteFrame>} />
+        <Route path="/seo-report/:token" element={<RouteFrame><PublicSeoReport /></RouteFrame>} />
+        <Route path="/data-deletion" element={<RouteFrame><DataDeletion /></RouteFrame>} />
+        <Route path="/app/onboarding" element={<ProtectedRaw><RouteFrame><Onboarding /></RouteFrame></ProtectedRaw>} />
+        <Route
+          path="/app/seo/:siteId/report/:reportId/print"
+          element={<ProtectedRaw><RouteFrame><SeoReportPrint /></RouteFrame></ProtectedRaw>}
+        />
+        <Route element={<Protected><ShellLayout settings={settings} /></Protected>}>
+          <Route path="/app" element={<Home />} />
+          <Route path="/app/analytics" element={<Analytics />} />
+          <Route path="/app/dashboards" element={<Dashboards />} />
+          <Route path="/app/dashboards/new" element={<DashboardTemplates />} />
+          <Route path="/app/dashboards/studio" element={<DashboardStudio />} />
+          <Route path="/app/dashboards/:id" element={<DashboardView />} />
+          <Route path="/app/dashboards/:id/studio" element={<DashboardStudio />} />
+          <Route path="/app/goals" element={<Goals />} />
+          <Route path="/app/funnels" element={<Funnels />} />
+          <Route path="/app/funnels/new" element={<FunnelEdit />} />
+          <Route path="/app/funnels/:funnelId" element={<FunnelView />} />
+          <Route path="/app/funnels/:funnelId/edit" element={<FunnelEdit />} />
+          <Route path="/app/alerts" element={<Navigate to="/app/growth-radar?tab=alerts" replace />} />
+          {/* <Route path="/app/popups" element={<Popups />} /> */}
+          {/* <Route path="/app/popups/new" element={<PopupStudio />} /> */}
+          {/* <Route path="/app/popups/:popupId" element={<PopupStudio />} /> */}
+          <Route path="/app/bio" element={<BioPages />} />
+          <Route path="/app/bio/new" element={<BioStudio />} />
+          <Route path="/app/bio/:pageId" element={<BioStudio />} />
+          <Route path="/app/bio/:pageId/stats" element={<BioStats />} />
+          <Route path="/app/seo/:tab?" element={<Seo />} />
+          <Route path="/app/search-visibility" element={<SearchConsole />} />
+          <Route path="/app/search-visibility/page/:pageKey" element={<SearchConsolePageDetail />} />
+          <Route path="/app/search-console" element={<SearchConsole />} />
+          <Route path="/app/search-console/page/:pageKey" element={<SearchConsolePageDetail />} />
+          <Route path="/app/google-analytics" element={<GoogleAnalytics />} />
+          <Route path="/app/compare" element={<Compare />} />
+          <Route path="/app/tasks" element={<Tasks />} />
+          <Route path="/app/campaigns" element={<Campaigns />} />
+          <Route path="/app/campaigns/templates" element={<CampaignTemplates />} />
+          <Route path="/app/campaigns/:campaignId" element={<CampaignDetail />} />
+          <Route path="/app/campaigns/:campaignId/edit" element={<CampaignEditor />} />
+          <Route path="/app/growth-radar" element={<GrowthRadar />} />
+          <Route path="/app/growth-radar/:opportunityId" element={<RadarOpportunity />} />
+          {/* <Route path="/app/insights" element={<Insights />} /> */}
+          {/* <Route path="/app/experiments" element={<Experiments />} /> */}
+          {/* <Route path="/app/experiments/new" element={<ExperimentEditor />} /> */}
+          {/* <Route path="/app/experiments/:experimentId" element={<ExperimentDetail />} /> */}
+          {/* <Route path="/app/experiments/:experimentId/edit" element={<ExperimentEditor />} /> */}
+          <Route path="/app/workspaces" element={<Workspaces />} />
+        <Route path="/app/install" element={<InstallSite />} />
+        <Route path="/app/install/:siteId" element={<InstallSite />} />
+          <Route path="/app/audit-log" element={<AuditLog />} />
+          <Route path="/app/orbit" element={<Orbit />} />
+          <Route path="/app/media" element={<MediaLibrary />} />
+          <Route path="/app/share" element={<Navigate to="/app/apps?app=quantalog-public-dashboard" replace />} />
+          <Route path="/app/reports" element={<Reports />} />
+          <Route path="/app/social" element={<SocialPosts />} />
+          <Route path="/app/lead-capture" element={<LeadCapture />} />
+          <Route path="/app/lead-insights" element={<FormAnalytics />} />
+          <Route path="/app/lead-sources" element={<LeadSources />} />
+          <Route path="/app/revenue" element={<Revenue />} />
+          <Route path="/app/bookings" element={<Bookings />} />
+          <Route path="/app/invoices" element={<Invoices />} />
+          <Route path="/app/link/:slug" element={<LinkFrame />} />
+          <Route path="/app/why-quantalog" element={<WhyQuantalog />} />
+          <Route path="/app/developers" element={<Developers />} />
+          <Route path="/app/apps" element={<Apps />} />
+          <Route path="/app/billing" element={<Billing />} />
+          <Route path="/app/billing/plans" element={<ComparePlans />} />
+          {/* Admin-only, enforced by the page and by every /api/admin route. */}
+          <Route path="/app/admin-tools/users/:userId" element={<AdminUserDetail />} />
+          <Route path="/app/admin-tools/:section?" element={<AdminTools />} />
+          {LEGACY_ADMIN_PATHS.map((legacy) => (
+            <Route key={legacy.path} path={legacy.path} element={<LegacyAdminRedirect section={legacy.section} />} />
+          ))}
+        </Route>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </DemoProvider>
+  );
+}
+
 export default function App() {
   return (
     <ErrorBoundary variant="app">
       <AuthProvider>
         <BrowserRouter>
-          <DemoProvider>
-            <SelfTracking />
-            <NavigationCapture />
-            <FocusOnRouteChange />
-            <Routes>
-              <Route path="/" element={<Root />} />
-              <Route path="/login" element={<PublicOnly><Login /></PublicOnly>} />
-              <Route path="/signup" element={<PublicOnly><Signup /></PublicOnly>} />
-              <Route path="/forgot-password" element={<PublicOnly><ForgotPassword /></PublicOnly>} />
-              <Route path="/share/:token" element={<RouteFrame><PublicDashboard /></RouteFrame>} />
-              <Route path="/embed/:token" element={<RouteFrame><EmbedWidget /></RouteFrame>} />
-              <Route path="/l/:slug" element={<RouteFrame fallback={<BioPageLoader />}><PublicBio /></RouteFrame>} />
-              <Route path="/bio/:slug" element={<RouteFrame><LegacyBioRedirect /></RouteFrame>} />
-              <Route path="/invite/:token" element={<RouteFrame><AcceptInvite /></RouteFrame>} />
-              <Route path="/connect/authorize" element={<RouteFrame><ConnectAuthorize /></RouteFrame>} />
-              <Route path="/seo-report/:token" element={<RouteFrame><PublicSeoReport /></RouteFrame>} />
-              <Route path="/data-deletion" element={<RouteFrame><DataDeletion /></RouteFrame>} />
-              <Route path="/app/onboarding" element={<ProtectedRaw><RouteFrame><Onboarding /></RouteFrame></ProtectedRaw>} />
-              <Route
-                path="/app/seo/:siteId/report/:reportId/print"
-                element={<ProtectedRaw><RouteFrame><SeoReportPrint /></RouteFrame></ProtectedRaw>}
-              />
-              <Route element={<Protected><ShellLayout /></Protected>}>
-                <Route path="/app" element={<Home />} />
-                <Route path="/app/analytics" element={<Analytics />} />
-                <Route path="/app/dashboards" element={<Dashboards />} />
-                <Route path="/app/dashboards/new" element={<DashboardTemplates />} />
-                <Route path="/app/dashboards/studio" element={<DashboardStudio />} />
-                <Route path="/app/dashboards/:id" element={<DashboardView />} />
-                <Route path="/app/dashboards/:id/studio" element={<DashboardStudio />} />
-                <Route path="/app/goals" element={<Goals />} />
-                <Route path="/app/funnels" element={<Funnels />} />
-                <Route path="/app/funnels/new" element={<FunnelEdit />} />
-                <Route path="/app/funnels/:funnelId" element={<FunnelView />} />
-                <Route path="/app/funnels/:funnelId/edit" element={<FunnelEdit />} />
-                <Route path="/app/alerts" element={<Navigate to="/app/growth-radar?tab=alerts" replace />} />
-                {/* <Route path="/app/popups" element={<Popups />} /> */}
-                {/* <Route path="/app/popups/new" element={<PopupStudio />} /> */}
-                {/* <Route path="/app/popups/:popupId" element={<PopupStudio />} /> */}
-                <Route path="/app/bio" element={<BioPages />} />
-                <Route path="/app/bio/new" element={<BioStudio />} />
-                <Route path="/app/bio/:pageId" element={<BioStudio />} />
-                <Route path="/app/bio/:pageId/stats" element={<BioStats />} />
-                <Route path="/app/seo/:tab?" element={<Seo />} />
-                <Route path="/app/search-visibility" element={<SearchConsole />} />
-                <Route path="/app/search-visibility/page/:pageKey" element={<SearchConsolePageDetail />} />
-                <Route path="/app/search-console" element={<SearchConsole />} />
-                <Route path="/app/search-console/page/:pageKey" element={<SearchConsolePageDetail />} />
-                <Route path="/app/google-analytics" element={<GoogleAnalytics />} />
-                <Route path="/app/compare" element={<Compare />} />
-                <Route path="/app/tasks" element={<Tasks />} />
-                <Route path="/app/campaigns" element={<Campaigns />} />
-                <Route path="/app/campaigns/templates" element={<CampaignTemplates />} />
-                <Route path="/app/campaigns/:campaignId" element={<CampaignDetail />} />
-                <Route path="/app/campaigns/:campaignId/edit" element={<CampaignEditor />} />
-                <Route path="/app/growth-radar" element={<GrowthRadar />} />
-                <Route path="/app/growth-radar/:opportunityId" element={<RadarOpportunity />} />
-                {/* <Route path="/app/insights" element={<Insights />} /> */}
-                {/* <Route path="/app/experiments" element={<Experiments />} /> */}
-                {/* <Route path="/app/experiments/new" element={<ExperimentEditor />} /> */}
-                {/* <Route path="/app/experiments/:experimentId" element={<ExperimentDetail />} /> */}
-                {/* <Route path="/app/experiments/:experimentId/edit" element={<ExperimentEditor />} /> */}
-                <Route path="/app/workspaces" element={<Workspaces />} />
-              <Route path="/app/install" element={<InstallSite />} />
-              <Route path="/app/install/:siteId" element={<InstallSite />} />
-                <Route path="/app/members" element={<Members />} />
-                <Route path="/app/audit-log" element={<AuditLog />} />
-                <Route path="/app/orbit" element={<Orbit />} />
-                <Route path="/app/branding" element={<Branding />} />
-                <Route path="/app/media" element={<MediaLibrary />} />
-                <Route path="/app/share" element={<Navigate to="/app/apps?app=quantalog-public-dashboard" replace />} />
-                <Route path="/app/reports" element={<Reports />} />
-                <Route path="/app/social" element={<SocialPosts />} />
-                <Route path="/app/lead-capture" element={<LeadCapture />} />
-                <Route path="/app/lead-insights" element={<FormAnalytics />} />
-                <Route path="/app/lead-sources" element={<LeadSources />} />
-                <Route path="/app/revenue" element={<Revenue />} />
-                <Route path="/app/bookings" element={<Bookings />} />
-                <Route path="/app/invoices" element={<Invoices />} />
-                <Route path="/app/link/:slug" element={<LinkFrame />} />
-                <Route path="/app/why-quantalog" element={<WhyQuantalog />} />
-                <Route path="/app/developers" element={<Developers />} />
-                <Route path="/app/settings/:section?" element={<Settings />} />
-                <Route path="/app/apps" element={<Apps />} />
-                <Route path="/app/billing" element={<Billing />} />
-                <Route path="/app/billing/plans" element={<ComparePlans />} />
-                {/* Admin-only, enforced by the page and by every /api/admin route. */}
-                <Route path="/app/admin-tools/users/:userId" element={<AdminUserDetail />} />
-                <Route path="/app/admin-tools/:section?" element={<AdminTools />} />
-                {LEGACY_ADMIN_PATHS.map((legacy) => (
-                  <Route key={legacy.path} path={legacy.path} element={<LegacyAdminRedirect section={legacy.section} />} />
-                ))}
-              </Route>
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </DemoProvider>
+          <AppRoutes />
         </BrowserRouter>
       </AuthProvider>
     </ErrorBoundary>

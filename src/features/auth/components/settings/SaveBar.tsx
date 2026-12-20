@@ -28,12 +28,8 @@ export function SaveBar({
             leftSection={<Undo2 size={15} />}
             onClick={onDiscard}
             disabled={saving}
-            title={`${t("common.discard")} (Esc)`}
           >
             {t("common.discard")}
-            <Text component="span" size="xs" c="dimmed" ml={6} visibleFrom="sm">
-              Esc
-            </Text>
           </Button>
           <Button
             type="submit"

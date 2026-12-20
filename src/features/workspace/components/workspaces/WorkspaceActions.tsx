@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { openSettings } from "@/app/settingsDialog";
 import { ActionIcon, Button, Menu, Modal, TextInput } from "@mantine/core";
 import { MoreHorizontal, Pencil, Trash2, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -26,7 +26,6 @@ export function WorkspaceActions({
   onDelete,
 }: Props) {
   const { t } = useTranslation();
-  const nav = useNavigate();
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState("");
   const error = editing ? validateName(name) : null;
@@ -44,7 +43,7 @@ export function WorkspaceActions({
 
   return (
     <>
-      <Button variant="default" radius="xl" leftSection={<Users size={15} />} onClick={() => nav("/app/members")}>
+      <Button variant="default" radius="xl" leftSection={<Users size={15} />} onClick={() => openSettings("members")}>
         {t("workspaces.members")}
       </Button>
 

@@ -11,8 +11,6 @@ export {
   Magnet as LeadCaptureNavIcon,
   CalendarClock as ScheduledPostsNavIcon,
   FileChartColumn as ReportsNavIcon,
-  UsersRound as MembersNavIcon,
-  Palette as BrandingNavIcon,
   CreditCard as BillingNavIcon,
   CodeXml as DevelopersNavIcon,
   ScrollText as AuditLogNavIcon,

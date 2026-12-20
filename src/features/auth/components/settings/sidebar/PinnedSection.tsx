@@ -13,7 +13,7 @@ import classes from "./Sidebar.module.css";
 
 const BY_PATH = new Map(NAV_GROUPS.flatMap((g) => g.items.map((i) => [i.to, i] as const)));
 
-export function PinnedSection({ editor, workspaceName }: { editor: NavPrefsEditor; workspaceName: string }) {
+export function PinnedSection({ editor }: { editor: NavPrefsEditor }) {
   const { t } = useTranslation();
   const { prefs, editable, apply } = editor;
 
@@ -27,12 +27,7 @@ export function PinnedSection({ editor, workspaceName }: { editor: NavPrefsEdito
   );
 
   return (
-    <SidebarCard
-      title="Pinned"
-      description={`Shown first in the sidebar for everyone in ${workspaceName}.${
-        items.length > 1 && editable ? " Drag to reorder." : ""
-      }`}
-    >
+    <SidebarCard title="Pinned">
       {items.length === 0 ? (
         <div className={classes.empty}>
           <span className={classes.emptyIcon}>

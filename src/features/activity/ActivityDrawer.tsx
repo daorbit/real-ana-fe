@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button, Drawer, ScrollArea } from "@mantine/core";
 import { BellOff, Settings2 } from "lucide-react";
 import { useMediaQuery } from "@mantine/hooks";
+import { openSettings } from "@/app/settingsDialog";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -349,7 +350,7 @@ export function ActivityDrawer({
             size="compact-sm"
             leftSection={<Settings2 size={14} />}
             onClick={() => {
-              navigate("/app/settings/notifications");
+              openSettings("notifications");
               onClose();
             }}
           >

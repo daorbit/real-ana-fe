@@ -10,7 +10,7 @@ const INFO = WORKSPACE_APP_INFO.links;
 
 export function LinksAppOff() {
   return (
-    <SidebarCard title="Custom links" description={INFO.tagline}>
+    <SidebarCard title="Custom links">
       <div className={classes.empty}>
         <BrandMark id={INFO.tileId} size={28} />
         <span>

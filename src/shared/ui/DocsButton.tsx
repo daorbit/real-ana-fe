@@ -34,11 +34,11 @@ export function useRegisterDocsPath(path?: DocsSlug) {
   }, [path]);
 }
 
-export function DocsButton({ path }: { path?: DocsSlug }) {
+export function DocsButton({ path, register = true }: { path?: DocsSlug; register?: boolean }) {
   const { t } = useTranslation();
   const [opened, setOpened] = useState(false);
   const label = t("nav.documentation");
-  useRegisterDocsPath(path);
+  useRegisterDocsPath(register ? path : undefined);
 
   if (!path) return null;
 

@@ -1,46 +1,35 @@
-import { Alert, Button, Text } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { Link } from "react-router-dom";
-import { Lock, ShieldAlert } from "lucide-react";
+import { SettingsRow, SettingsRows } from "@/features/auth/components/settings/SettingsRow";
 import type { BrandingForm } from "../hooks/useBrandingForm";
+import classes from "./Branding.module.css";
 
 export function BrandingAccessNotice({ form }: { form: BrandingForm }) {
   const { data, editable, canAdmin, demo, defaultName } = form;
   if (!data) return null;
 
   if (demo) {
-    return (
-      <Alert variant="light" color="gray" radius="md" icon={<ShieldAlert size={16} />}>
-        <Text size="sm">This is sample branding. Turn off demo data to change your own.</Text>
-      </Alert>
-    );
+    return <p className={classes.note}>This is sample branding. Turn off demo data to change your own.</p>;
   }
 
   if (!editable) {
     return (
-      <Alert
-        variant="light"
-        color="violet"
-        radius="md"
-        icon={<Lock size={16} />}
-        title="Custom branding is a Pro feature"
-      >
-        <Text size="sm">
-          Right now your forms and payment windows show {defaultName}'s name and logo. Upgrade
-          to Pro to use your own brand and remove the "{form.poweredByLabel}" footer.
-        </Text>
-        <Button component={Link} to="/app/billing" size="xs" variant="light" color="violet" mt="sm">
-          See plans
-        </Button>
-      </Alert>
+      <SettingsRows>
+        <SettingsRow
+          label="Use your own brand with Pro"
+          hint={`Your forms and payment windows show ${defaultName}'s name and logo for now.`}
+          compact
+        >
+          <Button component={Link} to="/app/billing" size="xs" radius="md">
+            See plans
+          </Button>
+        </SettingsRow>
+      </SettingsRows>
     );
   }
 
   if (!canAdmin) {
-    return (
-      <Alert variant="light" color="gray" radius="md" icon={<ShieldAlert size={16} />}>
-        <Text size="sm">You can view branding, but only a workspace admin can change it.</Text>
-      </Alert>
-    );
+    return <p className={classes.note}>Only a workspace admin can change branding.</p>;
   }
 
   return null;
