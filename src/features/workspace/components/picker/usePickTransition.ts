@@ -5,17 +5,12 @@ import type { AppDispatch } from "@/app/store";
 import { prefetchWorkspaceData } from "@/app/bootPrefetch";
 import { withViewTransition } from "@/app/viewTransition";
 import { useWorkspace } from "@/features/workspace/context";
-import { readThemePrefs } from "@/shared/lib/theme";
+import { motionOff } from "@/shared/lib/motion";
 import type { Workspace } from "@/shared/types";
 
 const TRANSITION_MS = 1000;
 const REDUCED_MS = 250;
 const PICK_TRANSITION_KIND = "workspace";
-
-function motionOff(): boolean {
-  const osReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-  return osReduced || !readThemePrefs().motion;
-}
 
 export function usePickTransition() {
   const dispatch = useDispatch<AppDispatch>();

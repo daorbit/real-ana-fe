@@ -151,6 +151,10 @@
 }
 
 @media (max-width: 48em) {
+  .dropdown {
+    max-width: calc(100vw - 24px);
+  }
+
   .trigger {
     width: 100%;
   }

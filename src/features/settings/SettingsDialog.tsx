@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Modal } from "@mantine/core";
 import { useTranslation } from "react-i18next";
+import { guardSettings } from "@/app/settingsDialog";
 import { findSettingsSection, type SettingsSectionId } from "@/features/auth/components/settings/settingsSections";
 import { confirmDelete } from "@/shared/lib/notify";
 import { SettingsDialogBody } from "./components/SettingsDialogBody";
@@ -9,11 +10,11 @@ import classes from "./SettingsDialog.module.css";
 export default function SettingsDialog({
   section,
   onSelect,
-  onClose,
+  onLeave,
 }: {
   section: SettingsSectionId | null;
   onSelect: (id: SettingsSectionId) => void;
-  onClose: () => void;
+  onLeave: (proceed?: () => void) => void;
 }) {
   const { t } = useTranslation();
   const [shown, setShown] = useState<SettingsSectionId>(section ?? "profile");
@@ -22,20 +23,19 @@ export default function SettingsDialog({
 
   if (section && section !== shown) setShown(section);
 
-  const leave = (proceed: () => void) => {
-    if (!dirty) {
-      proceed();
-      return;
-    }
-    confirmDelete({
-      title: "Leave without saving?",
-      body: `Your ${current.label.toLowerCase()} changes haven't been saved.`,
-      confirmLabel: "Leave without saving",
-      onConfirm: proceed,
-    });
-  };
+  useEffect(() => {
+    if (!dirty) return;
+    return guardSettings((proceed) =>
+      confirmDelete({
+        title: "Leave without saving?",
+        body: `Your ${current.label.toLowerCase()} changes haven't been saved.`,
+        confirmLabel: "Leave without saving",
+        onConfirm: proceed,
+      }),
+    );
+  }, [dirty, current.label]);
 
-  const close = () => leave(onClose);
+  const close = () => onLeave();
 
   return (
     <Modal
@@ -56,17 +56,9 @@ export default function SettingsDialog({
     >
       <SettingsDialogBody
         section={current}
-        onSelect={(id) => {
-          if (id !== shown) leave(() => onSelect(id));
-        }}
+        onSelect={onSelect}
         onEscape={close}
-        onNavigate={onClose}
-        onLeave={(proceed) =>
-          leave(() => {
-            onClose();
-            proceed();
-          })
-        }
+        onLeave={onLeave}
         onDirtyChange={setDirty}
       />
     </Modal>

@@ -8,14 +8,15 @@ import classes from "./Workspaces.module.css";
 interface Props {
   workspaceId: string;
   siteId: string;
+  loading: boolean;
 }
 
-export function TrackerStatus({ workspaceId, siteId }: Props) {
+export function TrackerStatus({ workspaceId, siteId, loading }: Props) {
   const { t } = useTranslation();
   const version = useTrackerVersion(workspaceId, siteId);
   const label = t("workspaces.statTracker");
 
-  if (!version) return <Stat label={label} value="—" />;
+  if (!version) return <Stat label={label} value="—" loading={loading} />;
 
   const { current, latest, upToDate, recheck, checking } = version;
 

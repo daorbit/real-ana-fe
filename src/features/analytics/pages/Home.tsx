@@ -1,93 +1,73 @@
-import { useMemo } from "react";
-import { Link } from "react-router-dom";
-import { Box, Button } from "@mantine/core";
-import { BarChart3, FolderKanban, Plus } from "lucide-react";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import { Box } from "@mantine/core";
+import { FolderKanban, Plus } from "lucide-react";
 import { AppShell } from "@/app/AppShell";
+import { api } from "@/app/store/api";
 import { useAuth } from "@/features/auth/context";
-import { EmptyState } from "@/shared/ui/EmptyState";
-import { ErrorState } from "@/shared/ui/ErrorState";
-import { HomeSince, homeGreeting } from "@/features/analytics/components/home/HomeGreeting";
-import { PageHeader } from "@/shared/ui/Page";
-import { useLastVisit } from "@/features/analytics/hooks/useLastVisit";
-import { useHomeRefresh } from "@/features/analytics/hooks/useHomeRefresh";
-import { RefreshButton } from "@/shared/ui/Refresh";
-import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
-import dimClasses from "@/features/analytics/components/layout/ScopeDim.module.css";
-import { WidgetRenderer } from "@/features/analytics/components/widgets/WidgetRenderer";
-import { HomeGrid } from "@/features/analytics/components/homeBoard/HomeGrid";
-import type { HomeBoardValue } from "@/features/analytics/components/homeBoard/HomeBoardContext";
-import { SearchWidgetsProvider } from "@/features/searchConsole/widgets/SearchWidgetsProvider";
-import { useStats, useLive, useLinkedInReturn, ALL_SITES } from "@/features/analytics";
-import { HOME_LAYOUT } from "@/features/analytics/homeLayout";
+import { useLinkedInReturn } from "@/features/analytics";
+import { OnlineNow } from "@/features/analytics/components/home/OnlineNow";
+import { HomeSkeleton } from "@/features/analytics/components/home/HomeSkeleton";
+import { HomeBoard, preloadHome } from "@/features/analytics/components/home/lazyHome";
+import { useHomeDay } from "@/features/analytics/hooks/useHomeDay";
+import { useHomeLive } from "@/features/analytics/hooks/useHomeLive";
+import { homeGreeting } from "@/features/analytics/lib/homeGreeting";
 import { useSites } from "@/features/workspace";
-import { setupStateFor } from "@/features/workspace/setupState";
 import { SetupScreen } from "@/features/workspace/components/setup/SetupScreen";
 import { useWorkspace } from "@/features/workspace/context";
-import { DashboardSkeleton } from "@/shared/ui/DashboardSkeleton";
+import { setupStateFor } from "@/features/workspace/setupState";
+import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
 import { useTitle } from "@/shared/lib/useTitle";
+import { EmptyState } from "@/shared/ui/EmptyState";
+import { ErrorState } from "@/shared/ui/ErrorState";
+import { PageHeader } from "@/shared/ui/Page";
+import { RefreshButton } from "@/shared/ui/Refresh";
 
 export default function Home() {
   useTitle("Home");
   const { active, loading } = useWorkspace();
   const { user } = useAuth();
+  const dispatch = useDispatch();
 
   useLinkedInReturn();
+  useEffect(preloadHome, []);
 
-  const siteScope = ALL_SITES;
   const workspaceId = active?._id;
-
-  const { stats, switching, failed, refresh, refreshing, lastUpdated } = useStats(workspaceId, "24h", undefined, siteScope);
-  const { live, livePages, liveCountries, audience, isFetching: liveFetching, refetch: refetchLive } = useLive(
-    workspaceId,
-    undefined,
-    siteScope,
-  );
-  const lastVisit = useLastVisit(workspaceId, JSON.stringify(siteScope ?? null), stats && !switching ? stats : null);
+  const { day, failed, refresh, refreshing, lastUpdated } = useHomeDay(workspaceId);
+  const { online, refetch: refetchLive } = useHomeLive(workspaceId);
   const { sites, lastUpdated: sitesLoadedAt, refresh: refreshSites } = useSites(workspaceId);
+  const [liveFor, setLiveFor] = useState<string | null>(null);
+  const live = Boolean(workspaceId) && liveFor === workspaceId;
+  const endLive = useCallback(() => setLiveFor(null), []);
   const setup = setupStateFor(sites, Boolean(sitesLoadedAt));
 
-  const { refresh: refreshWidget, busy } = useHomeRefresh({
-    refreshStats: refresh,
-    statsBusy: refreshing,
-    refetchLive,
-    liveBusy: liveFetching,
-  });
+  const refreshAll = useCallback(() => {
+    void refresh();
+    refetchLive();
+    dispatch(api.util.invalidateTags(["HomeWeek"]));
+  }, [refresh, refetchLive, dispatch]);
 
-  const widgetData = useMemo(
-    () => ({ stats, live, livePages, liveCountries, audience, sites, siteScope, workspaceId, filterLinks: true }),
-    [stats, live, livePages, liveCountries, audience, sites, siteScope, workspaceId],
+  const onlineNow = day && (
+    <OnlineNow online={online} active={live} onToggle={() => setLiveFor(live ? null : (workspaceId ?? null))} />
   );
-
-  const boardValue = useMemo<HomeBoardValue>(
-    () => ({
-      render: (id) => <WidgetRenderer id={id} data={widgetData} />,
-      refresh: refreshWidget,
-      busy,
-    }),
-    [widgetData, refreshWidget, busy],
-  );
-
-  const booting = loading || Boolean(active && !stats);
 
   const toolbar = (
     <Box visibleFrom="sm">
       <PageHeader
         title={homeGreeting(user?.firstName ?? "")}
-        titleAside={!booting && lastVisit ? <HomeSince last={lastVisit} /> : undefined}
         docsPath={DOCS_SLUGS.overview}
+        tight
         actions={
           <>
-            <RefreshButton onRefresh={refresh} refreshing={refreshing} lastUpdated={lastUpdated} />
-            <Button component={Link} to="/app/analytics" leftSection={<BarChart3 size={16} />}>
-              Full analytics
-            </Button>
+            {onlineNow}
+            <RefreshButton onRefresh={refreshAll} refreshing={refreshing} lastUpdated={lastUpdated} />
           </>
         }
       />
     </Box>
   );
 
-  if (active && !stats && failed) {
+  if (active && !day && failed) {
     return (
       <AppShell>
         <ErrorState
@@ -100,16 +80,16 @@ export default function Home() {
     );
   }
 
-  if (booting) {
+  if (loading || (active && !day)) {
     return (
       <AppShell>
         {toolbar}
-        <DashboardSkeleton />
+        <HomeSkeleton />
       </AppShell>
     );
   }
 
-  if (!active) {
+  if (!active || !day) {
     return (
       <AppShell>
         <EmptyState
@@ -134,12 +114,18 @@ export default function Home() {
   return (
     <AppShell>
       {toolbar}
-
-      <div className={`${dimClasses.dim} an-report`} data-switching={switching || undefined}>
-        <SearchWidgetsProvider>
-          <HomeGrid layout={HOME_LAYOUT} value={boardValue} />
-        </SearchWidgetsProvider>
-      </div>
+      <Suspense fallback={<HomeSkeleton />}>
+        <HomeBoard
+          key={active._id}
+          workspaceId={active._id}
+          day={day}
+          online={online}
+          sites={sites}
+          live={live}
+          onlineNow={onlineNow}
+          onLiveEnd={endLive}
+        />
+      </Suspense>
     </AppShell>
   );
 }

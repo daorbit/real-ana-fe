@@ -227,10 +227,6 @@
   height: 280px;
 }
 
-.stackCard[data-layout="number"] .stackBody {
-  height: 150px;
-}
-
 .stackCard[data-layout="flow"] .stackBody {
   height: auto;
 }

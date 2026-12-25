@@ -31,6 +31,8 @@ import { addQuestionWidgets } from "@/features/googleAnalytics/board/questions/a
 import { useDemo } from "@/features/demo/context";
 import { usePermissions } from "@/features/workspace/context";
 
+const COMPACT_QUERY = "(max-width: 48em), (pointer: coarse) and (max-width: 62em)";
+
 const LOADING_ROWS: BrickRow[] = [{ height: 420 }, { height: 360, cols: 2 }];
 
 function propertyLine(name: string, id: string): string {
@@ -47,7 +49,7 @@ export default function GoogleAnalytics() {
   const [dates, setDates] = useGaDateRange(workspaceId);
   const boardFilters = useGaBoardFilters();
   const source = useGaWidgetSource({ workspaceId, dates, filter: boardFilters.encoded });
-  const compact = Boolean(useMediaQuery("(max-width: 48em)"));
+  const compact = Boolean(useMediaQuery(COMPACT_QUERY));
   const [api, setApi] = useState<DockviewApi | null>(null);
   const [count, setCount] = useState(0);
   const [pickerState, setPickerState] = useState<PickerState>(CLOSED);

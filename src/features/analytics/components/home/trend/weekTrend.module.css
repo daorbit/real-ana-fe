@@ -1,0 +1,275 @@
+.card {
+  overflow: hidden;
+}
+
+.tabs {
+  display: grid;
+  grid-auto-columns: minmax(128px, 1fr);
+  grid-auto-flow: column;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 18px 15px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tabs button + button {
+  border-left: 1px solid var(--border);
+}
+
+.tabs button:hover {
+  background: var(--canvas);
+}
+
+.tabs button[aria-pressed="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tabs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+.tabs span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.tabs img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.tabs b {
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 23px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tabs em {
+  color: var(--muted);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.tabs em[data-good="true"] {
+  color: var(--green);
+}
+
+.tabs em[data-good="false"] {
+  color: var(--red);
+}
+
+.notice {
+  display: grid;
+  place-items: center;
+  min-height: 306px;
+  padding: 16px 20px;
+}
+
+.plot {
+  padding: 16px 20px 14px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend span::before {
+  content: "";
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.legend span[data-previous]::before {
+  background: var(--previous);
+}
+
+.area {
+  position: relative;
+  height: 250px;
+  margin-top: 8px;
+}
+
+.area svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.area text {
+  fill: var(--muted);
+  font-size: 13px;
+}
+
+.tick line {
+  stroke: var(--track);
+}
+
+.tick:first-child line {
+  stroke: var(--border);
+}
+
+.shade {
+  fill: var(--accent);
+  fill-opacity: 0.09;
+}
+
+.line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.before {
+  fill: none;
+  stroke: var(--previous);
+  stroke-width: 2;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+}
+
+.spot line {
+  stroke: var(--border-strong);
+}
+
+.spot circle {
+  fill: var(--surface);
+  stroke: var(--previous);
+  stroke-width: 2;
+}
+
+.day circle {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.day circle[data-spot] {
+  fill: var(--accent);
+  stroke: var(--surface);
+}
+
+.readout {
+  position: absolute;
+  left: 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.readout[data-side="left"] {
+  right: 14px;
+  left: auto;
+}
+
+.readout b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 48em) {
+  .tabs {
+    grid-auto-columns: auto;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .tabs:not(:has(> :nth-child(5))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tabs button {
+    overflow: hidden;
+    padding: 11px 8px 12px 10px;
+    background: var(--surface);
+    font-size: 12px;
+  }
+
+  .tabs button + button {
+    border-left: 0;
+  }
+
+  .tabs span {
+    gap: 5px;
+  }
+
+  .tabs img {
+    width: 12px;
+    height: 12px;
+  }
+
+  .tabs b {
+    margin-top: 3px;
+    font-size: 19px;
+  }
+
+  .tabs em {
+    font-size: 12.5px;
+  }
+
+  .plot {
+    padding: 14px 14px 10px;
+  }
+
+  .area {
+    height: 210px;
+  }
+}

@@ -18,6 +18,10 @@ export function useSiteStatus(workspaceId: string, siteId: string) {
   return data ?? null;
 }
 
+export function useSiteStatusLoading(workspaceId: string, siteId: string) {
+  return useGetInstallStatusQuery({ workspaceId, siteId }).isLoading;
+}
+
 /**
  * Which tracker version a site last reported, against the one the server now
  * serves. `recheck` bypasses the cache so a visit made moments ago shows up.

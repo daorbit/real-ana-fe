@@ -7,6 +7,7 @@ const BACKGROUND_ENDPOINTS = new Set([
   "getNotificationCount",
   "getLive",
   "getStats",
+  "getHomeDay",
   "getSites",
   "getTargets",
 ]);

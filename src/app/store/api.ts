@@ -7,7 +7,7 @@ import { reportLoadFailure } from "@/shared/lib/loadFailure";
 import { filterParam } from "@/features/searchConsole/filterParam";
 import { isSearchConsoleSignedOut } from "@/features/searchConsole/googleSession";
 import type {
-  AdminUserPage, UserAudience, AdminUserBilling, AdminUserOverview, ApiKey, ApiKeyUsage, ApiKeyUsageWindow, Site, Stats, Workspace,
+  AdminUserPage, UserAudience, AdminUserBilling, AdminUserOverview, ApiKey, ApiKeyUsage, ApiKeyUsageWindow, Site, HomeDay, HomeWeek, Stats, Workspace,
   FunnelStepInput, FunnelReport, FunnelOverviewRow, SavedFunnel, RetentionCohort, FlowNode, FlowEdge,
   HeatmapDevice, HeatmapPagesResponse, PageHeatmap,
   EmailStatus, EmailSegment, EmailSegmentId, EmailRecipient, EmailSendResult, MailTemplate,
@@ -143,7 +143,7 @@ const baseQuery: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =
   return result;
 };
 
-export const API_TAGS = ["Workspace", "Site", "Stats", "ApiKey", "InstallStatus", "Layout", "Theme", "AdminUser", "AdminUserBilling", "Funnel", "Share", "Seo", "Competitor", "DemoUsage", "DbStats", "EmailSegment", "Plan", "AddonPack", "Billing", "Coupon", "Fx", "ReportSchedule", "Segment", "Marker", "Members", "Branding", "Media", "Usage", "LinkedIn", "Instagram", "ScheduledPost", "SentPost", "OrbitConversation", "SearchConsole", "SearchPerformance", "SearchKeywords", "GoogleAnalytics", "GoogleAnalyticsReport", "Notification", "NotificationCount", "NotificationPrefs", "Referral", "AdminReferral", "Audit", "FormsApps", "FormsPayments", "FormsCalendar", "FormsSheets", "FormsWebhook", "Telegram", "WhatsApp", "AdminOpsAlerts", "InvoicingProfile", "DbConnection"] as const;
+export const API_TAGS = ["Workspace", "Site", "Stats", "HomeWeek", "ApiKey", "InstallStatus", "Layout", "Theme", "AdminUser", "AdminUserBilling", "Funnel", "Share", "Seo", "Competitor", "DemoUsage", "DbStats", "EmailSegment", "Plan", "AddonPack", "Billing", "Coupon", "Fx", "ReportSchedule", "Segment", "Marker", "Members", "Branding", "Media", "Usage", "LinkedIn", "Instagram", "ScheduledPost", "SentPost", "OrbitConversation", "SearchConsole", "SearchPerformance", "SearchKeywords", "GoogleAnalytics", "GoogleAnalyticsReport", "Notification", "NotificationCount", "NotificationPrefs", "Referral", "AdminReferral", "Audit", "FormsApps", "FormsPayments", "FormsCalendar", "FormsSheets", "FormsWebhook", "Telegram", "WhatsApp", "AdminOpsAlerts", "InvoicingProfile", "DbConnection"] as const;
 
 export const api = createApi({
   reducerPath: "api",
@@ -1020,6 +1020,21 @@ export const api = createApi({
         "Workspace",
         "Usage",
       ],
+    }),
+
+    getHomeDay: build.query<HomeDay, { workspaceId: string; timeZone: string }>({
+      query: ({ workspaceId, timeZone }) => ({
+        url: `/api/workspaces/${workspaceId}/home/day`,
+        params: { tz: timeZone },
+      }),
+    }),
+
+    getHomeWeek: build.query<HomeWeek, { workspaceId: string; timeZone: string }>({
+      query: ({ workspaceId, timeZone }) => ({
+        url: `/api/workspaces/${workspaceId}/home/week`,
+        params: { tz: timeZone },
+      }),
+      providesTags: ["HomeWeek"],
     }),
 
     getStats: build.query<
@@ -3318,6 +3333,8 @@ export const {
   useUpdateSiteMutation,
   useUploadSiteLogoMutation,
   useDeleteSiteMutation,
+  useGetHomeDayQuery,
+  useGetHomeWeekQuery,
   useGetStatsQuery,
   useGetLiveQuery,
   useGetStatsCompareQuery,

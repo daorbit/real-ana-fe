@@ -15,5 +15,4 @@ export {
   CodeXml as DevelopersNavIcon,
   ScrollText as AuditLogNavIcon,
   Building2 as WorkspacesNavIcon,
-  Settings as SettingsNavIcon,
 } from "lucide-react";

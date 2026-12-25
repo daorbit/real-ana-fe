@@ -6,7 +6,7 @@ import {
   BookOpen, FolderKanban, Keyboard, LayoutDashboard, Moon, Orbit, Plus, StickyNote, Sun,
 } from "lucide-react";
 import { NAV_GROUPS, ADMIN_ITEMS, withChildren } from "@/app/shell/navItems";
-import { openSettingsPath } from "@/app/settingsDialog";
+import { leaveSettings, openSettingsPath } from "@/app/settingsDialog";
 import { useWorkspace } from "@/features/workspace/context";
 import { useWorkspaceApps } from "@/features/workspace/useWorkspaceApps";
 import { useNotes } from "@/features/notes";
@@ -37,7 +37,7 @@ export function usePaletteCommands(close: () => void, openShortcuts: () => void)
 
   return useMemo<PaletteCommand[]>(() => {
     const go = (to: string) => () => {
-      if (!openSettingsPath(to)) navigate(to);
+      if (!openSettingsPath(to)) leaveSettings(() => navigate(to));
       close();
     };
 
@@ -71,6 +71,7 @@ export function usePaletteCommands(close: () => void, openShortcuts: () => void)
       label: `Settings: ${s.label}`,
       section: "Settings",
       icon: s.icon,
+      keywords: s.keywords,
       run: go(settingsPath(s.id)),
     }));
 

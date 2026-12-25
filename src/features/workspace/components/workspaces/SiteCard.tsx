@@ -7,7 +7,7 @@ import { Check, ChevronDown, Code2, Copy, ExternalLink, MoreHorizontal, Pencil, 
 import { useTranslation } from "react-i18next";
 import { InstallCheck } from "@/features/workspace/components/InstallCheck";
 import { SnippetBuilder } from "@/features/workspace/components/SnippetBuilder";
-import { useSiteStatus } from "@/features/workspace";
+import { useSiteStatus, useSiteStatusLoading } from "@/features/workspace";
 import { getFramework, type FrameworkId } from "@/features/workspace/frameworks";
 import { compact, timeAgo } from "@/shared/lib/format";
 import { BrandIcon } from "@/shared/ui/BrandIcon";
@@ -54,7 +54,9 @@ export function SiteCard({
   }, [focused]);
 
   const status = useSiteStatus(workspaceId, site.siteId);
+  const statusLoading = useSiteStatusLoading(workspaceId, site.siteId);
   const installed = status ? status.installed : null;
+  const lastEvent = status?.lastEventAt ? timeAgo(status.lastEventAt) : t("workspaces.noEventsYet");
 
   const guide = getFramework(site.framework);
   const snippet = guide.code(site.siteId, site.trackerOptions ?? {});
@@ -148,13 +150,14 @@ export function SiteCard({
       </Box>
 
       <Box className={classes.stats} data-size="facts">
-        <SiteStatusStat installed={installed} />
-        <Stat label={t("workspaces.statEvents")} value={status ? compact(status.eventCount) : "—"} />
+        <SiteStatusStat installed={installed} loading={statusLoading} />
         <Stat
-          label={t("workspaces.statLastEvent")}
-          value={status?.lastEventAt ? timeAgo(status.lastEventAt) : t("workspaces.noEventsYet")}
+          label={t("workspaces.statEvents")}
+          value={status ? compact(status.eventCount) : "—"}
+          loading={statusLoading}
         />
-        <TrackerStatus workspaceId={workspaceId} siteId={site.siteId} />
+        <Stat label={t("workspaces.statLastEvent")} value={status ? lastEvent : "—"} loading={statusLoading} />
+        <TrackerStatus workspaceId={workspaceId} siteId={site.siteId} loading={statusLoading} />
       </Box>
 
       <Collapse expanded={open}>

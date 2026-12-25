@@ -1,12 +1,8 @@
-import { readThemePrefs } from "@/shared/lib/theme";
+import { motionOff } from "@/shared/lib/motion";
 
 const COLORS = ["#6366f1", "#a5b4fc", "#818cf8", "#34d399", "#fbbf24"];
 const Z_INDEX = 1000;
 const OPEN_DELAY_MS = 180;
-
-function motionOff(): boolean {
-  return Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) || !readThemePrefs().motion;
-}
 
 export function celebrate() {
   if (motionOff()) return;

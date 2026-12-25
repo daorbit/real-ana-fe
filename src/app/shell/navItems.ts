@@ -5,7 +5,7 @@ import { AllAppsColorIcon } from "./colorIcons";
 import {
   AnalyticsNavIcon, AuditLogNavIcon, BillingNavIcon, DashboardsNavIcon,
   BookingsNavIcon, DevelopersNavIcon, FormAnalyticsNavIcon, LeadSourcesNavIcon, HomeNavIcon, LeadCaptureNavIcon, RankLabNavIcon, ReportsNavIcon,
-  GoogleAnalyticsNavIcon, ScheduledPostsNavIcon, SearchVisibilityNavIcon, SettingsNavIcon, WorkspacesNavIcon,
+  GoogleAnalyticsNavIcon, ScheduledPostsNavIcon, SearchVisibilityNavIcon, WorkspacesNavIcon,
 } from "./navIcons";
 
 export type NavTone =
@@ -115,7 +115,6 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: "/app/developers", labelKey: "nav.developers", label: "Developers", icon: DevelopersNavIcon, tone: "red" },
       { to: "/app/audit-log", labelKey: "nav.auditLog", label: "Audit log", icon: AuditLogNavIcon, tone: "brown" },
       { to: "/app/workspaces", labelKey: "nav.workspaces", label: "Workspaces", icon: WorkspacesNavIcon, tone: "amber" },
-      { to: "/app/settings", labelKey: "nav.settings", label: "Settings", keywords: "members team invite branding logo profile security language help support log out", icon: SettingsNavIcon, tone: "slate" },
     ],
   },
 ];

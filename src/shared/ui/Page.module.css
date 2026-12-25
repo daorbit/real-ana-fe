@@ -2,6 +2,10 @@
   margin-bottom: var(--mantine-spacing-xl);
 }
 
+.header[data-tight] {
+  margin-bottom: 14px;
+}
+
 .titleCol {
   flex: 1 1 260px;
   min-width: 0;

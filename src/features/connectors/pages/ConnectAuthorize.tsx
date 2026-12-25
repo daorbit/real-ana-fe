@@ -144,7 +144,7 @@ export default function ConnectAuthorize() {
           <i />
         </span>
         <span className={classes.mark}>
-          <img src="/brand-mark.png" alt="" className={classes.markImage} />
+          <img src="/brand-mark.png?v=2" alt="" className={classes.markImage} />
         </span>
       </div>
 

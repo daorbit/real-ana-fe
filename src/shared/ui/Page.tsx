@@ -13,6 +13,7 @@ export function PageHeader({
   actions,
   children,
   docsPath,
+  tight = false,
 }: {
   title?: ReactNode;
   titleAside?: ReactNode;
@@ -23,9 +24,10 @@ export function PageHeader({
   children?: ReactNode;
   /** Path suffix appended to the hosted docs base URL, e.g. "/overview". */
   docsPath?: DocsSlug;
+  tight?: boolean;
 }) {
   return (
-    <Box className={classes.header}>
+    <Box className={classes.header} data-tight={tight || undefined}>
       <Group justify="space-between" align="flex-start" gap="md" wrap="wrap">
         {title ? (
           <div className={classes.titleCol}>

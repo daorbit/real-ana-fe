@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useLocation, useNavigate, type Location } from "react-router-dom";
-import { closeSettings, openSettings, openSettingsPath, useOpenSettingsSection } from "@/app/settingsDialog";
+import { closeSettings, leaveSettings, openSettings, openSettingsPath, useOpenSettingsSection } from "@/app/settingsDialog";
 import { settingsTarget } from "@/features/auth/components/settings/settingsSections";
 import { useSettingsLinks } from "./useSettingsLinks";
 
@@ -33,7 +33,7 @@ export function SettingsOverlay({ location }: { location: Location | null }) {
 
   return (
     <Suspense fallback={null}>
-      <SettingsDialog section={section} onSelect={openSettings} onClose={closeSettings} />
+      <SettingsDialog section={section} onSelect={openSettings} onLeave={leaveSettings} />
     </Suspense>
   );
 }

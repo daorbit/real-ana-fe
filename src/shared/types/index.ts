@@ -1716,6 +1716,41 @@ export type ScrollBucket = {
 /** `day` is 0–6 from Sunday, `hour` is 0–23. */
 export type HeatCell = { day: number; hour: number; count: number };
 
+export type HomeVisit = {
+  id: string;
+  at: string;
+  country: string;
+  source: string;
+  page: string;
+  views: number;
+};
+
+export type HomeHour = { hour: number; country: string; visitors: number };
+
+export type HomeDay = {
+  hour: number;
+  visitors: number;
+  previousVisitors: number;
+  hours: HomeHour[];
+  pages: { key: string; visitors: number; stayed: number; sources: string[] }[];
+  sources: { key: string; visitors: number; stayed: number; pages: string[] }[];
+  latest: HomeVisit[];
+};
+
+export type HomeWeekTotals = { visitors: number; pageviews: number; visitMs: number; bounceRate: number };
+
+export type HomeWeekDay = HomeWeekTotals & { date: string };
+
+export type HomeWeek = {
+  totals: HomeWeekTotals;
+  previous: HomeWeekTotals;
+  days: HomeWeekDay[];
+  previousDays: HomeWeekDay[];
+  hours: HeatCell[];
+  devices: Bucket[];
+  visitorSplit: VisitorSplit;
+};
+
 export type LandingBucket = {
   key: string;
   /** Sessions that started here. */

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useState } from "react";
-import { openSettingsPath } from "@/app/settingsDialog";
+import { leaveSettings, openSettingsPath } from "@/app/settingsDialog";
 import { useNavigate } from "react-router-dom";
 import { useWorkspace } from "@/features/workspace/context";
 import { useNotes } from "@/features/notes";
@@ -31,7 +31,7 @@ export function CommandPalette() {
       if (target && target._id !== active?._id) setActive(target._id);
     },
     go: (to) => {
-      if (!openSettingsPath(to)) navigate(to);
+      if (!openSettingsPath(to)) leaveSettings(() => navigate(to));
     },
   });
 

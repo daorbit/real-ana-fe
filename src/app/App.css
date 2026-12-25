@@ -2193,6 +2193,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 .auth-mobile-brand .wordmark { display: none; }
 
 .auth-mobile-mark {
+  background: #fff;
   border-radius: 16px;
   box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
 }

@@ -44,7 +44,7 @@ const SOURCE_NAMES: [RegExp, string][] = [
 
 const PAID_MEDIUM = /^(cpc|ppc|paid|paid[-_ ]?social|paid[-_ ]?search|cpm|cpv|display|ads?|sponsored)$/i;
 
-function sourceName(source: string): string {
+export function sourceName(source: string): string {
   const host = source.toLowerCase().replace(/^(www|l|m|lm)\./, "");
   const byHost = HOST_NAMES.find(([pattern]) => pattern.test(host));
   if (byHost) return byHost[1];

@@ -19,7 +19,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  max-width: 360px;
+  max-width: min(360px, 100%);
   height: 30px;
   padding: 0 4px 0 12px;
   border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
@@ -53,6 +53,7 @@
 }
 
 .popover {
+  max-width: calc(100vw - 24px);
   border: 1px solid var(--border);
   background: var(--surface);
 }

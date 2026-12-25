@@ -3,11 +3,11 @@ import { useTranslation } from "react-i18next";
 import { Stat } from "./Stat";
 import classes from "./Workspaces.module.css";
 
-export function SiteStatusStat({ installed }: { installed: boolean | null }) {
+export function SiteStatusStat({ installed, loading }: { installed: boolean | null; loading: boolean }) {
   const { t } = useTranslation();
   const label = t("workspaces.statStatus");
 
-  if (installed === null) return <Stat label={label} value="—" />;
+  if (installed === null) return <Stat label={label} value="—" loading={loading} />;
 
   return (
     <Stat

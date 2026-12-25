@@ -45,7 +45,7 @@ export function AuthMobileBrand() {
   return (
     <a href={SITE_URL} className="auth-mobile-brand auth-home-link" aria-label="Quantalog home">
       {/* The same mark the sidebar and favicon use. */}
-      <img src="/brand-mark.png" alt="" width={56} height={56} className="auth-mobile-mark" />
+      <img src="/brand-mark.png?v=2" alt="" width={56} height={56} className="auth-mobile-mark" />
       <Wordmark />
     </a>
   );
