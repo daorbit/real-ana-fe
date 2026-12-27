@@ -1,10 +1,8 @@
 import { useMemo, useState } from "react";
 import { SegmentedControl } from "@mantine/core";
-import { Coins } from "lucide-react";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AppShell } from "@/app/AppShell";
 import { ErrorState } from "@/shared/ui/ErrorState";
-import { EmptyState } from "@/shared/ui/EmptyState";
 import { PageHeader } from "@/shared/ui/Page";
 import { PageTabs } from "@/shared/ui/PageTabs";
 import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
@@ -18,6 +16,7 @@ import { RevenueTotals } from "../components/RevenueTotals";
 import { RevenueTable } from "../components/RevenueTable";
 import { RevenueSkeleton } from "../components/RevenueSkeleton";
 import { RevenueNotes } from "../components/RevenueNotes";
+import { RevenueStartBar } from "../components/RevenueStartBar";
 import type { RevenueDays, RevenueDimension } from "../types";
 import classes from "../components/Revenue.module.css";
 
@@ -32,7 +31,8 @@ export default function Revenue() {
   const sample = useMemo(() => (demo ? demoRevenue(days) : null), [demo, days]);
   const data = sample ?? query.currentData;
   const tab = DIMENSION_TABS.find((item) => item.id === dimension) ?? DIMENSION_TABS[0];
-  const empty = data && !data.totals.leads && !data.totals.revenue;
+  const empty = Boolean(data) && !data?.totals.leads && !data?.totals.revenue;
+  const preview = useMemo(() => (empty ? demoRevenue(days) : null), [empty, days]);
 
   return (
     <AppShell>
@@ -54,16 +54,10 @@ export default function Revenue() {
         <ErrorState onRetry={() => void query.refetch()} />
       ) : !data ? (
         <RevenueSkeleton />
-      ) : empty ? (
-        <EmptyState
-          icon={Coins}
-          title="No leads or payments in this period"
-          description="Revenue shows here once your forms collect leads, take payments, or a lead's email gets a paid invoice."
-          action={{ label: "Open Lead capture", to: "/app/lead-capture" }}
-        />
       ) : (
         <div className={classes.page}>
           <RevenueTotals totals={data.totals} currency={data.currency} invoicingOn={data.invoicingOn} />
+          {preview && <RevenueStartBar days={days} />}
           <section className={classes.section} aria-label="Revenue by source">
             <PageTabs
               items={DIMENSION_TABS.map(({ id, label }) => ({ id, label }))}
@@ -73,7 +67,12 @@ export default function Revenue() {
               idPrefix="revenue"
               sticky={false}
             />
-            <RevenueTable rows={data[dimension]} column={tab.column} currency={data.currency} />
+            <RevenueTable
+              rows={(preview ?? data)[dimension]}
+              column={tab.column}
+              currency={data.currency}
+              sample={Boolean(preview)}
+            />
           </section>
           <RevenueNotes data={data} />
         </div>

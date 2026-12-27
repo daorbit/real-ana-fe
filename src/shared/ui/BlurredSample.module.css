@@ -1,0 +1,14 @@
+.sample {
+  min-width: 0;
+  opacity: 0.75;
+  filter: blur(3px);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 48em) {
+  .sample {
+    max-height: 300px;
+    overflow: hidden;
+  }
+}

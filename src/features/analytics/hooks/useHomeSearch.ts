@@ -26,7 +26,7 @@ export function useHomeSearch(workspaceId: string, sites: Site[]) {
   return { source, weeks, loading: source.kind === "loading" || loading, failure, retry };
 }
 
-export type HomeSearch = ReturnType<typeof useHomeSearch>;
+export type HomeSearch = Omit<ReturnType<typeof useHomeSearch>, "retry"> & { retry: () => void };
 
 export function useHomeSearchCountries(source: SearchSource, enabled: boolean): Map<string, number> | null {
   const { demo } = useDemo();

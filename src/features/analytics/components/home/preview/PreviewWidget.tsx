@@ -4,6 +4,7 @@ import { ConnectDataButton } from "@/features/connectData/components/ConnectData
 import { ConnectSourceButton } from "@/features/connectData/components/ConnectSourceButton";
 import type { SourceId } from "@/features/connectData/lib/sources";
 import { usePermissions } from "@/features/workspace/context";
+import { BlurredSample } from "@/shared/ui/BlurredSample";
 import classes from "./preview.module.css";
 
 type Props = { title: string; message: string; source?: SourceId; children: ReactNode };
@@ -21,9 +22,7 @@ export function PreviewWidget({ title, message, source, children }: Props) {
         </div>
         {source ? canConnect(source) && <ConnectSourceButton source={source} /> : canEdit && <ConnectDataButton />}
       </div>
-      <div className={classes.sample} aria-hidden inert>
-        {children}
-      </div>
+      <BlurredSample>{children}</BlurredSample>
     </div>
   );
 }
