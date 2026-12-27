@@ -1,4 +1,5 @@
 import { Text } from "@mantine/core";
+import { ArrowText } from "@/shared/ui/ArrowText";
 import { CodeBlock } from "@/shared/ui/CodeBlock";
 import { InstallCheck } from "@/features/workspace/components/InstallCheck";
 import { getFramework, frameworkLanguage } from "@/features/workspace/frameworks";
@@ -13,7 +14,7 @@ export function WebInstallStep({ form, site, workspaceId }: { form: AddSiteForm;
     <>
       <CreatedBanner title={`${site.name} was created`} hint="Two quick steps and data starts flowing in." />
 
-      <Task n={1} title="Add the snippet to your site" hint={guide.placement}>
+      <Task n={1} title="Add the snippet to your site" hint={<ArrowText text={guide.placement} />}>
         <CodeBlock
           code={guide.code(site.siteId, form.options)}
           filename={guide.filename}

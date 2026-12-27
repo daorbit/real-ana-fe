@@ -956,17 +956,6 @@ export const api = createApi({
       ],
     }),
 
-    generateOnboardingCopy: build.mutation<
-      { readyHeadline: string; readyDescription: string },
-      { workspaceId: string; siteName: string; domain: string; framework: string; purpose: string }
-    >({
-      query: ({ workspaceId, ...body }) => ({
-        url: `/api/workspaces/${workspaceId}/onboarding-ai/copy`,
-        method: "POST",
-        body,
-      }),
-    }),
-
     updateSiteOptions: build.mutation<
       Site,
       { workspaceId: string; siteId: string; options: TrackerOptions }
@@ -3328,7 +3317,6 @@ export const {
   usePublishScheduledPostMutation,
   useGetSitesQuery,
   useCreateSiteMutation,
-  useGenerateOnboardingCopyMutation,
   useUpdateSiteOptionsMutation,
   useUpdateSiteMutation,
   useUploadSiteLogoMutation,
@@ -3386,6 +3374,7 @@ export const {
   useGetGoogleAnalyticsFieldsQuery,
   useGetSearchConsoleStatusQuery,
   useGetSearchConsolePropertiesQuery,
+  useLazyGetSearchConsolePropertiesQuery,
   useLinkSearchConsolePropertyMutation,
   useUnlinkSearchConsolePropertyMutation,
   useDisconnectSearchConsoleMutation,

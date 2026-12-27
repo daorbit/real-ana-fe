@@ -1,60 +1,53 @@
-import type { ReactNode } from "react";
 import { Button } from "@mantine/core";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import s from "./Onboarding.module.css";
 
-/**
- * The actions at the foot of a setup step: Back on the left, the primary
- * action on the right, with an optional quiet secondary beside it.
- *
- * On a phone the row becomes an app-style action bar — Back moves up into the
- * header's chevron (see `Onboarding.tsx`), and the primary button stretches to
- * a full-width thumb target. The styling lives in `Onboarding.module.css`
- * under `.actions`.
- */
-export function StepFooter({
-  onBack,
-  onSubmit,
-  loading,
-  label = "Continue",
-  secondary,
-}: {
-  /** Absent when this is the first screen of the flow. */
+type Props = {
   onBack?: () => void;
-  onSubmit: () => void;
+  backLabel?: string;
+  onSubmit?: () => void;
+  href?: string;
   loading?: boolean;
   label?: string;
-  secondary?: ReactNode;
-}) {
+};
+
+export function StepFooter({ onBack, backLabel, onSubmit, href, loading, label = "Continue" }: Props) {
+  const primary = { className: `auth-btn ${s.actionsPrimary}`, size: "sm" };
+
   return (
     <div className={s.actions}>
       {onBack ? (
         <Button
           className={`auth-btn ${s.actionsBack}`}
+          data-keep={backLabel ? true : undefined}
           size="sm"
           variant="subtle"
           color="gray"
-          leftSection={<ArrowLeft size={14} />}
+          leftSection={backLabel ? undefined : <ArrowLeft size={14} />}
           onClick={onBack}
         >
-          Back
+          {backLabel ?? "Back"}
         </Button>
       ) : (
         <span className={s.actionsBack} />
       )}
-
-      <div className={s.actionsMain}>
-        {secondary}
+      {href && (
         <Button
-          className={`auth-btn ${s.actionsPrimary}`}
-          size="sm"
-          loading={loading}
-          onClick={onSubmit}
-          rightSection={<ArrowRight size={15} />}
+          {...primary}
+          component="a"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          rightSection={<ExternalLink size={15} />}
         >
           {label}
         </Button>
-      </div>
+      )}
+      {onSubmit && (
+        <Button {...primary} loading={loading} onClick={onSubmit} rightSection={<ArrowRight size={15} />}>
+          {label}
+        </Button>
+      )}
     </div>
   );
 }

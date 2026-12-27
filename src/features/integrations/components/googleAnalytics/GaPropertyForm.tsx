@@ -2,10 +2,9 @@ import { useState } from "react";
 import { Button, TextInput } from "@mantine/core";
 import { ShieldCheck } from "lucide-react";
 import { useSetGoogleAnalyticsPropertyMutation } from "@/app/store";
+import { cleanPropertyId, isPropertyId } from "@/features/integrations/lib/gaPropertyId";
 import { errMessage, notify } from "@/shared/lib/notify";
 import classes from "./GaPropertyForm.module.css";
-
-const PROPERTY_ID = /^\d{4,20}$/;
 
 interface Props {
   workspaceId: string;
@@ -15,8 +14,8 @@ interface Props {
 export function GaPropertyForm({ workspaceId, current }: Props) {
   const [save, { isLoading: saving }] = useSetGoogleAnalyticsPropertyMutation();
   const [value, setValue] = useState(current ?? "");
-  const propertyId = value.trim().replace(/^properties\//, "");
-  const valid = PROPERTY_ID.test(propertyId);
+  const propertyId = cleanPropertyId(value);
+  const valid = isPropertyId(propertyId);
 
   const submit = async () => {
     if (!valid) return;

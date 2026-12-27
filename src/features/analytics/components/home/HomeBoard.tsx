@@ -3,6 +3,7 @@ import { SearchWidgetsProvider } from "@/features/searchConsole/widgets/SearchWi
 import { HomeBreakdown } from "@/features/analytics/components/home/breakdown/HomeBreakdown";
 import { LatestVisitors } from "@/features/analytics/components/home/breakdown/LatestVisitors";
 import { WeekInsights } from "@/features/analytics/components/home/insights/WeekInsights";
+import { HomePreview } from "@/features/analytics/components/home/preview/HomePreview";
 import { HomeStage } from "@/features/analytics/components/home/stage/HomeStage";
 import { WeekTrend } from "@/features/analytics/components/home/trend/WeekTrend";
 import type { HomeLive } from "@/features/analytics/hooks/useHomeLive";
@@ -17,12 +18,13 @@ type Props = {
   day: HomeDay;
   online: HomeLive;
   sites: Site[];
+  empty: boolean;
   live: boolean;
   onlineNow: ReactNode;
   onLiveEnd: () => void;
 };
 
-export function HomeBoard({ workspaceId, day, online, sites, live, onlineNow, onLiveEnd }: Props) {
+export function HomeBoard({ workspaceId, day, online, sites, empty, live, onlineNow, onLiveEnd }: Props) {
   const search = useHomeSearch(workspaceId, sites);
   const selection = useHomeSelection(day, live, onLiveEnd);
   const stage = useRef<HTMLElement>(null);
@@ -48,12 +50,18 @@ export function HomeBoard({ workspaceId, day, online, sites, live, onlineNow, on
           search={search}
           selection={selection}
         />
-        <WeekTrend workspaceId={workspaceId} search={search} />
-        <div className={`${classes.card} ${classes.duo}`}>
-          <HomeBreakdown day={day} search={search} />
-          <LatestVisitors visits={day.latest} online={online.visitorIds} onChoose={showVisit} />
-        </div>
-        <WeekInsights workspaceId={workspaceId} search={search} />
+        {empty ? (
+          <HomePreview />
+        ) : (
+          <>
+            <WeekTrend workspaceId={workspaceId} search={search} />
+            <div className={`${classes.card} ${classes.duo}`}>
+              <HomeBreakdown day={day} search={search} />
+              <LatestVisitors visits={day.latest} online={online.visitorIds} onChoose={showVisit} />
+            </div>
+            <WeekInsights workspaceId={workspaceId} search={search} />
+          </>
+        )}
       </div>
     </SearchWidgetsProvider>
   );

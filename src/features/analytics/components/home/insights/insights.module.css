@@ -12,12 +12,12 @@
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 }
 
-.panels > section {
+.panels section {
   min-width: 0;
   padding: 20px 22px;
 }
 
-.panels > section + section {
+.panels > * + * {
   border-left: 1px solid var(--border);
 }
 
@@ -34,7 +34,7 @@
   font-weight: 600;
 }
 
-.panels > section > p {
+.panels section > p {
   margin: 2px 0 16px;
   color: var(--muted);
   font-size: 13.5px;
@@ -174,14 +174,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .panels > section + section {
+  .panels > * + * {
     border-top: 1px solid var(--border);
     border-left: 0;
   }
 }
 
 @media (max-width: 48em) {
-  .panels > section {
+  .panels section {
     padding: 18px 16px;
   }
 

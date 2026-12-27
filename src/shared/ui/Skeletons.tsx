@@ -8,9 +8,7 @@ const SOCIAL_POSTS = brickRows(4, 132);
 
 const REPORTS: BrickRow[] = [{ height: 132, cols: 3 }, ...brickRows(3, 112)];
 
-const PLANS_GRID: BrickRow[] = [{ height: 48 }, { height: 560, cols: 3 }];
-
-const BILLING: BrickRow[] = [{ height: 120 }, { height: 44 }, ...PLANS_GRID];
+const BILLING: BrickRow[] = [{ height: 120 }, { height: 44 }, { height: 48 }, { height: 560, cols: 3 }];
 
 const BRANDING: BrickRow[] = [{ height: 210 }, { height: 130 }];
 
@@ -42,10 +40,6 @@ export function SocialPostsSkeleton() {
 
 export function ReportsSkeleton() {
   return <Bricks rows={REPORTS} label="Loading reports" />;
-}
-
-export function PlansGridSkeleton() {
-  return <Bricks rows={PLANS_GRID} label="Loading plans" />;
 }
 
 export function BillingSkeleton() {

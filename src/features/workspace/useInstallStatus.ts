@@ -52,7 +52,10 @@ export function useInstallCheck(workspaceId: string, siteId: string, autoStart =
   const [elapsed, setElapsed] = useState(0);
   const timers = useRef<{ poll?: number; tick?: number; giveUp?: number }>({});
 
+  const run = useRef(0);
+
   const stop = useCallback(() => {
+    run.current += 1;
     window.clearInterval(timers.current.poll);
     window.clearInterval(timers.current.tick);
     window.clearTimeout(timers.current.giveUp);
@@ -70,11 +73,14 @@ export function useInstallCheck(workspaceId: string, siteId: string, autoStart =
 
   const start = useCallback(async () => {
     stop();
+    const current = run.current;
     setElapsed(0);
     setPhase("listening");
 
     // Already receiving traffic? Resolve immediately.
-    if (await check()) {
+    const installed = await check();
+    if (run.current !== current) return;
+    if (installed) {
       setPhase("installed");
       return;
     }
@@ -82,7 +88,7 @@ export function useInstallCheck(workspaceId: string, siteId: string, autoStart =
     timers.current.tick = window.setInterval(() => setElapsed((e) => e + 1), 1000);
 
     timers.current.poll = window.setInterval(async () => {
-      if (await check()) {
+      if ((await check()) && run.current === current) {
         stop();
         setPhase("installed");
       }
@@ -98,6 +104,11 @@ export function useInstallCheck(workspaceId: string, siteId: string, autoStart =
     }, LISTEN_MS);
   }, [check, stop]);
 
+  const cancel = useCallback(() => {
+    stop();
+    setPhase("idle");
+  }, [stop]);
+
   useEffect(() => {
     if (autoStart) start();
     return stop;
@@ -107,5 +118,5 @@ export function useInstallCheck(workspaceId: string, siteId: string, autoStart =
   const secondsLeft = Math.max(0, Math.round(LISTEN_MS / 1000) - elapsed);
   const progress = Math.min(100, (elapsed / (LISTEN_MS / 1000)) * 100);
 
-  return { phase, start, secondsLeft, progress };
+  return { phase, start, cancel, secondsLeft, progress };
 }

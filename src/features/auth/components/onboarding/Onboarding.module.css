@@ -1,273 +1,46 @@
-/* First-run setup.
- *
- * Editorial, not decorative. The screen is read while being typed into, so the
- * design is carried by type, measure and one hairline — not by colour washes,
- * gradients or motion. Two rules hold the whole thing together:
- *
- *   1. One flat ground. No gradient blobs behind the content: a wash under
- *      body text lowers its contrast for decoration nobody asked for, and the
- *      corner-glow is the most legible mark of a generated layout there is.
- *   2. Accent appears once per screen, on the thing being acted on. Spent on
- *      an eyebrow, a rule and a dot as well, it stops meaning anything.
- *
- * Structure, top to bottom: a fixed bar carrying the wordmark, a numeric step
- * counter and a hairline progress rule; the step in a centred column; actions
- * at the foot. Only the middle scrolls.
- */
-
 .shell {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  height: 100vh;
-  height: 100dvh;
-  /* The viewport never scrolls — only `.body` does. Also clips the wash,
-     which is inset past the shell's edges on every side. */
-  overflow: hidden;
-  max-width: 100%;
-
-  /* The ground under the wash — the app's own, so the hand-off from the last
-     step into the dashboard is not a change of background. */
-  background: #000000;
   --onb-ground: #000000;
-
   --onb-ink: #f5f5f7;
   --onb-ink-dim: #a1a1a6;
-  /* A third weight, for the counter and other asides that should read below
-     the lede rather than level with it. */
   --onb-ink-faint: #86868b;
   --onb-line: rgba(255, 255, 255, 0.1);
-  /* Slightly stronger than `--onb-line`: what a field or a selected tile is
-     drawn with, where the edge is the control rather than a divider. */
   --onb-edge: rgba(255, 255, 255, 0.16);
   --onb-raise: transparent;
+  position: relative;
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--onb-ground);
 }
 
 :global([data-mantine-color-scheme="light"]) .shell {
-  background: #fbfbfd;
-  --onb-ground: #fbfbfd;
-
+  --onb-ground: var(--canvas);
   --onb-ink: #1f2937;
   --onb-ink-dim: #6b7280;
-  --onb-ink-faint: #9ca3af;
-  --onb-line: rgba(0, 0, 0, 0.1);
-  --onb-edge: rgba(0, 0, 0, 0.18);
-  --onb-raise: transparent;
+  --onb-ink-faint: #6b7280;
+  --onb-line: #e5e7eb;
+  --onb-edge: #d1d5db;
 }
 
-
-.wash {
-  display: none;
-}
-
-/* The body sits above the wash. The bar is already `position: relative` for
-   the progress rule's sake and takes its `z-index` in its own rule below. */
-.body {
-  position: relative;
-  z-index: 1;
-}
-
-/* ----------------------------------------------------------- rail + main --- */
-
-/* Everything right of the rail: the phone/tablet bar, a wide step's heading,
-   and the scrolling body. */
 .main {
+  --auth-solid: var(--cta);
+  --auth-solid-ink: var(--cta-fg);
+  --auth-solid-hover: var(--cta-hover);
   position: relative;
-  z-index: 1;
+  display: flex;
   flex: 1;
+  flex-direction: column;
   min-width: 0;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
 }
 
-/* The step list down the left on desktop. Below 62em the bar across the top
-   carries progress instead, and the rail is hidden. */
-.rail {
-  position: relative;
-  z-index: 1;
-  flex: 0 0 300px;
-  display: none;
-  flex-direction: column;
-  gap: 2rem;
-  padding: 1.6rem 1.5rem 1.5rem;
-  border-right: 1px solid var(--onb-line);
-  background: var(--onb-raise);
-  overflow-y: auto;
-}
-
-@media (min-width: 62em) {
-  .rail {
-    display: none;
-  }
-}
-
-.railBrand {
-  flex-shrink: 0;
-}
-
-.railIntro {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.railTitle {
-  font-size: 0.9063rem;
-  font-weight: 600;
-  color: var(--onb-ink);
-}
-
-.railMeta {
-  font-size: 0.7688rem;
-  color: var(--onb-ink-faint);
-  font-variant-numeric: tabular-nums;
-}
-
-.railList {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.railItem {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 9px 10px;
-  border-radius: 10px;
-}
-
-/* The line joining one marker to the next. */
-.railItem:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 21px;
-  top: 34px;
-  bottom: -9px;
-  width: 1px;
-  background: var(--onb-line);
-}
-
-.railItem[data-state="done"]:not(:last-child)::after {
-  background: color-mix(in srgb, var(--accent) 45%, var(--onb-line));
-}
-
-.railItem[data-state="current"] {
-  background: color-mix(in srgb, var(--onb-ink) 5%, transparent);
-}
-
-.railMarker {
-  position: relative;
-  z-index: 1;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  border: 1px solid var(--onb-edge);
-  background: var(--onb-ground);
-  color: var(--onb-ink-faint);
-  font-size: 11px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.railItem[data-state="done"] .railMarker {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-}
-
-.railItem[data-state="current"] .railMarker {
-  border-color: var(--accent);
-  color: var(--onb-ink);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
-}
-
-.railText {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-  padding-top: 2px;
-}
-
-.railLabel {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--onb-ink-dim);
-}
-
-.railItem[data-state="current"] .railLabel {
-  font-weight: 600;
-  color: var(--onb-ink);
-}
-
-.railItem[data-state="done"] .railLabel {
-  color: var(--onb-ink);
-}
-
-.railHint {
-  font-size: 0.75rem;
-  color: var(--onb-ink-faint);
-}
-
-.railFoot {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding-top: 1rem;
-  border-top: 1px solid var(--onb-line);
-}
-
-.railSkip {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--onb-ink-dim);
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.railSkip:hover {
-  color: var(--onb-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.railSkip:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.railNote {
-  font-size: 0.75rem;
-  color: var(--onb-ink-faint);
-}
-
-/* ------------------------------------------------------------------ bar --- */
-
-/* Holds the wordmark, the step counter, and the skip link. The bar's own
-   bottom border doubles as the track for the progress rule below. */
 .bar {
-  /* Relative for the progress rule, which is absolutely positioned against
-     it; the z-index lifts the whole bar clear of the corner wash. */
   position: relative;
   z-index: 1;
-  flex-shrink: 0;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
@@ -275,16 +48,25 @@
   border-bottom: 1px solid var(--onb-line);
 }
 
-.barEnd {
+.barStart {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  flex-shrink: 0;
-
-  min-width: 7rem;
-  justify-content: flex-end;
+  min-width: 0;
 }
 
+.barEnd {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 7rem;
+}
+
+.barBack,
+.segments,
+.skipShort {
+  display: none;
+}
 
 .progress {
   display: flex;
@@ -293,188 +75,111 @@
   min-width: 0;
 }
 
-/* Tabular figures: without them the counter reflows by a pixel or two on each
-   step as digit widths change, and the label beside it twitches. */
 .progressCount {
+  flex-shrink: 0;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--onb-ink-faint);
   font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
+  color: var(--onb-ink-faint);
 }
 
 .progressLabel {
+  overflow: hidden;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: -0.005em;
-  color: var(--onb-ink);
   white-space: nowrap;
-  overflow: hidden;
   text-overflow: ellipsis;
+  color: var(--onb-ink);
 }
 
 .progressRule {
   position: absolute;
-  left: 0;
   bottom: -1px;
+  left: 0;
+  width: 50%;
   height: 1px;
   background: var(--accent);
-  /* Wide steps and short ones change the fill by different amounts; the ease
-     keeps every jump reading as the same gesture. */
   transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.progressRule[data-last] {
+  width: 100%;
+}
 
 .body {
+  position: relative;
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  justify-content: safe center;
   min-height: 0;
-  overflow-y: auto;
-  /* Vertical only. The sticky footer's backdrop is pulled wider than the
-     column on purpose, and without this that overflow becomes a horizontal
-     scrollbar across the whole step. */
+  padding: 4.5rem 1.75rem;
   overflow-x: hidden;
+  overflow-y: auto;
   overscroll-behavior: contain;
-
-  padding: 4.5rem 1.75rem 0;
   scrollbar-width: thin;
   scrollbar-color: var(--onb-line) transparent;
 }
 
-.bodyCentred {
-  display: flex;
-  flex-direction: column;
-  justify-content: safe center;
-  padding-bottom: 4.5rem;
+.body::-webkit-scrollbar {
+  width: 8px;
 }
 
-/* Only bites once there is room to give away: on a short viewport the margin
-   collapses to nothing and the step simply fills the screen. */
-@media (min-height: 44em) {
-  .bodyCentred .column {
-    margin-bottom: 7vh;
-  }
-}
-.body::-webkit-scrollbar { width: 8px; }
 .body::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: var(--onb-line);
 }
 
-/* Single column, capped at a comfortable measure. Wide steps opt out. */
 .column {
   width: 100%;
   max-width: 480px;
   margin-inline: auto;
 }
 
-
-.columnWide {
-  max-width: 720px;
+.column[data-wide] {
+  max-width: 660px;
 }
 
+.above {
+  display: flex;
+  margin-bottom: 1.5rem;
+}
 
+@media (min-height: 44em) {
+  .column {
+    margin-bottom: 7vh;
+  }
+}
 
 .title {
-
+  margin: 0;
   font-size: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
   font-weight: 600;
   line-height: 1.08;
-  /* Tightens as the size grows — the usual optical correction; left at the
-     small-size value a 2.35rem heading looks loose. */
   letter-spacing: -0.035em;
-  color: var(--onb-ink);
-  margin: 0;
   text-wrap: balance;
+  color: var(--onb-ink);
 }
 
 .lede {
+  max-width: 44ch;
+  margin: 0.8rem 0 0;
   font-size: 1.0313rem;
   line-height: 1.5;
-  color: var(--onb-ink-dim);
-  margin: 0.8rem 0 0;
-  /* Shorter than the old 52ch. The lede is one sentence of orientation, and a
-     measure wider than the form under it makes the pair read as two columns
-     that failed to line up. */
-  max-width: 44ch;
   text-wrap: pretty;
+  color: var(--onb-ink-dim);
 }
 
-/* The gap between the head and the step's controls. Was an inline style on a
-   wrapper div; it belongs here with the rest of the rhythm. */
 .controls {
   margin-top: 2.25rem;
 }
 
-/* ----------------------------------------------------------------- foot --- */
-
-/* Directly under the step's own content, inside the centred column — not a bar
-   across the foot of the viewport. Pinned there it sat a long way below a short
-   form, with dead space between the last field and the button that submits it.
- *
- * No top border: the actions are the end of the column, not a separate region,
- * and a rule above them boxed every short step into a card it never needed. */
 .foot {
   margin-top: 2.25rem;
 }
 
-/* Sticky on the steps tall enough to scroll: the button rides the bottom of
-   the viewport while there is more content below, then settles into place at
-   the end. Without this the only way to reach Continue on the framework step
-   is to scroll past the whole grid.
- *
- * The backdrop has to reach the full width of the screen, not just the column,
- * or tiles scroll through the gutters either side of it — hence the
- * viewport-wide pseudo-element rather than a background on the bar itself.
- * Opaque, not translucent: content sliding under a blurred bar reads as a
- * rendering fault. */
-.footSticky {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  margin-top: 2.25rem;
-  /* Generous top padding: it is the run-up the backdrop's fade needs. With
-     the old hairline-and-solid-fill the bar could be tight to the button;
-     a gradient given only a few pixels to resolve in is just a hard edge
-     again. */
-  padding: 2.25rem 0 calc(1rem + env(safe-area-inset-bottom, 0px));
-}
-
-/* Pulled well past the column on both sides so the backdrop reaches the edges
-   of the screen. A generous fixed figure rather than viewport units: `100vw`
-   counts the vertical scrollbar's width, so `-50vw` overflows the page and
-   adds a horizontal scrollbar. `.body` clips the overhang.
- *
- * Opaque at the foot, fading up: solid all the way to its top edge, the bar
- * cut a hard horizontal line straight through the bottom-right corner of the
- * wash. The fade hides that seam and gives content a gradient to disappear
- * into as it scrolls under, rather than vanishing at a line. */
-.footSticky::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  /* Past the container's own bottom edge, so no sliver of content shows
-     between the bar and the foot of the screen at any scroll position. */
-  bottom: -1px;
-  left: -50rem;
-  right: -50rem;
-  z-index: -1;
-  /* Fades from the ground colour at zero alpha rather than from the keyword
-     `transparent`: in sRGB that keyword is transparent *black*, so over a
-     light background the gradient dips through grey on its way up — the grey
-     smear this is meant to avoid. Mixing the ground with itself keeps the hue
-     fixed and moves only the alpha, and it tracks `--bg` for free. */
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--onb-ground), transparent 100%) 0%,
-    var(--onb-ground) 40%
-  );
-}
-
-/* -------------------------------------------------------------- actions --- */
-
-/* `StepFooter`'s row: Back at one end, the primary action (and an optional
-   quiet secondary) at the other. */
 .actions {
   display: flex;
   align-items: center;
@@ -482,56 +187,21 @@
   gap: 0.75rem;
 }
 
-.actionsMain {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
+:global(.onb-form) .actionsBack:global(.auth-btn.mantine-Button-root[data-variant="subtle"]) {
+  background: color-mix(in srgb, var(--onb-ink) 7%, transparent);
+  color: var(--onb-ink);
 }
 
-/* Phone-only pieces of the bar, hidden until the breakpoint below. */
-.barStart {
-  display: flex;
-  align-items: center;
-  min-width: 0;
+:global(.onb-form) .actionsBack:global(.auth-btn.mantine-Button-root[data-variant="subtle"]):hover {
+  background: color-mix(in srgb, var(--onb-ink) 11%, transparent);
 }
-.barBack,
-.segments,
-.skipShort {
-  display: none;
-}
-
-/* ------------------------------------------------------------ responsive --- */
 
 @media (max-width: 62em) {
-  /* The step's name goes; the counter stays. Reversed from the old stepper,
-     which dropped its labels and kept eight anonymous dots — the label is the
-     half that carries meaning, so on a narrow bar it is the half worth the
-     room, and the counter is short enough to keep both. */
-  .progressLabel { max-width: 12ch; }
+  .progressLabel {
+    max-width: 14ch;
+  }
 }
 
-@media (max-width: 48em) {
-  .bar { padding: 0.85rem 1.1rem; gap: 1rem; }
-  .barEnd { min-width: 0; }
-  .body { padding: 2.5rem 1.25rem 0; }
-  .bodyCentred { padding-bottom: 2.5rem; }
-  .progressLabel { display: none; }
-  .lede { font-size: 0.9063rem; }
-  .controls { margin-top: 1.75rem; }
-  .foot, .footSticky { margin-top: 1.75rem; }
-}
-
-/* ------------------------------------------------------------ phone app --- */
-
-/* Below a tablet the flow stops being a centred web form and behaves like a
- * native setup screen:
- *
- *   - a navigation bar with a back chevron, one pill per step, and Skip;
- *   - content starting at the top, not floating in the middle of the screen;
- *   - the primary action pinned to the bottom as a full-width thumb target,
- *     clear of the home indicator.
- */
 @media (max-width: 48em) {
   .bar {
     display: grid;
@@ -541,30 +211,42 @@
     border-bottom: 0;
   }
 
-  .barBrand { display: none; }
+  .barBrand,
+  .skipLong,
+  .progressCount,
+  .progressLabel,
+  .progressRule,
+  .actionsBack:not([data-keep]) {
+    display: none;
+  }
+
   .barBack {
     display: inline-flex;
     width: 40px;
     height: 40px;
   }
-  .barEnd {
-    min-width: 40px;
-    justify-content: flex-end;
-  }
-  .skipLong { display: none; }
-  .skipShort { display: inline; font-weight: 600; }
 
-  .progress { justify-content: center; }
-  .progressCount,
-  .progressLabel,
-  .progressRule { display: none; }
+  .barEnd {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .skipShort {
+    display: inline;
+    font-weight: 600;
+  }
+
+  .progress {
+    justify-content: center;
+  }
 
   .segments {
     display: flex;
     gap: 4px;
     width: 100%;
-    max-width: 240px;
+    max-width: 160px;
   }
+
   .segment {
     flex: 1;
     height: 4px;
@@ -572,85 +254,54 @@
     background: var(--onb-edge);
     transition: background-color 300ms ease;
   }
-  .segment[data-state="done"],
-  .segment[data-state="current"] {
+
+  .segment[data-reached] {
     background: var(--accent);
   }
 
-  /* Top-aligned, and a flex column so the actions can sink to the bottom of
-     a short step instead of sitting straight under its last field. */
-  .body,
-  .bodyCentred {
-    display: flex;
-    flex-direction: column;
+  .body {
     justify-content: flex-start;
     padding: 1.25rem 1.25rem 0;
   }
+
   .column {
-    flex: 1;
     display: flex;
+    flex: 1 0 auto;
     flex-direction: column;
+    margin-bottom: 0;
   }
-  .bodyCentred .column { margin-bottom: 0; }
 
-  .title { font-size: 1.6563rem; }
-  .lede { font-size: 0.9063rem; margin-top: 0.5rem; }
-  .controls { margin-top: 1.5rem; }
-
-  /* The profile step carries its own Continue inside its form; let that
-     form fill the column so the button can sink to the foot as well. */
-  .controls:has(.actionsBar) {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+  .title {
+    font-size: 1.75rem;
   }
-  .controls:has(.actionsBar) > * { flex: 1; }
 
-  .foot,
-  .footSticky,
-  .actionsBar {
+  .lede {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .controls {
+    margin-top: 1.75rem;
+    padding-bottom: 1rem;
+  }
+
+  .foot {
     position: sticky;
     bottom: 0;
     z-index: 2;
-    margin-top: auto;
-    padding: 1.5rem 0 calc(1rem + env(safe-area-inset-bottom, 0px));
+    margin: auto -1.25rem 0;
+    padding: 0.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    background: var(--onb-ground);
   }
-  .foot::before,
-  .actionsBar::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: -1px;
-    left: -50rem;
-    right: -50rem;
-    z-index: -1;
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--bg, #0b0c0e), transparent 100%) 0%,
-      var(--bg, #0b0c0e) 45%
-    );
-  }
-  /* Spacing between the last control and the bar, which `margin-top: auto`
-     would otherwise collapse to nothing on a step that fills the screen. */
-  .controls { padding-bottom: 0.5rem; }
 
-  /* Back lives in the header now; the bar is the forward action alone. */
-  .actionsBack { display: none; }
-  .actionsMain { flex: 1; }
   .actionsPrimary {
     flex: 1;
-    height: 44px;
-    border-radius: 10px;
-    font-size: 0.9063rem;
   }
 }
 
-@media (max-width: 48em) and (prefers-reduced-motion: reduce) {
-  .segment { transition: none; }
-}
-
-/* ------------------------------------------------------------ reduced motion */
-
 @media (prefers-reduced-motion: reduce) {
-  .progressRule { transition: none; }
+  .progressRule,
+  .segment {
+    transition: none;
+  }
 }

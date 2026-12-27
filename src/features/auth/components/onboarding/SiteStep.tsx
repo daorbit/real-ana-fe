@@ -3,7 +3,6 @@ import {
   Check, Lock, Building2, PenLine, Boxes, ShoppingCart, Megaphone,
   UserRound, BookText, Rocket, Wrench, MoreHorizontal,
 } from "lucide-react";
-import { StepFooter } from "./StepFooter";
 import f from "./FormSteps.module.css";
 
 
@@ -124,14 +123,4 @@ export function SiteStepBody({
       </div>
     </div>
   );
-}
-
-export function SiteStepFooter({
-  onBack,
-  onSubmit,
-}: {
-  onBack: () => void;
-  onSubmit: () => void;
-}) {
-  return <StepFooter onBack={onBack} onSubmit={onSubmit} />;
 }

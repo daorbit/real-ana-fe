@@ -8,13 +8,13 @@ import { useAuth } from "@/features/auth/context";
 import { useLinkedInReturn } from "@/features/analytics";
 import { OnlineNow } from "@/features/analytics/components/home/OnlineNow";
 import { HomeSkeleton } from "@/features/analytics/components/home/HomeSkeleton";
-import { HomeBoard, preloadHome } from "@/features/analytics/components/home/lazyHome";
+import { HomeBoard, SourceHome, preloadHome } from "@/features/analytics/components/home/lazyHome";
 import { useHomeDay } from "@/features/analytics/hooks/useHomeDay";
 import { useHomeLive } from "@/features/analytics/hooks/useHomeLive";
 import { homeGreeting } from "@/features/analytics/lib/homeGreeting";
+import { ConnectDataButton } from "@/features/connectData/components/ConnectDataButton";
 import { useSites } from "@/features/workspace";
-import { SetupScreen } from "@/features/workspace/components/setup/SetupScreen";
-import { useWorkspace } from "@/features/workspace/context";
+import { usePermissions, useWorkspace } from "@/features/workspace/context";
 import { setupStateFor } from "@/features/workspace/setupState";
 import { DOCS_SLUGS } from "@/shared/lib/docsSlugs";
 import { useTitle } from "@/shared/lib/useTitle";
@@ -26,6 +26,7 @@ import { RefreshButton } from "@/shared/ui/Refresh";
 export default function Home() {
   useTitle("Home");
   const { active, loading } = useWorkspace();
+  const { canEdit } = usePermissions();
   const { user } = useAuth();
   const dispatch = useDispatch();
 
@@ -35,7 +36,7 @@ export default function Home() {
   const workspaceId = active?._id;
   const { day, failed, refresh, refreshing, lastUpdated } = useHomeDay(workspaceId);
   const { online, refetch: refetchLive } = useHomeLive(workspaceId);
-  const { sites, lastUpdated: sitesLoadedAt, refresh: refreshSites } = useSites(workspaceId);
+  const { sites, lastUpdated: sitesLoadedAt } = useSites(workspaceId);
   const [liveFor, setLiveFor] = useState<string | null>(null);
   const live = Boolean(workspaceId) && liveFor === workspaceId;
   const endLive = useCallback(() => setLiveFor(null), []);
@@ -51,20 +52,31 @@ export default function Home() {
     <OnlineNow online={online} active={live} onToggle={() => setLiveFor(live ? null : (workspaceId ?? null))} />
   );
 
+  const canConnect = Boolean(setup) && canEdit;
+  const title = homeGreeting(user?.firstName ?? "");
+
   const toolbar = (
-    <Box visibleFrom="sm">
-      <PageHeader
-        title={homeGreeting(user?.firstName ?? "")}
-        docsPath={DOCS_SLUGS.overview}
-        tight
-        actions={
-          <>
-            {onlineNow}
-            <RefreshButton onRefresh={refreshAll} refreshing={refreshing} lastUpdated={lastUpdated} />
-          </>
-        }
-      />
-    </Box>
+    <>
+      <Box visibleFrom="sm">
+        <PageHeader
+          title={title}
+          docsPath={DOCS_SLUGS.overview}
+          tight
+          actions={
+            <>
+              {canConnect && <ConnectDataButton h={36} px="sm" />}
+              {onlineNow}
+              <RefreshButton onRefresh={refreshAll} refreshing={refreshing} lastUpdated={lastUpdated} />
+            </>
+          }
+        />
+      </Box>
+      {canConnect && (
+        <Box hiddenFrom="sm" mb="sm">
+          <ConnectDataButton h={44} fullWidth />
+        </Box>
+      )}
+    </>
   );
 
   if (active && !day && failed) {
@@ -103,10 +115,36 @@ export default function Home() {
     );
   }
 
+  const board = (
+    <Suspense fallback={<HomeSkeleton />}>
+      <HomeBoard
+        key={active._id}
+        workspaceId={active._id}
+        day={day}
+        online={online}
+        sites={sites}
+        empty={Boolean(setup)}
+        live={live}
+        onlineNow={onlineNow}
+        onLiveEnd={endLive}
+      />
+    </Suspense>
+  );
+
   if (setup) {
+    const loading = (
+      <>
+        {toolbar}
+        <HomeSkeleton />
+      </>
+    );
     return (
       <AppShell>
-        <SetupScreen state={setup} workspaceId={active._id} onVerified={() => void refreshSites()} />
+        <Suspense fallback={loading}>
+          <SourceHome key={active._id} workspaceId={active._id} sites={sites} title={title} toolbar={toolbar}>
+            {board}
+          </SourceHome>
+        </Suspense>
       </AppShell>
     );
   }
@@ -114,18 +152,7 @@ export default function Home() {
   return (
     <AppShell>
       {toolbar}
-      <Suspense fallback={<HomeSkeleton />}>
-        <HomeBoard
-          key={active._id}
-          workspaceId={active._id}
-          day={day}
-          online={online}
-          sites={sites}
-          live={live}
-          onlineNow={onlineNow}
-          onLiveEnd={endLive}
-        />
-      </Suspense>
+      {board}
     </AppShell>
   );
 }

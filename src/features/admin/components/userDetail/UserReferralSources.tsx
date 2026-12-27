@@ -1,4 +1,4 @@
-import { REFERRAL_OPTIONS } from "@/features/auth/components/onboarding/ReferralStep";
+import { REFERRAL_OPTIONS } from "@/features/admin/lib/referralOptions";
 import type { ReferralSource } from "@/shared/types";
 import classes from "./userDetail.module.css";
 

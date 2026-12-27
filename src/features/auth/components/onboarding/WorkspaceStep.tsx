@@ -1,58 +1,80 @@
+import { useState } from "react";
 import { BarChart3, Share2, Users } from "lucide-react";
+import * as v from "@/shared/lib/validate";
+import { BigField } from "./BigField";
+import { SetupPanel } from "./SetupPanel";
 import { StepFooter } from "./StepFooter";
 import f from "./FormSteps.module.css";
 
 const WHY = [
-  {
-    icon: BarChart3,
-    term: "Everything in one place",
-    gloss: "Analytics, forms, SEO and scheduling",
-  },
-  {
-    icon: Users,
-    term: "Scoped access",
-    gloss: "Invite teammates to just this workspace",
-  },
-  {
-    icon: Share2,
-    term: "Switch any time",
-    gloss: "Move between workspaces from the sidebar",
-  },
+  { icon: BarChart3, term: "Everything in one place", gloss: "Analytics, forms, SEO and scheduling" },
+  { icon: Users, term: "Scoped access", gloss: "Invite teammates to just this workspace" },
+  { icon: Share2, term: "Switch any time", gloss: "Move between workspaces from the sidebar" },
 ];
 
-/** Title and lede live on the shell — this is the step's controls only. */
-export function WorkspaceStepBody({
-  wsName,
-  wsError,
-  onChange,
-  onSubmit,
-}: {
-  wsName: string;
-  wsError: string | null;
-  onChange: (v: string) => void;
-  onSubmit: () => void;
-}) {
+const checkName = v.all(v.required("Workspace name"), v.maxLength("Workspace name", 60));
+
+type Props = {
+  initialName: string;
+  initialDomain: string;
+  saving: boolean;
+  onSubmit: (name: string, domain: string) => void;
+};
+
+export function WorkspaceStep({ initialName, initialDomain, saving, onSubmit }: Props) {
+  const [name, setName] = useState(initialName);
+  const [domain, setDomain] = useState(initialDomain);
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [domainError, setDomainError] = useState<string | null>(null);
+
+  const submit = () => {
+    if (saving) return;
+    const badName = checkName(name);
+    const badDomain = domain.trim() ? v.domain(domain) : null;
+    setNameError(badName);
+    setDomainError(badDomain);
+    if (!badName && !badDomain) onSubmit(name.trim(), v.normalizeDomain(domain));
+  };
+
   return (
-    <div>
-      <div>
-        <label className={f.eyebrow} htmlFor="onb-ws-name">
-          Workspace name
-        </label>
-        <input
+    <SetupPanel
+      title="Name your workspace"
+      lede="A workspace holds your sites, forms and reports together. Usually your company, or one client."
+      footer={<StepFooter onSubmit={submit} loading={saving} />}
+    >
+      <div className={f.bigFields}>
+        <BigField
           id="onb-ws-name"
-          className={f.bigInput}
+          label="Workspace name"
           placeholder="Acme Inc"
-          value={wsName}
-          aria-invalid={Boolean(wsError)}
-          aria-describedby="onb-ws-hint"
-          onChange={(e) => onChange(e.currentTarget.value)}
-          onKeyDown={(e) => e.key === "Enter" && onSubmit()}
+          hint="Usually your company or team. You can rename it later."
+          error={nameError}
+          value={name}
           autoComplete="organization"
           data-autofocus
+          onValue={(value) => {
+            setName(value);
+            setNameError(null);
+          }}
+          onEnter={submit}
         />
-        <div id="onb-ws-hint" className={wsError ? f.error : f.hint}>
-          {wsError ?? "Usually your company or team. You can rename it later."}
-        </div>
+        <BigField
+          id="onb-ws-site"
+          label="Website"
+          placeholder="acme.com"
+          hint="Leave it empty if you don't have one yet."
+          error={domainError}
+          value={domain}
+          inputMode="url"
+          autoComplete="url"
+          autoCapitalize="none"
+          spellCheck={false}
+          onValue={(value) => {
+            setDomain(value);
+            setDomainError(null);
+          }}
+          onEnter={submit}
+        />
       </div>
 
       <ul className={f.perks}>
@@ -66,19 +88,6 @@ export function WorkspaceStepBody({
           </li>
         ))}
       </ul>
-    </div>
+    </SetupPanel>
   );
-}
-
-export function WorkspaceStepFooter({
-  loading,
-  onBack,
-  onSubmit,
-}: {
-  loading: boolean;
-  /** Absent on the workspace-only path, where this is the first screen. */
-  onBack?: () => void;
-  onSubmit: () => void;
-}) {
-  return <StepFooter onBack={onBack} onSubmit={onSubmit} loading={loading} />;
 }
