@@ -62,9 +62,13 @@ export function audienceSegments(a: LiveAudience): AudienceSegment[] {
   ];
 }
 
+export function isPerson(v: LiveVisitor): boolean {
+  return v.kind === "human";
+}
+
 export function visitorSegment(v: LiveVisitor): AudienceSegment["key"] {
-  if (v.kind === "human") return v.verified ? "confirmed" : "likely";
-  return v.kind;
+  if (isPerson(v)) return v.verified ? "confirmed" : "likely";
+  return v.kind as Exclude<LiveVisitor["kind"], "human">;
 }
 
 export const SIGNAL_LABEL: Record<string, string> = {

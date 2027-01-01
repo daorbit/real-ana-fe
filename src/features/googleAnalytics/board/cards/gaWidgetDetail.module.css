@@ -1,0 +1,54 @@
+.header {
+  padding: 18px 20px 14px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.titleSlot {
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.body {
+  padding: 0;
+}
+
+.chart,
+.table {
+  display: flex;
+  flex-direction: column;
+  height: 360px;
+}
+
+.chart + .table {
+  height: 320px;
+  border-top: 1px solid var(--border);
+}
+
+.table[data-alone] {
+  height: min(560px, 65vh);
+}
+
+@media (max-width: 48em) {
+  .chart {
+    height: 300px;
+  }
+}

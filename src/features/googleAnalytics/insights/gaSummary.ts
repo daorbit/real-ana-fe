@@ -23,7 +23,7 @@ export function summarySentences(overview: GoogleAnalyticsOverview, filtered: bo
 
   const channel = overview.channels[0];
   if (channel && totals.sessions) {
-    sentences.push(`Most visits came from ${channel.key} (${shareOf(channel.count, totals.sessions)}% of sessions).`);
+    sentences.push(`Most visits came from ${channel.key} (${shareOf(channel.count, totals.sessions)}% of visits).`);
   }
   const page = overview.pages[0];
   if (page) sentences.push(`The most viewed page was ${page.key}, with ${num(page.views)} views.`);

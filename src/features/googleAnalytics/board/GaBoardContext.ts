@@ -7,7 +7,6 @@ export type GaReadySource = Extract<GaSource, { kind: "ready" }>;
 export type GaBoardValue = {
   source: GaReadySource;
   reports: ReturnType<typeof useGaReportsData>;
-  locked?: boolean;
   filterBy?: (dimension: string, value: string) => void;
 };
 

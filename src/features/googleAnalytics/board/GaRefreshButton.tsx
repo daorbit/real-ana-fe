@@ -3,7 +3,7 @@ import { RotateCw } from "lucide-react";
 import { useGaOverviewData, useGaRealtimeData } from "@/features/googleAnalytics/widgets/useGaWidgetData";
 import { useGaBoard } from "@/features/googleAnalytics/board/GaBoardContext";
 import { catalogItemOf, type GaWidgetSpec } from "@/features/googleAnalytics/board/gaWidgetSpec";
-import classes from "@/features/googleAnalytics/board/gaBoard.module.css";
+import classes from "@/features/googleAnalytics/board/cards/gaCard.module.css";
 
 type Refresh = { fetching: boolean; retry: () => void };
 
@@ -13,7 +13,7 @@ function RefreshIcon({ name, fetching, retry }: Refresh & { name: string }) {
       <ActionIcon
         size="md"
         variant="subtle"
-        className={classes.iconButton}
+        className={classes.icon}
         aria-label={`Refresh ${name}`}
         loading={fetching}
         loaderProps={{ size: 12 }}
@@ -45,7 +45,7 @@ function ReportsRefresh({ name }: { name: string }) {
 export function GaRefreshButton({ spec }: { spec: GaWidgetSpec }) {
   const kind = catalogItemOf(spec)?.kind;
   if (!kind) return null;
-  if (kind === "overview" || kind === "time") return <OverviewRefresh name={spec.name} />;
+  if (kind === "time") return <OverviewRefresh name={spec.name} />;
   if (kind === "live") return <RealtimeRefresh name={spec.name} />;
   return <ReportsRefresh name={spec.name} />;
 }

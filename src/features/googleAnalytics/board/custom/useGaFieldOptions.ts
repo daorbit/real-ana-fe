@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import { useGetGoogleAnalyticsFieldsQuery } from "@/app/store/api";
 import { notifyError } from "@/shared/lib/notify";
 import { useDemo } from "@/features/demo/context";
+import { DEMO_GA_FIELDS } from "@/features/demo/demoGoogleAnalyticsFields";
 import type { GoogleAnalyticsField } from "@/shared/types";
 import type { GaField } from "@/features/googleAnalytics/lib/gaCustomReport";
 
@@ -27,8 +28,9 @@ function lookup(fields: GoogleAnalyticsField[]): Map<string, GaField> {
 export function useGaFieldOptions(workspaceId: string) {
   const { demo } = useDemo();
   const query = useGetGoogleAnalyticsFieldsQuery(workspaceId, { skip: demo || !workspaceId });
-  const dimensions = query.data?.dimensions ?? NONE;
-  const metrics = query.data?.metrics ?? NONE;
+  const fields = demo ? DEMO_GA_FIELDS : query.data;
+  const dimensions = fields?.dimensions ?? NONE;
+  const metrics = fields?.metrics ?? NONE;
 
   useEffect(() => {
     if (query.isError) notifyError(query.error, "Couldn't load your GA4 fields");

@@ -83,7 +83,7 @@ export function GaReportPanel({
     : [];
   const visible = sorted
     .filter((row) => !def.additive || (row.values[index] ?? 0) > 0 || (row.values[previousIndex] ?? 0) > 0)
-    .slice(0, top ?? sorted.length);
+    .slice(0, item.ordered ? sorted.length : (top ?? sorted.length));
 
   return (
     <GaPanelState

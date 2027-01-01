@@ -8,6 +8,7 @@ import type {
   GoogleAnalyticsTotals,
 } from "@/shared/types";
 import { DEMO_SERVICE_ACCOUNT } from "@/features/demo/demoSearchConsole";
+import { demoCustomReport, isDemoCustomReport } from "@/features/demo/demoGoogleAnalyticsCustom";
 import { demoPresetReport, isDemoPreset } from "@/features/demo/demoGoogleAnalyticsPresets";
 
 const DEMO_PROPERTY_ID = "123456789";
@@ -156,6 +157,10 @@ export function demoGoogleAnalyticsReports(days: number, dims: string): GoogleAn
   const users = Math.round(420 * days * 0.82);
   const reports: GoogleAnalyticsReports["reports"] = {};
   for (const dimension of dims.split(",").filter(Boolean)) {
+    if (isDemoCustomReport(dimension)) {
+      reports[dimension] = demoCustomReport(dimension, days, users, (id) => DEMO_KEYS[id] ?? []);
+      continue;
+    }
     if (isDemoPreset(dimension)) {
       reports[dimension] = demoPresetReport(dimension, users);
       continue;

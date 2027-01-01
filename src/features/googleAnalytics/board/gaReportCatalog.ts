@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import { compact, duration, num, ratio } from "@/shared/lib";
 
 export type GaReportMetric =
@@ -41,13 +42,13 @@ const decimal = (value: number) => value.toLocaleString(undefined, { maximumFrac
 export const GA_FORMATS = { count, money, seconds, times, decimal, ratio };
 
 export const GA_REPORT_METRICS: Record<GaReportMetric, GaReportMetricDef> = {
-  activeUsers: { label: "Users", format: count, additive: true },
-  newUsers: { label: "New users", format: count, additive: true },
-  sessions: { label: "Sessions", format: count, additive: true },
-  screenPageViews: { label: "Views", format: count, additive: true },
+  activeUsers: { label: "Visitors", format: count, additive: true },
+  newUsers: { label: "New visitors", format: count, additive: true },
+  sessions: { label: "Visits", format: count, additive: true },
+  screenPageViews: { label: "Page views", format: count, additive: true },
   engagementRate: { label: "Engagement rate", format: ratio, additive: false },
-  averageSessionDuration: { label: "Avg. session", format: seconds, additive: false },
-  eventCount: { label: "Event count", format: count, additive: true },
+  averageSessionDuration: { label: "Time on site", format: seconds, additive: false },
+  eventCount: { label: "Count", format: count, additive: true },
   keyEvents: { label: "Key events", format: count, additive: true },
   userEngagementDuration: { label: "Engagement time", format: seconds, additive: true },
   purchaseRevenue: { label: "Revenue", format: money, additive: true },
@@ -59,7 +60,7 @@ export const GA_REPORT_METRICS: Record<GaReportMetric, GaReportMetricDef> = {
   itemRevenue: { label: "Item revenue", format: money, additive: true },
   advertiserAdCost: { label: "Ad cost", format: money, additive: true },
   totalRevenue: { label: "Total revenue", format: money, additive: true },
-  returnOnAdSpend: { label: "ROAS", format: times, additive: false },
+  returnOnAdSpend: { label: "Return on ad spend", format: times, additive: false },
   advertiserAdClicks: { label: "Ad clicks", format: count, additive: true },
   advertiserAdImpressions: { label: "Impressions", format: count, additive: true },
   advertiserAdCostPerKeyEvent: { label: "Cost per key event", format: money, additive: false },
@@ -106,16 +107,6 @@ export const ADS_SPEND_METRICS: GaReportMetric[] = ["advertiserAdCost", "adverti
 export const ADS_KEYWORD_METRICS: GaReportMetric[] = ["advertiserAdCost", "advertiserAdClicks", "advertiserAdImpressions", "advertiserAdCostPerClick"];
 export const ADS_QUERY_METRICS: GaReportMetric[] = ["advertiserAdCost", "advertiserAdClicks", "keyEvents"];
 
-export const GA_METRIC_API_NAMES: Record<string, string> = {
-  users: "activeUsers",
-  newUsers: "newUsers",
-  sessions: "sessions",
-  views: "screenPageViews",
-  engagementRate: "engagementRate",
-  avgSessionDuration: "averageSessionDuration",
-  keyEvents: "keyEvents",
-};
-
 const capitalize = (key: string) => key.charAt(0).toUpperCase() + key.slice(1);
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -125,6 +116,7 @@ const KEY_FORMATS: Record<string, (key: string) => string> = {
   userGender: capitalize,
   dayOfWeek: (key) => WEEKDAYS[Number(key)] ?? key,
   hour: (key) => `${key.padStart(2, "0")}:00`,
+  date: (key) => (/^\d{8}$/.test(key) ? dayjs(`${key.slice(0, 4)}-${key.slice(4, 6)}-${key.slice(6)}`).format("MMM D") : key),
 };
 
 export function formatDimensionKey(dimension: string, key: string): string {

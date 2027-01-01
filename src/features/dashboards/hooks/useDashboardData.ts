@@ -6,7 +6,7 @@ import type { DashboardRange } from "@/features/dashboards/types";
 export function useDashboardData(workspaceId: string | undefined, range: DashboardRange) {
   const siteScope = ALL_SITES;
   const { stats, refresh, refreshing, refetching, lastUpdated } = useStats(workspaceId, range, undefined, siteScope);
-  const { live, livePages, liveCountries, isFetching: liveFetching, refetch: refetchLive } = useLive(
+  const { live, livePages, liveCountries, audience, isFetching: liveFetching, refetch: refetchLive } = useLive(
     workspaceId,
     undefined,
     siteScope,
@@ -18,6 +18,7 @@ export function useDashboardData(workspaceId: string | undefined, range: Dashboa
     live,
     livePages,
     liveCountries,
+    audience,
     sites,
     siteScope,
     workspaceId,

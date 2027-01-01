@@ -3,6 +3,7 @@ import { RankList } from "@/shared/ui/rank/RankList";
 import { DonutBreakdown } from "@/shared/ui/rank/DonutBreakdown";
 import type { GaView } from "@/features/googleAnalytics/board/gaWidgetCatalog";
 import { GaColumnChart } from "@/features/googleAnalytics/board/panels/GaColumnChart";
+import { GaLineChart } from "@/features/googleAnalytics/board/panels/GaLineChart";
 import { rankTone } from "@/features/googleAnalytics/board/panels/gaColors";
 import classes from "@/features/googleAnalytics/board/panels/gaPanels.module.css";
 
@@ -25,6 +26,9 @@ export function GaBreakdown({
 }) {
   const total = rows.reduce((sum, r) => sum + r.value, 0);
 
+  if (view === "line") {
+    return <GaLineChart data={rows.map((r) => ({ label: r.label, tip: r.label, value: r.value }))} format={format} />;
+  }
   if (view === "columns") {
     return <GaColumnChart data={rows.map((r) => ({ label: r.label, tip: r.label, value: r.value }))} format={format} />;
   }

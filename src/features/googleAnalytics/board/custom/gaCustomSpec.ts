@@ -4,7 +4,7 @@ import { customReportName } from "@/features/googleAnalytics/board/custom/gaStar
 import type { GaCustomReport } from "@/features/googleAnalytics/lib/gaCustomReport";
 
 export function withCustomNamed(spec: GaWidgetSpec, custom: GaCustomReport): GaWidgetSpec {
-  const fallback = GA_CATALOG_BY_ID[spec.widget]?.name ?? "Custom report";
+  const fallback = GA_CATALOG_BY_ID[spec.widget]?.name ?? "Your own widget";
   const name = spec.name.trim();
   const automatic = !name || name === fallback || name === customReportName(spec.custom);
   const next = withCustom({ ...spec, metric: null }, custom);

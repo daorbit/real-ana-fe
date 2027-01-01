@@ -75,8 +75,18 @@ export const GA_METRICS: Record<GaMetricKey, GaMetricDef> = {
   },
 };
 
+const PLAIN_NAMES: Record<GaMetricKey, string> = {
+  users: "Visitors",
+  newUsers: "New visitors",
+  sessions: "Visits",
+  views: "Page views",
+  engagementRate: "Engagement rate",
+  avgSessionDuration: "Time on site",
+  keyEvents: "Key events",
+};
+
 export function gaMetricName(key: GaMetricKey): string {
-  return GA_METRICS[key].label.replace(/^GA4 /, "").replace(/^\w/, (c) => c.toUpperCase());
+  return PLAIN_NAMES[key];
 }
 
 export function gaDaysFor(range: string | undefined): number {

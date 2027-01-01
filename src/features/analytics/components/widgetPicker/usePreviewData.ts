@@ -11,6 +11,7 @@ export function usePreviewData(workspaceId: string | undefined): WidgetData {
       live: live.live,
       livePages: live.livePages,
       liveCountries: live.liveCountries,
+      audience: live.audience,
       sites: demoSites,
       siteScope: [],
       workspaceId,

@@ -5,9 +5,9 @@ import type { GoogleAnalyticsReports } from "@/shared/types";
 type MoverSource = { dimension: string; label: string; metric: string; unit: string };
 
 const SOURCES: MoverSource[] = [
-  { dimension: "sessionDefaultChannelGroup", label: "Channel", metric: "sessions", unit: "sessions" },
-  { dimension: "landingPage", label: "Landing page", metric: "sessions", unit: "sessions" },
-  { dimension: "country", label: "Country", metric: "activeUsers", unit: "users" },
+  { dimension: "sessionDefaultChannelGroup", label: "Source", metric: "sessions", unit: "visits" },
+  { dimension: "landingPage", label: "First page", metric: "sessions", unit: "visits" },
+  { dimension: "country", label: "Country", metric: "activeUsers", unit: "visitors" },
 ];
 
 export const GA_INSIGHT_DIMENSIONS = SOURCES.map((s) => s.dimension);

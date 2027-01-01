@@ -4,6 +4,7 @@ import { demoLive } from "@/features/demo/demoStats";
 import { useDemoTick } from "@/features/demo/useDemoTick";
 import { useLive } from "@/features/analytics/hooks/useLive";
 import { ALL_SITES } from "@/features/analytics/lib/siteScope";
+import { isPerson } from "@/features/analytics/components/liveAudience/audienceMeta";
 
 export type HomeLive = {
   total: number;
@@ -18,14 +19,12 @@ export function useHomeLive(workspaceId: string | undefined) {
 
   const online = useMemo<HomeLive>(() => {
     const sample = demo && tick >= 0 ? demoLive() : null;
-    const visitors = sample ? [] : (audience?.visitors ?? []);
-    const countries = new Map<string, number>();
-    if (visitors.length) {
-      for (const visitor of visitors) countries.set(visitor.country, (countries.get(visitor.country) ?? 0) + 1);
-    } else {
-      for (const row of sample?.liveCountries ?? liveCountries) countries.set(row.key, row.count);
-    }
-    return { total: sample?.live ?? live, countries, visitorIds: new Set(visitors.map((visitor) => visitor.id)) };
+    const people = sample ? [] : (audience?.visitors ?? []).filter(isPerson);
+    return {
+      total: sample?.live ?? live,
+      countries: new Map((sample?.liveCountries ?? liveCountries).map((row) => [row.key, row.count])),
+      visitorIds: new Set(people.map((visitor) => visitor.id)),
+    };
   }, [demo, tick, live, liveCountries, audience]);
 
   return { online, refetch };

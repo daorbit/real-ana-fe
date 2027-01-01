@@ -114,7 +114,7 @@ export default function Analytics() {
       compareState.mode,
       compareState.from,
     );
-  const { audience: liveAudience } = useLive(active?._id, serializeFilter(filter), siteScope);
+  const { audience: liveAudience, live: liveNow, livePages } = useLive(active?._id, serializeFilter(filter), siteScope);
 
   const addFilter = (key: keyof StatsFilter, value: string) => {
     setFilter((f) => ({ ...f, [key]: value }));
@@ -299,7 +299,6 @@ export default function Analytics() {
   const activeSection = SECTIONS.find((s) => s.value === section) ?? SECTIONS[0];
   const hasChips = Object.values(filter).some(Boolean) || segments.length > 0;
   const updating = switching;
-  const liveNow = liveAudience ? liveAudience.humans : view?.live ?? 0;
 
   const goSection = (value: string) => {
     const s = SECTIONS.find((x) => x.value === value);
@@ -473,7 +472,7 @@ export default function Analytics() {
       hint: "Every page load, including SPA route changes. One visitor can rack up many pageviews." },
     { metric: "sessions", icon: Layers, label: t("analytics.stat.sessions"), value: view?.sessions ?? 0, color: "purple", delta: d?.sessions ?? null, comparison: statComparison(view, "sessions", range), spark: series, sparkKey: "sessions", syncId: "analytics-overview",
       hint: "A visit — one or more pageviews with no 30-minute gap. A returning visitor later in the day starts a fresh session." },
-    { metric: null, icon: Radio, label: t("analytics.stat.live"), value: liveAudience ? liveAudience.humans : view?.live ?? 0, color: "green", live: true,
+    { metric: null, icon: Radio, label: t("analytics.stat.live"), value: liveNow, color: "green", live: true,
       note: "people on your sites right now", footer: <LiveStatFooter audience={liveAudience} />,
       hint: liveAudience
         ? `Real people active in the last 5 minutes. ${liveAudience.bots + liveAudience.suspect} bots, AI agents and suspicious visitors are left out.`
@@ -590,8 +589,8 @@ export default function Analytics() {
           />
         </div>
         <LiveNowCard
-          pages={view?.livePages ?? []}
-          total={view?.live ?? 0}
+          pages={livePages}
+          total={liveNow}
           audience={liveAudience}
           onSelectPath={(p) => addFilter("path", p)}
         />

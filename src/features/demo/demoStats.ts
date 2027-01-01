@@ -39,15 +39,15 @@ export function demoLive() {
   const s = demoStats("24h");
   const live = s.live;
   const bots = Math.round(live * 0.12 * demoDrift(9, 0.5, 90_000));
-  const confirmedHumans = Math.round((live - bots) * 0.55 * demoDrift(11, 0.25, 75_000));
-  const likelyHumans = Math.max(0, live - bots - confirmedHumans);
+  const confirmedHumans = Math.round(live * 0.55 * demoDrift(11, 0.25, 75_000));
+  const likelyHumans = Math.max(0, live - confirmedHumans);
   return {
     live,
     livePages: ranked([PAGES[0], PAGES[1], PAGES[2], PAGES[3], PAGES[4]], live, 0.55),
     liveCountries: ranked(COUNTRIES.slice(0, 6), live, 0.55),
     audience: {
-      total: live,
-      humans: confirmedHumans + likelyHumans,
+      total: live + bots,
+      humans: live,
       confirmedHumans,
       likelyHumans,
       bots,

@@ -45,6 +45,16 @@ export function isCustomReport(value: unknown): value is GaCustomReport {
   return Boolean(report && Array.isArray(report.dimensions) && Array.isArray(report.metrics) && Array.isArray(report.filters));
 }
 
+export function isDateReport(report: GaCustomReport | undefined): boolean {
+  return report?.dimensions.length === 1 && report.dimensions[0].id === "date";
+}
+
+export function withDimensions(report: GaCustomReport, dimensions: GaField[]): GaCustomReport {
+  const next = { ...report, dimensions };
+  if (isDateReport(next)) return { ...next, sort: "dimension" };
+  return isDateReport(report) ? { ...next, sort: "metric" } : next;
+}
+
 export function activeFilters(report: GaCustomReport): (GaCustomFilter & { field: GaField })[] {
   return report.filters.filter((f): f is GaCustomFilter & { field: GaField } => Boolean(f.field && f.value.trim()));
 }

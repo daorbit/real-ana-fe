@@ -1,4 +1,4 @@
-import { ChartBar, ChartColumn, ChartLine, ChartPie, Earth, Hash, LayoutDashboard, List, Table2 } from "lucide-react";
+import { ChartBar, ChartColumn, ChartLine, ChartPie, Earth, Hash, List, Table2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { GA_METRICS, gaMetricName, type GaMetricKey } from "@/features/googleAnalytics/gaMetrics";
 import { reportMetricDef } from "@/features/googleAnalytics/board/gaReportCatalog";
@@ -12,7 +12,12 @@ import {
   type GaView,
 } from "@/features/googleAnalytics/board/gaWidgetCatalog";
 import { customCatalogItem } from "@/features/googleAnalytics/board/gaCustomItem";
-import { emptyCustomReport, isCustomReport, type GaCustomReport } from "@/features/googleAnalytics/lib/gaCustomReport";
+import {
+  emptyCustomReport,
+  isCustomReport,
+  isDateReport,
+  type GaCustomReport,
+} from "@/features/googleAnalytics/lib/gaCustomReport";
 
 export type GaWidgetSpec = {
   widget: string;
@@ -21,7 +26,6 @@ export type GaWidgetSpec = {
   view: GaView;
   top: number | null;
   span: GaSpan;
-  row: number;
   custom?: GaCustomReport;
 };
 
@@ -36,15 +40,12 @@ export const GA_VIEW_META: Record<GaView, { label: string; icon: LucideIcon }> =
   number: { label: "Number", icon: Hash },
 };
 
-export const GA_OVERVIEW_ICON = LayoutDashboard;
-
 export const GA_TOP_OPTIONS = [5, 10, 25];
 
-export const GA_WIDTHS: { label: string; short: string; span: GaSpan }[] = [
-  { label: "Small", short: "S", span: 1 },
-  { label: "Medium", short: "M", span: 2 },
-  { label: "Large", short: "L", span: 3 },
-  { label: "Full", short: "Full", span: 4 },
+export const GA_SIZES: { label: string; span: GaSpan }[] = [
+  { label: "Small", span: 1 },
+  { label: "Medium", span: 2 },
+  { label: "Full", span: 3 },
 ];
 
 export function catalogItemOf(spec: GaWidgetSpec): GaCatalogItem | undefined {
@@ -54,7 +55,7 @@ export function catalogItemOf(spec: GaWidgetSpec): GaCatalogItem | undefined {
 }
 
 export function specFromCatalog(item: GaCatalogItem): GaWidgetSpec {
-  const spec: GaWidgetSpec = { widget: item.id, name: item.name, metric: item.metric, view: item.view, top: item.top, span: item.span, row: 0 };
+  const spec: GaWidgetSpec = { widget: item.id, name: item.name, metric: item.metric, view: item.view, top: item.top, span: item.span };
   return item.custom ? { ...spec, custom: emptyCustomReport() } : spec;
 }
 
@@ -64,11 +65,24 @@ export function withCustom(spec: GaWidgetSpec, custom: GaCustomReport): GaWidget
   const next = { ...spec, custom, metric };
   const item = catalogItemOf(next);
   const views = item ? viewsFor(item, metric) : [];
-  return { ...next, view: views.includes(spec.view) ? spec.view : (views[0] ?? spec.view) };
+  const becameDaily = isDateReport(custom) && !isDateReport(spec.custom);
+  return { ...next, view: views.includes(spec.view) && !becameDaily ? spec.view : (views[0] ?? spec.view) };
+}
+
+export function customSpecFrom(spec: GaWidgetSpec): GaWidgetSpec | null {
+  const item = catalogItemOf(spec);
+  if (!item || item.custom || item.kind !== "report" || item.report || !item.dimension || !spec.metric) return null;
+  const custom: GaCustomReport = {
+    ...emptyCustomReport(),
+    dimensions: [{ id: item.dimension, label: item.keyLabel }],
+    metrics: [{ id: spec.metric, label: metricLabel(item, spec.metric) }],
+    sort: item.ordered ? "dimension" : "metric",
+  };
+  return withCustom({ ...spec, widget: CUSTOM_WIDGET_ID, top: spec.top ?? 10 }, custom);
 }
 
 export function metricLabel(item: GaCatalogItem, metric: string | null): string {
-  if (!metric) return "Active users";
+  if (!metric) return "Visitors";
   if (item.kind === "report") return reportMetricDef(metric, item.metricDefs).label;
   return GA_METRICS[metric as GaMetricKey] ? gaMetricName(metric as GaMetricKey) : metric;
 }
@@ -102,8 +116,9 @@ export function widgetSubtitle(spec: GaWidgetSpec, period: string): string {
   if (!item) return "";
   if (item.kind === "live") return "Right now";
   if (item.kind === "joined") return [`Top ${spec.top ?? 10}`, period].join(" · ");
+  if (item.custom && !item.report) return "Pick dimensions and metrics";
   const parts = [
-    item.kind === "overview" ? null : metricLabel(item, spec.metric),
+    metricLabel(item, spec.metric),
     spec.top && hasTopOption(item) ? `Top ${spec.top}` : null,
     period,
   ];
@@ -116,24 +131,19 @@ export function isWidgetSpec(value: unknown): value is GaWidgetSpec {
   return spec.widget !== CUSTOM_WIDGET_ID || isCustomReport(spec.custom);
 }
 
-export function reportDimensionsOf(specs: (GaWidgetSpec | null)[]): string {
+export function reportDimensionsOf(specs: GaWidgetSpec[]): string {
   const dims = new Set<string>();
   for (const spec of specs) {
-    const item = spec ? catalogItemOf(spec) : undefined;
+    const item = catalogItemOf(spec);
     if (item && needsReport(item)) dims.add(reportKeyOf(item));
   }
   return [...dims].sort().join(",");
 }
 
-export function mergeDimensions(dims: string, extra: string | null): string {
-  if (!extra) return dims;
+export function mergeDimensions(dims: string, extra: string): string {
   return [...new Set([...dims.split(","), ...extra.split(",")].filter(Boolean))].sort().join(",");
 }
 
-export function addedWidgetsOf(specs: (GaWidgetSpec | null)[]): string {
-  return [...new Set(specs.flatMap((spec) => (spec ? [spec.widget] : [])))].sort().join(",");
-}
-
-export function newPanelId(): string {
+export function newWidgetId(): string {
   return `ga-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }

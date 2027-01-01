@@ -14,6 +14,8 @@ export type GaReportsArgs = {
   refresh?: boolean;
 };
 
+const MAX_KEYS_PER_REQUEST = 20;
+
 type CacheEntry = { endpointName?: string; originalArgs?: unknown; data?: unknown };
 
 function keysOf(dims: string): string[] {
@@ -53,6 +55,14 @@ export function mergeGaReports(current: GoogleAnalyticsReports, incoming: Google
   current.fetchedAt = incoming.fetchedAt;
 }
 
+function batchesOf(keys: string[]): string[] {
+  const batches: string[] = [];
+  for (let i = 0; i < keys.length; i += MAX_KEYS_PER_REQUEST) {
+    batches.push(keys.slice(i, i + MAX_KEYS_PER_REQUEST).join(","));
+  }
+  return batches;
+}
+
 export async function gaReportsQuery(
   args: GaReportsArgs,
   queryApi: BaseQueryApi,
@@ -60,19 +70,24 @@ export async function gaReportsQuery(
   baseQuery: AppBaseQuery,
 ): Promise<Result<GoogleAnalyticsReports>> {
   const missing = args.refresh ? [] : missingReportKeys(args.dims, cachedReports(queryApi.getState(), args));
-  const dims = missing.length > 0 ? missing.join(",") : args.dims;
+  const keys = missing.length > 0 ? missing : keysOf(args.dims);
   const { workspaceId, days, start, end, filter, refresh } = args;
-  const result = await baseQuery(
-    {
-      url: `/api/workspaces/${workspaceId}/google-analytics/reports`,
-      params: { days, start, end, dims, filter: filter || undefined, refresh: refresh ? 1 : undefined },
-    },
-    queryApi,
-    extra,
+  const results = await Promise.all(
+    batchesOf(keys).map((dims) =>
+      baseQuery(
+        {
+          url: `/api/workspaces/${workspaceId}/google-analytics/reports`,
+          params: { days, start, end, dims, filter: filter || undefined, refresh: refresh ? 1 : undefined },
+        },
+        queryApi,
+        extra,
+      ),
+    ),
   );
-  if (result.error) return { error: result.error };
-  const data = result.data as GoogleAnalyticsReports;
-  const reports = { ...data.reports };
-  for (const key of keysOf(dims)) reports[key] ??= { dimension: key, metrics: [], rows: [] };
-  return { data: { ...data, reports } };
+  const failed = results.find((result) => result.error);
+  if (failed?.error) return { error: failed.error };
+  const parts = results.map((result) => result.data as GoogleAnalyticsReports);
+  const reports: GoogleAnalyticsReports["reports"] = Object.assign({}, ...parts.map((part) => part.reports));
+  for (const key of keys) reports[key] ??= { dimension: key, metrics: [], rows: [] };
+  return { data: { ...parts[0], reports } };
 }

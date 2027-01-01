@@ -1,4 +1,4 @@
-import { GA_OVERVIEW_ICON, GA_VIEW_META } from "@/features/googleAnalytics/board/gaWidgetSpec";
+import { GA_VIEW_META } from "@/features/googleAnalytics/board/gaWidgetSpec";
 import type { GaCatalogItem } from "@/features/googleAnalytics/board/gaWidgetCatalog";
 import { Thumb } from "@/features/googleAnalytics/board/thumbs/gaThumbParts";
 import { TRAFFIC_THUMBS } from "@/features/googleAnalytics/board/thumbs/gaThumbsTraffic";
@@ -17,6 +17,6 @@ export function GaWidgetThumb({ item }: { item: GaCatalogItem }) {
       </Thumb>
     );
   }
-  const Icon = item.kind === "overview" ? GA_OVERVIEW_ICON : GA_VIEW_META[item.view].icon;
+  const Icon = GA_VIEW_META[item.view].icon;
   return <Icon size={30} strokeWidth={1.75} />;
 }

@@ -7,6 +7,7 @@ import { RankList } from "@/shared/ui/rank/RankList";
 import { PathLabel } from "@/shared/ui/rank/PathLabel";
 import { LiveStatFooter } from "./LiveStatFooter";
 import { LiveVisitorList } from "./LiveVisitorList";
+import { isPerson } from "./audienceMeta";
 import classes from "./LiveAudience.module.css";
 
 export function LiveNowCard({
@@ -22,7 +23,7 @@ export function LiveNowCard({
 }) {
   const { t } = useTranslation();
   const people = audience ? audience.humans : total;
-  const nobody = audience ? audience.total === 0 : pages.length === 0;
+  const visitors = audience?.visitors ?? [];
 
   return (
     <RankCard
@@ -41,32 +42,34 @@ export function LiveNowCard({
       </div>
       <LiveStatFooter audience={audience} bar={false} />
 
-      {nobody ? (
+      {people === 0 ? (
         <RankEmpty icon={Radio}>{t("analytics.nobodyOnSite")}</RankEmpty>
       ) : (
+        pages.length > 0 && (
+          <div className={classes.block}>
+            <RankList
+              limit={6}
+              columns={{ label: "Page", value: "Now" }}
+              items={pages.map((p) => ({
+                id: p.key,
+                label: <PathLabel path={p.key} />,
+                title: onSelectPath ? `Filter by ${p.key}` : p.key,
+                weight: p.count,
+                value: compact(p.count),
+              }))}
+              onSelect={onSelectPath}
+            />
+          </div>
+        )
+      )}
+      {audience && (
         <>
-          {pages.length > 0 && (
-            <div className={classes.block}>
-              <RankList
-                limit={6}
-                columns={{ label: "Page", value: "Now" }}
-                items={pages.map((p) => ({
-                  id: p.key,
-                  label: <PathLabel path={p.key} />,
-                  title: onSelectPath ? `Filter by ${p.key}` : p.key,
-                  weight: p.count,
-                  value: compact(p.count),
-                }))}
-                onSelect={onSelectPath}
-              />
-            </div>
-          )}
-          {audience && audience.visitors.length > 0 && (
-            <div className={classes.block}>
-              <div className={classes.sectionLabel}>Who is on the site</div>
-              <LiveVisitorList audience={audience} />
-            </div>
-          )}
+          <LiveVisitorList title="Who is on the site" audience={audience} visitors={visitors.filter(isPerson)} />
+          <LiveVisitorList
+            title="Bots, not counted"
+            audience={audience}
+            visitors={visitors.filter((visitor) => !isPerson(visitor))}
+          />
         </>
       )}
     </RankCard>

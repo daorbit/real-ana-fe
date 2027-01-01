@@ -1,8 +1,8 @@
 import { Button, MultiSelect } from "@mantine/core";
 import { RotateCw } from "lucide-react";
 import { useGaBoard } from "@/features/googleAnalytics/board/GaBoardContext";
-import { GaChoiceGroup } from "@/features/googleAnalytics/board/picker/GaChoiceGroup";
-import { GaFormSection } from "@/features/googleAnalytics/board/picker/GaFormSection";
+import { GaChoiceGroup } from "@/features/googleAnalytics/board/form/GaChoiceGroup";
+import { GaFormSection } from "@/features/googleAnalytics/board/form/GaFormSection";
 import { GaCustomFilters } from "@/features/googleAnalytics/board/custom/GaCustomFilters";
 import { GaCustomStarters } from "@/features/googleAnalytics/board/custom/GaCustomStarters";
 import { useGaFieldOptions } from "@/features/googleAnalytics/board/custom/useGaFieldOptions";
@@ -10,6 +10,8 @@ import { applyStarter } from "@/features/googleAnalytics/board/custom/gaStarterR
 import { GA_COMBO_PROPS, GA_MULTI_CLASSES } from "@/features/googleAnalytics/board/custom/gaCustomCombobox";
 import {
   GA_CUSTOM_LIMITS,
+  isDateReport,
+  withDimensions,
   type GaCustomReport,
   type GaCustomSort,
   type GaField,
@@ -35,12 +37,12 @@ export function GaCustomFields({ report, onChange }: { report: GaCustomReport; o
       {blank && (
         <GaCustomStarters onPick={(starter) => onChange(applyStarter(report, starter, fields.dimensionById, fields.metricById))} />
       )}
-      <GaFormSection title="Rows" hint={`What each row is, like a page or a country. Up to ${GA_CUSTOM_LIMITS.dimensions}.`}>
+      <GaFormSection title="Dimensions" hint={`What each row is, like a page or a country. Up to ${GA_CUSTOM_LIMITS.dimensions}.`}>
         <MultiSelect
-          aria-label="Rows"
+          aria-label="Dimensions"
           data={fields.dimensionGroups}
           value={report.dimensions.map((d) => d.id)}
-          onChange={(ids) => onChange({ ...report, dimensions: pick(ids, report.dimensions, fields.dimensionById) })}
+          onChange={(ids) => onChange(withDimensions(report, pick(ids, report.dimensions, fields.dimensionById)))}
           maxValues={GA_CUSTOM_LIMITS.dimensions}
           placeholder={fields.loading ? "Loading your GA4 fields…" : report.dimensions.length ? undefined : "Search dimensions"}
           searchable
@@ -51,9 +53,9 @@ export function GaCustomFields({ report, onChange }: { report: GaCustomReport; o
           comboboxProps={GA_COMBO_PROPS}
         />
       </GaFormSection>
-      <GaFormSection title="Numbers" hint={`What to count for each row. Up to ${GA_CUSTOM_LIMITS.metrics}; the first one leads the chart.`}>
+      <GaFormSection title="Metrics" hint={`What to count for each row. Up to ${GA_CUSTOM_LIMITS.metrics}; the first one leads the chart.`}>
         <MultiSelect
-          aria-label="Numbers"
+          aria-label="Metrics"
           data={fields.metricGroups}
           value={report.metrics.map((m) => m.id)}
           onChange={(ids) => onChange({ ...report, metrics: pick(ids, report.metrics, fields.metricById) })}
@@ -66,12 +68,14 @@ export function GaCustomFields({ report, onChange }: { report: GaCustomReport; o
           classNames={GA_MULTI_CLASSES}
           comboboxProps={GA_COMBO_PROPS}
         />
-        <GaChoiceGroup<GaCustomSort>
-          label="Sort rows"
-          options={SORTS}
-          value={report.sort}
-          onChange={(sort) => onChange({ ...report, sort })}
-        />
+        {!blank && !isDateReport(report) && (
+          <GaChoiceGroup<GaCustomSort>
+            label="Sort rows"
+            options={SORTS}
+            value={report.sort}
+            onChange={(sort) => onChange({ ...report, sort })}
+          />
+        )}
       </GaFormSection>
       {fields.failed && (
         <Button

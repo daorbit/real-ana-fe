@@ -8,7 +8,7 @@ import { GaDataTable } from "@/features/googleAnalytics/board/panels/GaDataTable
 import { GaBreakdown } from "@/features/googleAnalytics/board/panels/GaBreakdown";
 import classes from "@/features/googleAnalytics/board/panels/gaPanels.module.css";
 
-const COLUMNS = [{ id: "activeUsers", label: "Active users", format: num }];
+const COLUMNS = [{ id: "activeUsers", label: "Visitors", format: num }];
 
 export function GaRealtimePanel({ item, view, top }: { item: GaCatalogItem; view: GaView; top: number | null }) {
   const { source } = useGaBoard();
@@ -47,7 +47,7 @@ export function GaRealtimePanel({ item, view, top }: { item: GaCatalogItem; view
                 <span className={classes.liveDot} />
                 <span className={classes.liveValue}>{num(data.activeUsers)}</span>
               </div>
-              <span className={classes.kpiNote}>Active users in the last 30 minutes</span>
+              <span className={classes.kpiNote}>Visitors in the last 30 minutes</span>
               <ul className={classes.liveList}>
                 {rows.map((r) => (
                   <li key={r.key} className={classes.liveRow}>
@@ -59,7 +59,7 @@ export function GaRealtimePanel({ item, view, top }: { item: GaCatalogItem; view
             </div>
           );
         }
-        return <GaBreakdown view={view} metricLabel="Active users" format={num} additive rows={rows} />;
+        return <GaBreakdown view={view} metricLabel="Visitors" format={num} additive rows={rows} />;
       }}
     </GaPanelState>
   );

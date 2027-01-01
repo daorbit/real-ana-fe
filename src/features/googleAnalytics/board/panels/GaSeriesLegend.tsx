@@ -1,7 +1,7 @@
 import type { GaTone } from "@/features/googleAnalytics/board/panels/gaColors";
 import classes from "@/features/googleAnalytics/board/panels/gaPanels.module.css";
 
-export function GaSeriesLegend({ label, tone }: { label: string; tone: GaTone }) {
+export function GaSeriesLegend({ label, tone }: { label: string; tone?: GaTone }) {
   return (
     <div className={classes.legend}>
       <span className={classes.legendItem}>
