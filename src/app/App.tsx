@@ -80,6 +80,8 @@ const DataDeletion = lazy(() => import("@/features/auth/pages/DataDeletion"));
 const WhyQuantalog = lazy(() => import("@/features/about/pages/WhyQuantalog"));
 const Billing = lazy(() => import("@/features/billing/pages/Billing"));
 const ComparePlans = lazy(() => import("@/features/billing/pages/ComparePlans"));
+const HelpCentre = lazy(() => import("@/features/helpdesk/pages/HelpCentre"));
+const SupportDesk = lazy(() => import("@/features/helpdesk/pages/SupportDesk"));
 const AdminTools = lazy(() => import("@/features/admin/pages/AdminTools"));
 const AdminUserDetail = lazy(() => import("@/features/admin/pages/AdminUserDetail"));
 const Onboarding = lazy(() => import("@/features/auth/pages/Onboarding"));
@@ -331,6 +333,8 @@ function AppRoutes() {
           <Route path="/app/link/:slug" element={<LinkFrame />} />
           <Route path="/app/why-quantalog" element={<WhyQuantalog />} />
           <Route path="/app/developers" element={<Developers />} />
+          <Route path="/app/support/*" element={<HelpCentre />} />
+          <Route path="/app/support-desk/*" element={<SupportDesk />} />
           <Route path="/app/apps" element={<Apps />} />
           <Route path="/app/billing" element={<Billing />} />
           <Route path="/app/billing/plans" element={<ComparePlans />} />

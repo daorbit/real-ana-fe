@@ -8,14 +8,16 @@ export function FilterChips({
   onChange,
   data,
   ariaLabel,
+  wrap = false,
 }: {
   value: string;
   onChange: (value: string) => void;
   data: FilterChip[];
   ariaLabel: string;
+  wrap?: boolean;
 }) {
   return (
-    <div className={styles.scroller} role="tablist" aria-label={ariaLabel}>
+    <div className={wrap ? `${styles.scroller} ${styles.wrap}` : styles.scroller} role="tablist" aria-label={ariaLabel}>
       {data.map((chip) => (
         <Chip
           key={chip.value}

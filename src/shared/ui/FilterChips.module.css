@@ -7,6 +7,11 @@
   scroll-snap-type: x proximity;
 }
 
+.wrap {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
 .scroller::-webkit-scrollbar {
   display: none;
 }

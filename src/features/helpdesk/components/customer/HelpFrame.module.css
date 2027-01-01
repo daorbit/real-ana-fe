@@ -1,0 +1,33 @@
+.frame {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.rail {
+  flex: 0 0 292px;
+  min-width: 0;
+  border-right: 1px solid var(--border);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@container helpdesk (max-width: 760px) {
+  .frame:not([data-list]) > .rail {
+    display: none;
+  }
+
+  .frame[data-list] > .rail {
+    flex: 1;
+    border-right: 0;
+  }
+
+  .frame[data-list] > .main {
+    display: none;
+  }
+}

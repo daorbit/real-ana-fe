@@ -96,6 +96,7 @@
 .searchField {
   flex: 1;
   min-width: 0;
+  container: rail-search / inline-size;
 }
 
 .orbitButton {
@@ -283,6 +284,14 @@
 .themeToggle {
   flex-shrink: 0;
   color: var(--text-2);
+}
+
+.help {
+  color: var(--text-2);
+}
+
+.help[data-active] {
+  color: var(--accent-text);
 }
 
 .foot[data-collapsed] .themeToggle {

@@ -1,6 +1,6 @@
-import { Activity, BellRing, CreditCard, Database, Gift, Mail, Package, PlayCircle, Ticket, Users, type LucideIcon } from "lucide-react";
+import { Activity, BellRing, CreditCard, Database, Gift, Mail, MessagesSquare, Package, PlayCircle, Ticket, Users, type LucideIcon } from "lucide-react";
 
-export type AdminSectionId = "users" | "email" | "plans" | "addons" | "coupons" | "referrals" | "demo" | "database" | "alerts" | "status";
+export type AdminSectionId = "users" | "email" | "support" | "plans" | "addons" | "coupons" | "referrals" | "demo" | "database" | "alerts" | "status";
 
 export type AdminTone = "blue" | "violet" | "teal" | "orange" | "pink" | "grape" | "cyan" | "gray";
 
@@ -34,6 +34,14 @@ export const ADMIN_GROUPS: { label: string; sections: AdminSectionMeta[] }[] = [
         description: "Send a message to a group of users, a list of addresses, or one person.",
         icon: Mail,
         tone: "violet",
+      },
+      {
+        id: "support",
+        labelKey: "nav.adminSupport",
+        label: "Support tickets",
+        description: "Every question customers sent: reply, assign and close.",
+        icon: MessagesSquare,
+        tone: "cyan",
       },
     ],
   },

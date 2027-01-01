@@ -1,0 +1,78 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list[data-editing] {
+  padding: 12px 12px 0;
+}
+
+.item {
+  position: relative;
+  max-width: 100%;
+}
+
+.image {
+  display: block;
+  max-width: min(320px, 100%);
+  max-height: 240px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  object-fit: contain;
+  background: var(--surface);
+}
+
+.list[data-editing] .image {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+}
+
+.file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 280px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.list[data-editing] .file {
+  padding-right: 36px;
+}
+
+.file svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.size {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.remove {
+  position: absolute;
+  top: 9px;
+  right: 8px;
+}
+
+.item:has(.image) .remove {
+  top: 4px;
+  right: 4px;
+}

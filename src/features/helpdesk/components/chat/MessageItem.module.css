@@ -1,0 +1,146 @@
+.item {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.item[data-start-group] {
+  margin-top: 22px;
+}
+
+.item[data-end] {
+  justify-content: flex-end;
+}
+
+.mark {
+  flex-shrink: 0;
+  width: 34px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  max-width: min(620px, 84%);
+}
+
+.item[data-end] .stack {
+  align-items: flex-end;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.author {
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.bubble {
+  max-width: 100%;
+  padding: 11px 15px;
+  border: 1px solid var(--border);
+  border-radius: 4px 16px 16px 16px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.bubble[data-tone="mine"] {
+  border-color: transparent;
+  border-radius: 16px 16px 4px 16px;
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+
+.bubble[data-tone="note"] {
+  border-style: dashed;
+  border-color: var(--faint);
+  border-radius: 16px 16px 4px 16px;
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+.item:not([data-start-group]) .bubble {
+  border-radius: 16px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+}
+
+.stepNumber {
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--accent-text);
+}
+
+.source:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 48em) {
+  .stack {
+    max-width: 88%;
+  }
+}

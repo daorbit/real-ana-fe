@@ -1,0 +1,55 @@
+.frame {
+  display: flex;
+  height: 100%;
+}
+
+.list {
+  flex: 0 0 360px;
+  min-width: 0;
+  border-right: 1px solid var(--border);
+}
+
+.conversation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  background: var(--canvas);
+}
+
+.details {
+  flex: 0 0 292px;
+  min-width: 0;
+  padding: 20px;
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+@container helpdesk (max-width: 1240px) {
+  .details {
+    display: none;
+  }
+}
+
+@container helpdesk (max-width: 960px) {
+  .list {
+    flex-basis: 320px;
+  }
+}
+
+@container helpdesk (max-width: 760px) {
+  .list {
+    flex: 1;
+    border-right: 0;
+  }
+
+  .frame:not([data-reading]) > .conversation {
+    display: none;
+  }
+
+  .frame[data-reading] > .list {
+    display: none;
+  }
+}

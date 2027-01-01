@@ -67,6 +67,8 @@ const importers: Record<string, () => Promise<unknown>> = {
   "/app/link": () => import("@/features/customLinks/pages/LinkFrame"),
   "/app/why-quantalog": () => import("@/features/about/pages/WhyQuantalog"),
   "/app/developers": () => import("@/features/support/pages/Developers"),
+  "/app/support": () => import("@/features/helpdesk/pages/HelpCentre"),
+  "/app/support-desk": () => import("@/features/helpdesk/pages/SupportDesk"),
   "/app/settings": importSettings,
   "/app/apps": () => import("@/features/integrations/pages/Apps"),
   "/app/billing": () => import("@/features/billing/pages/Billing"),
@@ -87,6 +89,10 @@ export function prefetchRoute(to: string): Promise<void> {
       ? exact.replace("/settings", "")
     : exact.startsWith("/app/settings/")
       ? "/app/settings"
+    : exact.startsWith("/app/support/")
+      ? "/app/support"
+    : exact.startsWith("/app/support-desk/")
+      ? "/app/support-desk"
     : exact.startsWith("/app/popups/")
       ? "/app/popups/new"
     : exact.startsWith("/app/bio/") && exact.endsWith("/stats")

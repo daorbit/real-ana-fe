@@ -1,0 +1,45 @@
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--canvas);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  max-width: 800px;
+  margin-inline: auto;
+  padding: 12px 28px 32px;
+}
+
+.day {
+  margin-top: 24px;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--muted);
+}
+
+.event {
+  margin-top: 18px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.extra {
+  margin-top: 12px;
+  padding-left: 44px;
+}
+
+@media (max-width: 48em) {
+  .inner {
+    padding: 8px 14px 24px;
+  }
+
+  .extra {
+    padding-left: 0;
+  }
+}

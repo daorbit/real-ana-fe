@@ -7,6 +7,8 @@ import { RequestFeatureModal } from "@/app/shell/RequestFeatureModal";
 import { SettingsStack } from "@/features/auth/components/settings/SettingsCard";
 import { SettingsLinkRow } from "@/features/auth/components/settings/SettingsLinkRow";
 import { SettingsRows } from "@/features/auth/components/settings/SettingsRow";
+import { useHelpdeskAccess } from "@/features/helpdesk/hooks/useHelpdeskAccess";
+import { HELP_PATH } from "@/features/helpdesk/lib/paths";
 import { CONTACT_URL, LEGAL_URLS } from "@/shared/lib/docsSlugs";
 
 const LEGAL = [
@@ -17,6 +19,7 @@ const LEGAL = [
 
 export function HelpSection() {
   const { t } = useTranslation();
+  const supportLink = useHelpdeskAccess() ? { to: HELP_PATH } : { href: CONTACT_URL };
   const [callOpen, setCallOpen] = useState(false);
   const [featureOpen, setFeatureOpen] = useState(false);
 
@@ -29,7 +32,7 @@ export function HelpSection() {
           hint={t("nav.demoCallSub", "We’ll set up Quantalog with you")}
           onClick={() => setCallOpen(true)}
         />
-        <SettingsLinkRow icon={MessageCircle} label={t("nav.contactSupport", "Contact support")} href={CONTACT_URL} />
+        <SettingsLinkRow icon={MessageCircle} label={t("nav.contactSupport", "Contact support")} {...supportLink} />
         <SettingsLinkRow
           icon={Lightbulb}
           label={t("nav.requestFeature", "Request a feature")}

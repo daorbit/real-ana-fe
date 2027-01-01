@@ -1,0 +1,17 @@
+.dock {
+  flex-shrink: 0;
+  padding: 14px 28px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.inner {
+  max-width: 744px;
+  margin-inline: auto;
+}
+
+@container helpdesk (max-width: 760px) {
+  .dock {
+    padding: 10px 12px 12px;
+  }
+}

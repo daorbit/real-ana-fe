@@ -2552,9 +2552,17 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 }
 
 .rail-search .kbd {
+  flex-shrink: 0;
+  white-space: nowrap;
   border: 0;
   background: color-mix(in srgb, var(--text) 10%, transparent);
   color: var(--muted);
+}
+
+@container rail-search (max-width: 140px) {
+  .rail-search .kbd {
+    display: none;
+  }
 }
 
 .rail-workspace {

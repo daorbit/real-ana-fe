@@ -131,6 +131,10 @@
   border-radius: 6px;
 }
 
+:where(h1, main)[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* ---- Sticky save bar ------------------------------------------------------
    Appears only while a form has unsaved edits, so Save is reachable from
    anywhere in a long form without scrolling back to the header. */

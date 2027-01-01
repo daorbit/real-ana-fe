@@ -1,0 +1,60 @@
+.steps {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 12px 24px 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-bottom: 11px;
+  border-bottom: 2px solid var(--border);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.step[data-done] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+.step[aria-current="step"] {
+  font-weight: 600;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.step[data-done] .dot {
+  background: var(--accent);
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container helpdesk (max-width: 760px) {
+  .steps {
+    gap: 8px;
+    padding: 10px 14px 0;
+  }
+
+  .step {
+    font-size: 12.5px;
+  }
+}

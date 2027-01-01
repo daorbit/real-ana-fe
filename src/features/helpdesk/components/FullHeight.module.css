@@ -1,0 +1,21 @@
+:global(body[data-page="helpdesk"]) :global(.app-panel__scroll) {
+  overflow: hidden;
+  padding: 0;
+}
+
+:global(body[data-page="helpdesk"]) :global(.app-panel__scroll > .route-fade) {
+  height: 100%;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  container: helpdesk / inline-size;
+}
+
+@media (max-width: 48em) {
+  :global(body[data-page="helpdesk"]) :global(.app-panel__scroll) {
+    padding: 0 0 calc(var(--m-tabbar-h, 50px) + var(--m-tabbar-inset, env(safe-area-inset-bottom, 0px)));
+  }
+}

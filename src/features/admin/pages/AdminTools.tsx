@@ -21,6 +21,7 @@ type PanelModule = Promise<{ default: ComponentType }>;
 const IMPORTERS: Record<AdminSectionId, () => PanelModule> = {
   users: () => import("../components/panels/UsersPanel"),
   email: () => import("../components/panels/EmailPanel"),
+  support: () => import("../components/panels/SupportPanel"),
   plans: () => import("../components/panels/PlansPanel"),
   addons: () => import("../components/panels/AddonsPanel"),
   coupons: () => import("../components/panels/CouponsPanel"),

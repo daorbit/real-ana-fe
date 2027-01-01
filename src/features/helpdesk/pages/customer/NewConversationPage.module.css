@@ -1,0 +1,9 @@
+.tickets {
+  display: none;
+}
+
+@container helpdesk (max-width: 760px) {
+  .tickets {
+    display: inline-flex;
+  }
+}

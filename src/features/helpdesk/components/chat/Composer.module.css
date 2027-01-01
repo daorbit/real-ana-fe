@@ -1,0 +1,78 @@
+.composer[data-layout="bar"] {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.box {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 0.15s ease;
+}
+
+.box:focus-within {
+  border-color: var(--accent);
+}
+
+.box[data-note] {
+  border-style: dashed;
+  border-color: var(--faint);
+}
+
+.line {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 4px 5px 4px 0;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+}
+
+.input.input.input {
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.composer[data-layout="box"] .input.input.input {
+  padding: 12px 14px 4px;
+}
+
+.input.input.input:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px 8px;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.send {
+  flex-shrink: 0;
+}
+
+.send[data-disabled] {
+  border: 0;
+  background: var(--accent);
+  color: #ffffff;
+  opacity: 0.4;
+}
