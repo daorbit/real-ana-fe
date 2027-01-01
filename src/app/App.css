@@ -2559,12 +2559,6 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   color: var(--muted);
 }
 
-@container rail-search (max-width: 140px) {
-  .rail-search .kbd {
-    display: none;
-  }
-}
-
 .rail-workspace {
   border-radius: 12px;
 }

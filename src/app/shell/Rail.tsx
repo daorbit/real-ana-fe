@@ -11,7 +11,6 @@ import { AccountButton } from "./AccountButton";
 import { DemoCard } from "./RailCards";
 import { OrbitButton } from "./OrbitButton";
 import { AiToolsCard } from "./AiToolsCard";
-import { HelpButton } from "./HelpButton";
 import { useNavGroups } from "./useNavGroups";
 import { MobileMoreSheet } from "./mobile/MobileMoreSheet";
 
@@ -50,7 +49,6 @@ export function Rail({
           account={
             <>
               <AccountButton />
-              <HelpButton />
               <ThemeToggleButton onChange={setMode} />
             </>
           }
@@ -78,7 +76,6 @@ export function Rail({
             <SearchButton collapsed={collapsed} />
           </div>
           <OrbitButton collapsed={collapsed} />
-          <HelpButton collapsed={collapsed} />
         </div>
       </MantineShell.Section>
 
