@@ -4,9 +4,15 @@ import { firstName } from "../../lib/text";
 import type { Ticket } from "../../types";
 import classes from "./ChatSteps.module.css";
 
-function helper(ticket: Ticket): string {
+interface StepLabel {
+  full: string;
+  short: string;
+}
+
+function helper(ticket: Ticket): StepLabel {
   const name = lastTeamReplier(ticket) ?? teamMember(ticket.assigneeId)?.name;
-  return name ? `${firstName(name)} is helping you` : "Our team is helping you";
+  if (!name) return { full: "Our team is helping you", short: "With our team" };
+  return { full: `${firstName(name)} is helping you`, short: `With ${firstName(name)}` };
 }
 
 function reached(ticket: Ticket): number {
@@ -21,7 +27,11 @@ function reached(ticket: Ticket): number {
 export function ChatSteps({ ticket }: { ticket: Ticket }) {
   if (ticket.handedOffAt === null) return null;
   const step = reached(ticket);
-  const labels = ["Sent to our team", helper(ticket), "Solved"];
+  const labels: StepLabel[] = [
+    { full: "Sent to our team", short: "Sent" },
+    helper(ticket),
+    { full: "Solved", short: "Solved" },
+  ];
 
   return (
     <ol className={classes.steps} aria-label="Progress">
@@ -33,7 +43,8 @@ export function ChatSteps({ ticket }: { ticket: Ticket }) {
           aria-current={index === step ? "step" : undefined}
         >
           <span className={classes.dot} aria-hidden />
-          <span className={classes.label}>{label}</span>
+          <span className={classes.label}>{label.full}</span>
+          <span className={classes.short}>{label.short}</span>
         </li>
       ))}
     </ol>

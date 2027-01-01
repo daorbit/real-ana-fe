@@ -56,6 +56,12 @@
   min-height: 0;
 }
 
+@container helpdesk (max-width: 760px) {
+  .bar[data-ticket] {
+    display: none;
+  }
+}
+
 @container helpdesk (max-width: 560px) {
   .bar {
     gap: 18px;

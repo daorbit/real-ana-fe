@@ -60,12 +60,37 @@
 }
 
 @container helpdesk (max-width: 560px) {
+  .bar {
+    gap: 10px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+
+  .hint {
+    display: none;
+  }
+
   .scores {
     flex: 1 1 100%;
+    gap: 6px;
   }
 
   .score {
     flex: 1;
+    flex-direction: row;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    height: 38px;
+    padding: 0 8px;
+    border-radius: 10px;
+  }
+
+  .score svg {
+    width: 17px;
+    height: 17px;
   }
 
   .reopen {

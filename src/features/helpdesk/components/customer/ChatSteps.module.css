@@ -42,10 +42,25 @@
   background: var(--accent);
 }
 
-.label {
+.label,
+.short {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.short {
+  display: none;
+}
+
+@container helpdesk (max-width: 560px) {
+  .label {
+    display: none;
+  }
+
+  .short {
+    display: block;
+  }
 }
 
 @container helpdesk (max-width: 760px) {

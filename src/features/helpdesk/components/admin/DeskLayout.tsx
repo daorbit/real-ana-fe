@@ -14,10 +14,11 @@ const TABS = [
 export function DeskLayout() {
   const { pathname } = useLocation();
   const active = TABS.slice(1).find((tab) => pathname.startsWith(tab.to)) ?? TABS[0];
+  const inTicket = pathname.startsWith(`${DESK_PATH}/tickets/`);
 
   return (
     <FullHeight>
-      <header className={classes.bar}>
+      <header className={classes.bar} data-ticket={inTicket || undefined}>
         <h1 className={classes.title}>Support</h1>
         <nav className={classes.tabs} aria-label="Support views">
           {TABS.map((tab) => (
