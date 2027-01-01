@@ -40,7 +40,8 @@ export function SettingsNavFooter({ onLeave }: { onLeave: (proceed: () => void) 
         color="red"
         data-keep-color
         radius="md"
-        leftSection={<LogOut size={16} strokeWidth={2} aria-hidden />}
+        justify="flex-start"
+        leftSection={<LogOut size={17} strokeWidth={2} aria-hidden />}
         onClick={() => setLogoutOpen(true)}
       >
         {t("nav.logout", "Log out")}

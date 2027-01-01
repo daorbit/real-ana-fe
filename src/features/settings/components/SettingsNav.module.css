@@ -52,6 +52,11 @@
 .footer .logout {
   width: 100%;
   margin-top: 8px;
+  padding-inline: 9px;
+}
+
+.footer .logout [data-position="left"] {
+  margin-inline: 0 12px;
 }
 
 .item:focus-visible {
@@ -111,6 +116,10 @@
   .footer .logout {
     width: auto;
     margin-top: 0;
+  }
+
+  .footer .logout [data-position="left"] {
+    margin-inline-end: 8px;
   }
 
   .item {
