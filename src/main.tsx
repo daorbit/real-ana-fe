@@ -4,9 +4,7 @@ import { Provider } from 'react-redux'
 import { MantineProvider } from '@mantine/core'
 import { Notifications } from '@mantine/notifications'
 import { ModalsProvider } from '@mantine/modals'
-import { CodeHighlightAdapterProvider } from '@mantine/code-highlight'
 import { store } from '@/app/store'
-import { highlightAdapter } from '@/app/highlightAdapter'
 import { prefetchBootData } from '@/app/bootPrefetch'
 import { startErrorReporting } from '@/shared/lib/errorReporting'
 import '@fontsource-variable/inter/wght.css'
@@ -37,14 +35,12 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
       <MantineProvider theme={theme} defaultColorScheme={mantineScheme}>
-        <CodeHighlightAdapterProvider adapter={highlightAdapter}>
-          <Notifications position="top-center" limit={3} />
-          <ModalsProvider>
-            <ErrorBoundary>
-              <App />
-            </ErrorBoundary>
-          </ModalsProvider>
-        </CodeHighlightAdapterProvider>
+        <Notifications position="top-center" limit={3} />
+        <ModalsProvider>
+          <ErrorBoundary>
+            <App />
+          </ErrorBoundary>
+        </ModalsProvider>
       </MantineProvider>
     </Provider>
   </StrictMode>,

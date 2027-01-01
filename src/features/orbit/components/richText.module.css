@@ -93,6 +93,15 @@
   white-space: nowrap;
 }
 
+.codeBlock.codeBlock {
+  border: 1px solid var(--mantine-color-default-border);
+  font-size: 0.85em;
+}
+
+.codeBlock.codeBlock pre {
+  background: var(--mantine-color-default);
+}
+
 .codeBlock :global(.hljs) {
   background: transparent;
   color: var(--mantine-color-text);

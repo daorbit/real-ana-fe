@@ -1,5 +1,5 @@
 import { Anchor, Code, Divider, List, Table, Text, Title } from "@mantine/core";
-import { CodeHighlight } from "@mantine/code-highlight";
+import { AnswerCode } from "./AnswerCode";
 import classes from "./richText.module.css";
 
 const FENCE = /```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g;
@@ -359,20 +359,7 @@ export function RichText({ text, animate = false }: { text: string; animate?: bo
 
     const [whole, lang, code] = match;
     out.push(
-      <CodeHighlight
-        key={key++}
-        code={code.replace(/\n$/, "")}
-        language={lang || "tsx"}
-        radius="md"
-        my={8}
-        withCopyButton
-        className={[classes.codeBlock, animate ? classes.fadeIn : undefined].filter(Boolean).join(" ")}
-        style={{
-          fontSize: "0.85em",
-          border: "1px solid var(--mantine-color-default-border)",
-        }}
-        styles={{ pre: { background: "var(--mantine-color-default)" } }}
-      />,
+      <AnswerCode key={key++} code={code.replace(/\n$/, "")} language={lang || "tsx"} animate={animate} />,
     );
 
     cursor = at + whole.length;

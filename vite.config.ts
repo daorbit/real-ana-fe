@@ -18,7 +18,27 @@ const APP_BUILD = {
   builtAt: new Date().toISOString(),
 }
 
-// https://vite.dev/config/
+const VENDOR_GROUPS = [
+  {
+    name: 'vendor-react',
+    priority: 60,
+    test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|use-sync-external-store)[\\/]/,
+  },
+  {
+    name: 'vendor-redux',
+    priority: 50,
+    test: /node_modules[\\/](@reduxjs[\\/]toolkit|react-redux|redux|redux-thunk|immer|reselect)[\\/]/,
+  },
+  { name: 'vendor-i18n', priority: 40, test: /node_modules[\\/](react-)?i18next/ },
+  { name: 'vendor-motion', priority: 30, test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/ },
+  {
+    name: 'vendor-mantine',
+    priority: 20,
+    test: /node_modules[\\/]@mantine[\\/](core|hooks|modals|notifications|store)[\\/]/,
+  },
+  { name: 'vendor-charts', priority: 10, test: /node_modules[\\/](recharts|victory-vendor)[\\/]/ },
+]
+
 export default defineConfig({
   plugins: [react()],
   define: {
@@ -32,20 +52,10 @@ export default defineConfig({
     },
   },
   build: {
-    // The entry is split by route (React.lazy in App.tsx), so the remaining
-    // "large" chunks are deliberate vendor bundles, not an oversight.
     chunkSizeWarningLimit: 900,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-
-        manualChunks(id) {
-          if (!id.includes('node_modules')) return;
-          if (/[\\/]react(-dom|-router-dom)?[\\/]/.test(id)) return 'vendor-react';
-          if (id.includes('framer-motion')) return 'vendor-motion';
-          if (id.includes('recharts') || id.includes('d3-')) return 'vendor-charts';
-          if (id.includes('@mantine')) return 'vendor-mantine';
-          if (id.includes('i18next')) return 'vendor-i18n';
-        },
+        codeSplitting: { groups: VENDOR_GROUPS },
       },
     },
   },

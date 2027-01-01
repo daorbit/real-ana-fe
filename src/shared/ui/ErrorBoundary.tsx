@@ -2,6 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 import { Box, Button, Code, Group, Stack, Text, Title } from "@mantine/core";
 import { RefreshCw, Home } from "lucide-react";
 import { reportError } from "@/shared/lib/errorReporting";
+import { canReloadForNewBuild, reloadForNewBuild } from "@/shared/lib/staleBuild";
 
  
 type Props = {
@@ -10,29 +11,34 @@ type Props = {
   variant?: "app" | "route";
 };
 
-type State = { error: Error | null };
+type State = { error: Error | null; reloading: boolean };
 
 export class ErrorBoundary extends Component<Props, State> {
-  state: State = { error: null };
+  state: State = { error: null, reloading: false };
 
   static getDerivedStateFromError(error: Error): State {
-    return { error };
+    return { error, reloading: canReloadForNewBuild(error) };
   }
 
   componentDidUpdate(prev: Props) {
-    if (this.state.error && prev.resetKey !== this.props.resetKey) {
+    if (this.state.error && !this.state.reloading && prev.resetKey !== this.props.resetKey) {
       this.setState({ error: null });
     }
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
+    if (this.state.reloading) {
+      reloadForNewBuild(error).catch(() => this.setState({ reloading: false }));
+      return;
+    }
     console.error("[ErrorBoundary]", error, info.componentStack);
     reportError(error, { boundary: this.props.variant ?? "route", componentStack: info.componentStack });
   }
 
   render() {
-    const { error } = this.state;
+    const { error, reloading } = this.state;
     if (!error) return this.props.children;
+    if (reloading) return null;
 
     const isApp = this.props.variant === "app";
 
